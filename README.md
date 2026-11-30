@@ -1,5 +1,7 @@
 # Thikana
 
+**Live demo:** [Dispatcher console](https://thikana-jpw9.onrender.com) · [Driver app](https://thikana-jpw9.onrender.com/driver) (free hosting: the first load can take about a minute)
+
 **Thikana** is a voice-first emergency landmark-resolution and dispatcher-assistance prototype. It helps emergency dispatchers narrow down a caller's approximate location along a highway corridor when the caller cannot provide a formal street address or PIN code.
 
 > **Important Prototype & Safety Disclaimers**
@@ -170,9 +172,9 @@ These are synthetic phrases, **not** real-world accuracy. The "settled" metric n
 - [x] `docker compose up --build` starts the app on http://localhost:3000 without `.env` or keys.
 - [x] `.env.example` lists every environment variable, with placeholders only.
 - [x] Pitch deck: [docs/pitch-deck.pdf](docs/pitch-deck.pdf) (source [docs/pitch-deck.html](docs/pitch-deck.html)).
-- [ ] Push to a **public** GitHub repo with no real keys committed.
+- [x] Push to a **public** GitHub repo with no real keys committed.
 - [ ] Record a demo of 3 minutes or less ([PITCH_AND_VIDEO.md](PITCH_AND_VIDEO.md)) and upload it to YouTube as public or unlisted.
-- [ ] Optional: deploy a live link ([render.yaml](render.yaml) is included).
+- [x] Live link: https://thikana-jpw9.onrender.com
 
 ### Real-world scenario check (Nov 2026)
 20 unscripted, realistic caller descriptions and call flows were run against the Docker build. They included panicked Hinglish, Telugu-English, Devanagari and Telugu script, ASR mishearings, filler and repeated words, self-corrections, off-road-only landmarks, and garbled phone speech. The checks cover 13 descriptions and 7 call-flow checks, sent as text rather than audio. The first run failed 9. After fixes, and after relaxing some expectations (a dispatcher handoff counts as a pass for two hard cases) and correcting one faulty check, all 20 pass; four descriptions end in dispatcher handoff. That run found and fixed these bugs:

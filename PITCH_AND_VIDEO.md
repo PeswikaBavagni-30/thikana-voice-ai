@@ -2,7 +2,7 @@
 
 ## Pitch deck
 
-The deck source is [docs/pitch-deck.html](docs/pitch-deck.html) and the exported PDF is [docs/pitch-deck.pdf](docs/pitch-deck.pdf), 10 slides.
+The deck source is [docs/pitch-deck.html](docs/pitch-deck.html) and the exported PDF is [docs/pitch-deck.pdf](docs/pitch-deck.pdf), 20 slides.
 It covers the problem and solution, users, how it works, honest evaluation numbers, addressable market, third-party dependencies with their cost and availability risks, the go-to-market plan, and what is real versus simulated.
 
 To regenerate the PDF after editing the HTML on Windows:
@@ -15,8 +15,8 @@ To regenerate the PDF after editing the HTML on Windows:
 On other systems, open the HTML file in Chrome and use Print → Save as PDF with margins set to None.
 
 Check these before submitting:
-- Add your own sourced figures for ERSS-112 or 108 call volumes on the market slide. The deck deliberately quotes only the MoRTH 2022 road-accident numbers. Confirm those numbers too before presenting.
-- The PDF must be no more than 30 pages and 10 MB. The current export is 10 pages and about 110 KB.
+- Review the market assumptions (price, 20% share, 100 vehicles) and open the links on the Sources slide. They are planning assumptions, not observed demand.
+- The PDF must be no more than 30 pages and 10 MB. The current export is 20 pages and about 1.9 MB.
 
 ## 3-minute video script (must be ≤ 3:00 and uploaded to YouTube as public or unlisted)
 
