@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thikana intro</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:"Segoe UI",sans-serif;overflow:hidden;cursor:default}
+.s{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;transition:opacity .7s;padding:40px}
+.s.on{opacity:1;pointer-events:auto}h1{font-size:56px;margin:0 0 12px;max-width:1000px;line-height:1.2}p{font-size:26px;color:#c4c4cc;margin:0}
+.ph{width:350px;height:620px;border-radius:48px;border:6px solid #2c2c34;background:radial-gradient(circle at 50% 0,#4a0a14,#0a0a0c 65%);padding:60px 26px 38px;display:flex;flex-direction:column;align-items:center}
+.ph h2{font-size:29px;margin:18px 0 6px}.ph p{font-size:17px}.av{width:112px;height:112px;border-radius:50%;background:#e11d2e;display:grid;place-items:center;font-size:48px}
+.ring .av{animation:pu 1.2s infinite}.ring .ph{animation:sh .5s infinite alternate}@keyframes pu{0%{box-shadow:0 0 0 0 #e11d2eaa}100%{box-shadow:0 0 0 46px #e11d2e00}}@keyframes sh{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+button{border:0;border-radius:50%;width:78px;height:78px;background:#16a34a;color:#fff;font-size:32px;cursor:pointer;margin-top:auto}
+#cap{font-size:34px;line-height:1.35;max-width:1050px;margin-top:34px;min-height:100px;color:#fff}#who{color:#ff5a67;font-size:19px;font-weight:700;margin-top:24px}
+#t{font-family:Consolas,monospace;color:#ff8a93;font-size:24px}.logo{width:110px;height:110px;border-radius:28px;background:#e11d2e;display:grid;place-items:center;font-size:62px;font-weight:900;margin-bottom:22px;box-shadow:0 0 90px #e11d2e88}
+.sim{position:fixed;bottom:16px;left:0;right:0;text-align:center;font-size:14px;color:#8b8b96;z-index:3}
+</style></head><body>
+<div class="s on"></div>
+<div class="s ring"><div class="ph"><div class="av">☎</div><h2>Emergency call</h2><p>Incoming call…</p><button id="a" aria-label="Answer">✆</button><p style="margin-top:8px">Answer</p></div></div>
+<div class="s"><div class="av" style="width:90px;height:90px">☎</div><p style="margin:14px 0 4px">Call connected</p><div id="t">00:00</div><div id="who"></div><div id="cap"></div></div>
+<div class="s"><h1>No address.<br>Only landmarks.</h1><p>And every second matters.</p></div>
+<div class="s"><div class="logo">T</div><h1>Thikana</h1><p>Say the landmark. Help the dispatcher find the place.</p></div>
+<div class="sim" id="sim" hidden>Dramatised demo · simulated call · not connected to 112</div>
+<script>
+const s=[...document.querySelectorAll('.s')],L=[['Dispatcher','Where are you? What is your address?'],['Caller','Address pata nahi… accident ho gaya hai!'],['Dispatcher','Tell me anything you can see nearby.'],['Caller','Hyderabad side… doosre petrol pump ke paas!']];
+let n=0,i=-1,ctx,rt,ct,sec=0;
+const show=k=>{n=k;s.forEach((e,j)=>e.classList.toggle('on',j===k));document.getElementById('sim').hidden=k===0};
+function tone(f,d,at=0,v=.12){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.value=v;o.connect(g).connect(ctx.destination);o.start(ctx.currentTime+at);o.stop(ctx.currentTime+at+d)}
+function ring(){[0,.6].forEach(a=>{tone(400,.4,a);tone(450,.4,a)});navigator.vibrate?.([400,200,400])}
+function line(){i++;if(i>=L.length){clearInterval(ct);return show(3)}who.textContent=L[i][0];cap.textContent='“'+L[i][1]+'”'}
+const who=document.getElementById('who'),cap=document.getElementById('cap');
+function next(){
+ if(n===0){ctx=new AudioContext();show(1);ring();rt=setInterval(ring,2400)}
+ else if(n===1){clearInterval(rt);ctx.close();show(2);line();ct=setInterval(()=>{sec++;document.getElementById('t').textContent='00:'+String(sec).padStart(2,'0')},1000)}
+ else if(n===2)line(); else if(n===3)show(4); else location.href='/';
+}
+document.getElementById('a').onclick=next;
+setTimeout(()=>{if(n===0)next()},800); // ring automatically
+addEventListener('pointerdown',()=>{if(ctx&&ctx.state==='suspended')ctx.resume()});
+addEventListener('keydown',e=>{if(e.repeat||![' ','Enter','ArrowRight'].includes(e.key))return;e.preventDefault();next()});
+</script></body></html>

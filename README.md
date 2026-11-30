@@ -171,9 +171,9 @@ These are synthetic phrases, **not** real-world accuracy. The "settled" metric n
 - [x] Voice-first core flow works end to end: speak → parse → clarify → dispatcher confirm → driver handoff.
 - [x] `docker compose up --build` starts the app on http://localhost:3000 without `.env` or keys.
 - [x] `.env.example` lists every environment variable, with placeholders only.
-- [x] Pitch deck: [docs/pitch-deck.pdf](docs/pitch-deck.pdf) (source [docs/pitch-deck.html](docs/pitch-deck.html)).
+- [x] Pitch deck: [docs/pitch-deck.pdf](docs/pitch-deck.pdf).
 - [x] Push to a **public** GitHub repo with no real keys committed.
-- [ ] Record a demo of 3 minutes or less ([PITCH_AND_VIDEO.md](PITCH_AND_VIDEO.md)) and upload it to YouTube as public or unlisted.
+- [ ] Record a demo of 3 minutes or less and upload it to YouTube as public or unlisted.
 - [x] Live link: https://thikana-jpw9.onrender.com
 
 ### Real-world scenario check (Nov 2026)

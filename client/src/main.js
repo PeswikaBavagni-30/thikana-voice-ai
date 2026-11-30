@@ -348,7 +348,9 @@ async function bootstrapApp() {
   async function handleVoiceConfirmFinal(transcript) {
     const decision = classifyYesNo(transcript);
     if (decision === 'yes') {
-      confirmPin();
+      // Caller agreement is NOT confirmation: only the dispatcher's button confirms.
+      controlsPanel.setVoiceStatus('Caller agreed. Dispatcher: review and confirm the location.', 'warn');
+      speakPrompt(line('locationNoted', state.lang));
     } else if (decision === 'no') {
       askAnotherLandmark();
     } else {
