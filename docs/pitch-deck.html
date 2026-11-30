@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thikana — Pitch Deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1c2330; }
+  section { width: 1280px; height: 720px; padding: 64px 80px; page-break-after: always; position: relative; overflow: hidden; }
+  section:last-child { page-break-after: auto; }
+  h1 { font-size: 64px; margin: 0 0 16px; color: #b3261e; }
+  h2 { font-size: 40px; margin: 0 0 28px; color: #b3261e; }
+  p, li { font-size: 22px; line-height: 1.45; }
+  li { margin-bottom: 10px; }
+  .sub { font-size: 30px; color: #444; }
+  .foot { position: absolute; bottom: 28px; left: 80px; right: 80px; font-size: 14px; color: #777; }
+  table { border-collapse: collapse; width: 100%; font-size: 18px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { background: #f6efe9; }
+  .flow { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0; }
+  .flow div { background: #f6efe9; border-radius: 10px; padding: 14px 18px; font-size: 19px; }
+  .note { font-size: 17px; color: #555; }
+  .title { background: #fbf6f1; }
+</style>
+</head>
+<body>
+
+<section class="title">
+  <h1>Thikana</h1>
+  <p class="sub">"Bas landmark bataiye." Find an emergency caller's location from spoken landmarks.</p>
+  <p>Theme: <b>Public infrastructure and civic services</b></p>
+  <p>A voice-first prototype for emergency dispatchers. The caller describes where they are in Telugu, Hindi or English, or any mix of these. Thikana turns that into candidate map locations, and a human dispatcher confirms one.</p>
+  <div class="foot">Prototype only. Not connected to the 112 or 108 networks. Phone calls in the demo are simulated.</div>
+</section>
+
+<section>
+  <h2>The problem</h2>
+  <ul>
+    <li>People calling for help from a highway or the edge of a city often don't know an address or PIN code. They say things like <i>"Hyderabad side doosre petrol bunk ke baad, school ke paas"</i>.</li>
+    <li>Address search tools can't handle ordinals ("2nd pump"), mixed languages, speech-recognition mistakes ("petrol bank"), or phrases like "after", "opposite" and "between".</li>
+    <li>Dispatchers spend the first minutes of a call on back-and-forth questions just to find the caller.</li>
+    <li>Scale: India recorded 4,61,312 road accidents and 1,68,491 deaths in 2022 (MoRTH, <i>Road Accidents in India 2022</i>). Many of these happen on highways with no street addresses.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Users</h2>
+  <ul>
+    <li><b>Primary user: the emergency dispatcher</b> at an ERSS-112, 108 ambulance or highway-patrol control room. They review the candidates and confirm the location.</li>
+    <li><b>Caller:</b> speaks normally in their own language. They don't need an app, an address, or the ability to read and type.</li>
+    <li><b>Responder or ambulance driver:</b> gets the confirmed destination as coordinates, an uncertainty radius, landmark-based directions and a map link.</li>
+  </ul>
+  <p class="note">Design rule: the AI suggests and the dispatcher decides. When the caller says "yes", the call can only move to <i>pending dispatcher review</i>. Only the dispatcher can confirm a location.</p>
+</section>
+
+<section>
+  <h2>The solution: one voice loop, end to end</h2>
+  <div class="flow">
+    <div>1. Caller speaks</div><div>2. Speech → text</div><div>3. Parse landmarks, ordinals, direction and relations</div>
+    <div>4. Match against the corridor's OpenStreetMap landmarks</div><div>5. Ask one useful spoken question if unsure</div>
+    <div>6. Dispatcher selects and confirms a candidate</div><div>7. Map and driver handoff</div>
+  </div>
+  <ul>
+    <li>If there isn't enough evidence, Thikana says so plainly instead of guessing a pin.</li>
+    <li>Each candidate shows its evidence, its data source, its distance from the road, and a "match score". The match score is explicitly <i>not</i> a probability.</li>
+    <li>Callers who are hurt or panicking are flagged as urgent. This flag is kept separate from how confident the location is.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <ul>
+    <li><b>Speech input:</b> browser Web Speech API by default, which needs no keys. Sarvam AI (Indic) or Whisper speech-to-text can be added. A typed fallback is always available.</li>
+    <li><b>Parser:</b> an offline lexicon for Telugu, Hindi and English with code-mixing and fuzzy correction of speech-recognition mistakes. An LLM extractor is optional and checked against a strict schema.</li>
+    <li><b>Resolver:</b> places each landmark along the road (chainage), tries both travel directions, and uses relevance classes:
+      roadside ≤150 m (can be the main pin), 150–400 m (can be the main pin only with corroboration), 400–800 m (supporting clue only), &gt;800 m (used only for clarification questions).</li>
+    <li><b>Clarifier:</b> picks the question that best separates the remaining candidates. It never asks about landmark types that don't exist on the road and never repeats a question.</li>
+    <li><b>Stack:</b> Node.js/Express, vanilla JavaScript with Vite and Leaflet, and OpenStreetMap data. It runs with <code>docker compose up</code>.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Evidence so far (honest numbers)</h2>
+  <ul>
+    <li>86 automated tests pass: parser, resolver, relevance boundaries, clarifier, call states, dispatcher confirmation and handoff.</li>
+    <li>Offline evaluation on 59 hand-written, code-mixed phrases. The parser gets landmark type, ordinal, direction and urgency right on every phrase. Only 5 of 59 resolve to a pin without any clarifying question, and 23 of 59 correctly return "insufficient evidence".</li>
+    <li>Data: 168 OpenStreetMap landmarks along a 21.6 km corridor (Dr. Manmohan Singh Flyover, Hyderabad). Only 26 of them are close enough to the road to be the main pin.</li>
+  </ul>
+  <p class="note">These are synthetic test phrases, not real-world accuracy. The next step is testing on real call audio.</p>
+</section>
+
+<section>
+  <h2>Addressable market</h2>
+  <ul>
+    <li><b>Buyers:</b> state ERSS-112 control rooms, 108/102 ambulance operators (often state public–private partnerships), NHAI and state highway patrols, and private highway-ambulance and toll operators.</li>
+    <li><b>Wedge:</b> calls from highways and the edges of cities, where there are no addresses and descriptions rely on landmarks.</li>
+    <li><b>Beyond emergencies:</b> any voice workflow that needs "where are you?" without an address, such as roadside assistance, civic complaints and rural delivery.</li>
+    <li><b>Model:</b> a per-control-room SaaS licence or a per-resolved-call fee, plus paid integration with existing dispatch software.</li>
+  </ul>
+  <p class="note">Call volumes and contract values should be sourced from state ERSS or 108 operator reports before we quote figures.</p>
+</section>
+
+<section>
+  <h2>Third-party dependencies and risks</h2>
+  <table>
+    <tr><th>Dependency</th><th>Role</th><th>Cost / availability risk</th><th>Fallback</th></tr>
+    <tr><td>OpenStreetMap data (ODbL)</td><td>Landmarks, road shape</td><td>Free. Coverage in India is uneven, and many landmarks have no name.</td><td>Dispatcher-saved pins. Local data partnerships.</td></tr>
+    <tr><td>Overpass API (public)</td><td>Refreshing the data</td><td>Free but rate-limited. Can time out.</td><td>Existing data is kept if a refresh fails. Can self-host.</td></tr>
+    <tr><td>OSM map tiles</td><td>Map display</td><td>The public tile server is not meant for production traffic.</td><td>A commercial or self-hosted tile server.</td></tr>
+    <tr><td>Browser Web Speech API</td><td>Default speech-to-text</td><td>Free. Quality depends on the browser; works best in Chrome.</td><td>Typed input. Server-side speech-to-text.</td></tr>
+    <tr><td>Sarvam AI / Whisper (optional)</td><td>Server-side speech-to-text</td><td>Paid per minute of audio. Needs an API key and has vendor rate limits.</td><td>Browser speech-to-text. Shows "key not set" without a key.</td></tr>
+    <tr><td>LLM API (optional)</td><td>Fallback parser</td><td>Paid per token. Adds latency.</td><td>The offline rule parser is the default.</td></tr>
+    <tr><td>Telephony provider (future)</td><td>Real phone calls</td><td>Needs a provider account, KYC and regulatory approval.</td><td>Simulated calls in this prototype.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Go-to-market plan</h2>
+  <ol>
+    <li><b>Pilot (months 0–3):</b> one highway corridor with one district control room or highway ambulance operator. Run in shadow mode next to the current process, and measure time to pin and how often the dispatcher overrides Thikana.</li>
+    <li><b>Data (months 3–6):</b> add landmarks to OSM along pilot corridors, and turn pins saved by dispatchers into a shared, reviewed list of place names.</li>
+    <li><b>Integrate (months 6–12):</b> connect to ERSS-112 or the dispatch software through APIs and a real telephony provider. Add Kannada, Tamil and Marathi after evaluating them on real audio.</li>
+    <li><b>Scale:</b> roll out state by state through state ERSS tenders and 108 operator contracts.</li>
+  </ol>
+</section>
+
+<section class="title">
+  <h2>What's real vs. simulated</h2>
+  <ul>
+    <li><b>Real:</b> voice capture in the browser, multilingual parsing, landmark matching on real OSM data, clarifying questions, dispatcher confirmation, driver handoff link.</li>
+    <li><b>Simulated:</b> phone calls (a local webhook simulator). There is no 112 or 108 connection.</li>
+    <li><b>Not yet done:</b> testing on real field audio, checking landmarks on the ground, medical review (spoken first-aid advice is switched off).</li>
+  </ul>
+  <p class="sub">Thikana: bas landmark bataiye.</p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+# One-click deploy on Render (free tier). Render gives HTTPS, which browsers require for the microphone.
+services:
+  - type: web
+    name: thikana
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: WHISPER_API_KEY
+        sync: false
+      - key: LLM_API_KEY
+        sync: false

@@ -1,0 +1,16 @@
+{
+  "name": "thikana-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Express backend for the Thikana emergency landmark dispatch prototype",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test ../tests/server.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

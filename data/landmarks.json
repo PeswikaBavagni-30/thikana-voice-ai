@@ -1,0 +1,1539 @@
+[
+  {
+    "id": "node/701133156",
+    "type": "junction",
+    "name": "Shamshabad",
+    "lat": 17.25554,
+    "lon": 78.375835,
+    "dataSource": "osm",
+    "osmTag": "motorway_junction"
+  },
+  {
+    "id": "node/1118754593",
+    "type": "landmark",
+    "name": "Jungametta (u/c)",
+    "lat": 17.335318,
+    "lon": 78.468389,
+    "dataSource": "osm",
+    "osmTag": "station"
+  },
+  {
+    "id": "node/1118754617",
+    "type": "landmark",
+    "name": "Shamserganj (u/c)",
+    "lat": 17.34081,
+    "lon": 78.468387,
+    "dataSource": "osm",
+    "osmTag": "station"
+  },
+  {
+    "id": "node/1118754666",
+    "type": "landmark",
+    "name": "Falaknuma Terminal (u/c)",
+    "lat": 17.331714,
+    "lon": 78.469998,
+    "dataSource": "osm",
+    "osmTag": "station"
+  },
+  {
+    "id": "node/2180951764",
+    "type": "junction",
+    "name": "Rajendra Nagar (North)",
+    "lat": 17.326048,
+    "lon": 78.374201,
+    "dataSource": "osm",
+    "osmTag": "motorway_junction"
+  },
+  {
+    "id": "node/2180952040",
+    "type": "junction",
+    "name": "Pedda Golkonda",
+    "lat": 17.203859,
+    "lon": 78.394423,
+    "dataSource": "osm",
+    "osmTag": "motorway_junction"
+  },
+  {
+    "id": "node/2188391722",
+    "type": "junction",
+    "name": "APPA",
+    "lat": 17.3456,
+    "lon": 78.362125,
+    "dataSource": "osm",
+    "osmTag": "motorway_junction"
+  },
+  {
+    "id": "node/2478095042",
+    "type": "bus_stop",
+    "name": "Unnamed Bus Stop",
+    "lat": 17.26188,
+    "lon": 78.387965,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "bus_stop"
+  },
+  {
+    "id": "node/2531954648",
+    "type": "temple",
+    "name": "Sri Venkateswara Temple",
+    "lat": 17.318644,
+    "lon": 78.40183,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/2531958024",
+    "type": "school",
+    "name": "AVM High School",
+    "lat": 17.317939,
+    "lon": 78.403285,
+    "dataSource": "osm",
+    "osmTag": "university"
+  },
+  {
+    "id": "node/2531993221",
+    "type": "landmark",
+    "name": "Budvel",
+    "lat": 17.30986,
+    "lon": 78.424984,
+    "dataSource": "osm",
+    "osmTag": "station"
+  },
+  {
+    "id": "node/2531994405",
+    "type": "landmark",
+    "name": "Umdanagar",
+    "lat": 17.263407,
+    "lon": 78.393171,
+    "dataSource": "osm",
+    "osmTag": "station"
+  },
+  {
+    "id": "node/2534605301",
+    "type": "landmark",
+    "name": "Rajendra Nagar Masjid",
+    "lat": 17.320682,
+    "lon": 78.401505,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/2728291752",
+    "type": "bus_stop",
+    "name": "Unnamed Bus Stop",
+    "lat": 17.2973,
+    "lon": 78.418613,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "bus_stop"
+  },
+  {
+    "id": "node/3069694041",
+    "type": "bus_stop",
+    "name": "Unnamed Bus Stop",
+    "lat": 17.321977,
+    "lon": 78.401715,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "bus_stop"
+  },
+  {
+    "id": "node/3200943838",
+    "type": "petrol_pump",
+    "name": "Unnamed Petrol Pump",
+    "lat": 17.298834,
+    "lon": 78.419287,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/3200945589",
+    "type": "petrol_pump",
+    "name": "BP",
+    "lat": 17.289064,
+    "lon": 78.416618,
+    "dataSource": "osm",
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/3200945590",
+    "type": "petrol_pump",
+    "name": "Indian Oil",
+    "lat": 17.302927,
+    "lon": 78.420674,
+    "dataSource": "osm",
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/3200948727",
+    "type": "petrol_pump",
+    "name": "Unnamed Petrol Pump",
+    "lat": 17.293491,
+    "lon": 78.417905,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/3200948728",
+    "type": "petrol_pump",
+    "name": "Unnamed Petrol Pump",
+    "lat": 17.307778,
+    "lon": 78.422551,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/3201283437",
+    "type": "petrol_pump",
+    "name": "Unnamed Petrol Pump",
+    "lat": 17.316118,
+    "lon": 78.45354,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/3201283438",
+    "type": "petrol_pump",
+    "name": "Unnamed Petrol Pump",
+    "lat": 17.314887,
+    "lon": 78.459247,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/3668036125",
+    "type": "petrol_pump",
+    "name": "BP",
+    "lat": 17.301723,
+    "lon": 78.420301,
+    "dataSource": "osm",
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/3668037747",
+    "type": "petrol_pump",
+    "name": "Indian Oil",
+    "lat": 17.278239,
+    "lon": 78.408145,
+    "dataSource": "osm",
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/3668037748",
+    "type": "bus_stop",
+    "name": "Unnamed Bus Stop",
+    "lat": 17.282782,
+    "lon": 78.411624,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "bus_stop"
+  },
+  {
+    "id": "node/3668040239",
+    "type": "petrol_pump",
+    "name": "Indian Oil",
+    "lat": 17.271785,
+    "lon": 78.397129,
+    "dataSource": "osm",
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/3789901090",
+    "type": "junction",
+    "name": "Unnamed Junction",
+    "lat": 17.326127,
+    "lon": 78.426136,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "motorway_junction"
+  },
+  {
+    "id": "node/3789901288",
+    "type": "junction",
+    "name": "Unnamed Junction",
+    "lat": 17.346611,
+    "lon": 78.415917,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "motorway_junction"
+  },
+  {
+    "id": "node/3832399828",
+    "type": "petrol_pump",
+    "name": "Unnamed Petrol Pump",
+    "lat": 17.188635,
+    "lon": 78.309097,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/4310418162",
+    "type": "junction",
+    "name": "Rajendra Nagar (South)",
+    "lat": 17.30462,
+    "lon": 78.378155,
+    "dataSource": "osm",
+    "osmTag": "motorway_junction"
+  },
+  {
+    "id": "node/4578677492",
+    "type": "bus_stop",
+    "name": "Shamshabad bus stop",
+    "lat": 17.262554,
+    "lon": 78.387676,
+    "dataSource": "osm",
+    "osmTag": "bus_stop"
+  },
+  {
+    "id": "node/4972310519",
+    "type": "hospital",
+    "name": "Health Care Clinic",
+    "lat": 17.34486,
+    "lon": 78.459954,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "node/5876735151",
+    "type": "hospital",
+    "name": "NIRD heatlth centre",
+    "lat": 17.314054,
+    "lon": 78.404596,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "node/5877747598",
+    "type": "school",
+    "name": "vardhaman college of engineering",
+    "lat": 17.254553,
+    "lon": 78.30704,
+    "dataSource": "osm",
+    "osmTag": "college"
+  },
+  {
+    "id": "node/6267447385",
+    "type": "school",
+    "name": "Bhaskar Medical College",
+    "lat": 17.329831,
+    "lon": 78.296223,
+    "dataSource": "osm",
+    "osmTag": "college"
+  },
+  {
+    "id": "node/6273508272",
+    "type": "temple",
+    "name": "Venkateshwara Swamy Temple",
+    "lat": 17.264635,
+    "lon": 78.455719,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/6487263499",
+    "type": "hospital",
+    "name": "Sree Raghavendra Hospital",
+    "lat": 17.317896,
+    "lon": 78.445391,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "node/6505322583",
+    "type": "hospital",
+    "name": "Care Well Hospital",
+    "lat": 17.345288,
+    "lon": 78.456794,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "node/6537086759",
+    "type": "hospital",
+    "name": "Trident Hospital",
+    "lat": 17.259954,
+    "lon": 78.384027,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "node/6539803845",
+    "type": "hospital",
+    "name": "Primary Health Centre, Peddashapur",
+    "lat": 17.219533,
+    "lon": 78.336033,
+    "dataSource": "osm",
+    "osmTag": "clinic"
+  },
+  {
+    "id": "node/6543812599",
+    "type": "hospital",
+    "name": "Community Health Centre, Jangammet",
+    "lat": 17.334207,
+    "lon": 78.469834,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "node/6547524901",
+    "type": "hospital",
+    "name": "Primary Health Centre, Narkuda",
+    "lat": 17.256708,
+    "lon": 78.332935,
+    "dataSource": "osm",
+    "osmTag": "clinic"
+  },
+  {
+    "id": "node/6548867226",
+    "type": "hospital",
+    "name": "LIMS HOSPITAL",
+    "lat": 17.260259,
+    "lon": 78.384627,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "node/6549133126",
+    "type": "hospital",
+    "name": "FATIMA HOSPITAL",
+    "lat": 17.344836,
+    "lon": 78.459037,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "node/6811749052",
+    "type": "hospital",
+    "name": "JIMS Hospital",
+    "lat": 17.186767,
+    "lon": 78.328178,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "node/6811749120",
+    "type": "hospital",
+    "name": "Sri Lakshmi Hospital",
+    "lat": 17.322252,
+    "lon": 78.430724,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "node/6811749130",
+    "type": "hospital",
+    "name": "Sujatha Hospital",
+    "lat": 17.32231,
+    "lon": 78.430565,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "node/6811749144",
+    "type": "hospital",
+    "name": "Al Madina General Hospital",
+    "lat": 17.305862,
+    "lon": 78.468388,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "node/6847914797",
+    "type": "school",
+    "name": "Jims Medical College",
+    "lat": 17.186058,
+    "lon": 78.326044,
+    "dataSource": "osm",
+    "osmTag": "college"
+  },
+  {
+    "id": "node/6905185629",
+    "type": "school",
+    "name": "ISL Engineering College",
+    "lat": 17.305171,
+    "lon": 78.456791,
+    "dataSource": "osm",
+    "osmTag": "college"
+  },
+  {
+    "id": "node/6905313980",
+    "type": "school",
+    "name": "Mahaveer Institute of Science and Technology",
+    "lat": 17.307825,
+    "lon": 78.455827,
+    "dataSource": "osm",
+    "osmTag": "college"
+  },
+  {
+    "id": "node/7088862151",
+    "type": "hospital",
+    "name": "Unnamed Hospital",
+    "lat": 17.329083,
+    "lon": 78.427634,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "hospital"
+  },
+  {
+    "id": "node/7173925863",
+    "type": "school",
+    "name": "swaminarayana  gurukul international school",
+    "lat": 17.33771,
+    "lon": 78.308587,
+    "dataSource": "osm",
+    "osmTag": "school"
+  },
+  {
+    "id": "node/7174360459",
+    "type": "temple",
+    "name": "Lotus temple of lord shiva",
+    "lat": 17.338629,
+    "lon": 78.309658,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/7174375769",
+    "type": "school",
+    "name": "jbiet engineering college",
+    "lat": 17.330914,
+    "lon": 78.297909,
+    "dataSource": "osm",
+    "osmTag": "college"
+  },
+  {
+    "id": "node/7244124225",
+    "type": "landmark",
+    "name": "Masjid-E-Himayath sagar",
+    "lat": 17.340057,
+    "lon": 78.362237,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/7244124239",
+    "type": "temple",
+    "name": "Gandi maisamma temple",
+    "lat": 17.341313,
+    "lon": 78.373068,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/7246595628",
+    "type": "bus_stop",
+    "name": "Unnamed Bus Stop",
+    "lat": 17.339336,
+    "lon": 78.361961,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "bus_stop"
+  },
+  {
+    "id": "node/7246595630",
+    "type": "bus_stop",
+    "name": "Unnamed Bus Stop",
+    "lat": 17.338732,
+    "lon": 78.363793,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "bus_stop"
+  },
+  {
+    "id": "node/7246595631",
+    "type": "bus_stop",
+    "name": "Unnamed Bus Stop",
+    "lat": 17.339944,
+    "lon": 78.36871,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "bus_stop"
+  },
+  {
+    "id": "node/7246595632",
+    "type": "bus_stop",
+    "name": "Unnamed Bus Stop",
+    "lat": 17.341405,
+    "lon": 78.372771,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "bus_stop"
+  },
+  {
+    "id": "node/7345777447",
+    "type": "temple",
+    "name": "Hanuman Temple",
+    "lat": 17.313398,
+    "lon": 78.372245,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/7345789946",
+    "type": "school",
+    "name": "Government Junior College",
+    "lat": 17.322128,
+    "lon": 78.400987,
+    "dataSource": "osm",
+    "osmTag": "university"
+  },
+  {
+    "id": "node/7345789952",
+    "type": "landmark",
+    "name": "Manna Full Gospel Church",
+    "lat": 17.322706,
+    "lon": 78.40285,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/7345789953",
+    "type": "school",
+    "name": "Spring Field High School",
+    "lat": 17.321454,
+    "lon": 78.401989,
+    "dataSource": "osm",
+    "osmTag": "university"
+  },
+  {
+    "id": "node/7345789956",
+    "type": "school",
+    "name": "PVN Telangana State Veterinary University",
+    "lat": 17.320419,
+    "lon": 78.401743,
+    "dataSource": "osm",
+    "osmTag": "university"
+  },
+  {
+    "id": "node/7345789957",
+    "type": "school",
+    "name": "Adarsh Vidyalaya High School",
+    "lat": 17.318514,
+    "lon": 78.403835,
+    "dataSource": "osm",
+    "osmTag": "university"
+  },
+  {
+    "id": "node/7351167199",
+    "type": "school",
+    "name": "Horticulture Head Office",
+    "lat": 17.310148,
+    "lon": 78.420455,
+    "dataSource": "osm",
+    "osmTag": "college"
+  },
+  {
+    "id": "node/7351167242",
+    "type": "school",
+    "name": "School of Agricultural Business Management",
+    "lat": 17.309589,
+    "lon": 78.421723,
+    "dataSource": "osm",
+    "osmTag": "college"
+  },
+  {
+    "id": "node/7351167249",
+    "type": "school",
+    "name": "School of Agribusiness Management College",
+    "lat": 17.308638,
+    "lon": 78.421002,
+    "dataSource": "osm",
+    "osmTag": "college"
+  },
+  {
+    "id": "node/7351300772",
+    "type": "school",
+    "name": "Horticulture Garden, College of...",
+    "lat": 17.320795,
+    "lon": 78.417016,
+    "dataSource": "osm",
+    "osmTag": "college"
+  },
+  {
+    "id": "node/7351300777",
+    "type": "school",
+    "name": "AINP on Vertebrate Pest Management PJTS Agricultural University",
+    "lat": 17.327015,
+    "lon": 78.410475,
+    "dataSource": "osm",
+    "osmTag": "university"
+  },
+  {
+    "id": "node/7892309455",
+    "type": "landmark",
+    "name": "Masjid-E-Faizul Quran",
+    "lat": 17.346531,
+    "lon": 78.415149,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/8173355144",
+    "type": "landmark",
+    "name": "Masjid e Saliheen",
+    "lat": 17.339222,
+    "lon": 78.453469,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/8173355145",
+    "type": "landmark",
+    "name": "Masjid E Osman Zun Noorain Ahle Hadees",
+    "lat": 17.34333,
+    "lon": 78.455591,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/8173355146",
+    "type": "landmark",
+    "name": "Masjid e Assalaam Ahle Hadees",
+    "lat": 17.347656,
+    "lon": 78.453838,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/9458465095",
+    "type": "landmark",
+    "name": "Bhramha kumaris spiritual Museum",
+    "lat": 17.344527,
+    "lon": 78.301059,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/9605465495",
+    "type": "hospital",
+    "name": "Unnamed Hospital",
+    "lat": 17.297537,
+    "lon": 78.446015,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "hospital"
+  },
+  {
+    "id": "node/9758851556",
+    "type": "bus_stop",
+    "name": "Unnamed Bus Stop",
+    "lat": 17.226586,
+    "lon": 78.398767,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "bus_stop"
+  },
+  {
+    "id": "node/9960795397",
+    "type": "temple",
+    "name": "temple",
+    "lat": 17.319542,
+    "lon": 78.402072,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/9961075980",
+    "type": "school",
+    "name": "P.V. Narsimha Rao Telangana Veterinary University Administrative Office",
+    "lat": 17.326246,
+    "lon": 78.409403,
+    "dataSource": "osm",
+    "osmTag": "university"
+  },
+  {
+    "id": "node/10277936648",
+    "type": "school",
+    "name": "Sri Narayana School",
+    "lat": 17.306327,
+    "lon": 78.439649,
+    "dataSource": "osm",
+    "osmTag": "school"
+  },
+  {
+    "id": "node/10277936650",
+    "type": "temple",
+    "name": "Sri VenkateswaraSwamy Devastanamu",
+    "lat": 17.30557,
+    "lon": 78.437337,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/10277936663",
+    "type": "temple",
+    "name": "Durga Bhavani Abayanjaneya Swami Temple",
+    "lat": 17.305052,
+    "lon": 78.437984,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/10279748925",
+    "type": "temple",
+    "name": "SRI BHULAXMAMMA TEMPLE",
+    "lat": 17.302335,
+    "lon": 78.439051,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/10279815266",
+    "type": "temple",
+    "name": "Sri Ramakrishna Seva Samithi",
+    "lat": 17.30349,
+    "lon": 78.440565,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/10279877029",
+    "type": "bus_stop",
+    "name": "Madhuban Colony",
+    "lat": 17.301294,
+    "lon": 78.438281,
+    "dataSource": "osm",
+    "osmTag": "bus_stop"
+  },
+  {
+    "id": "node/10280089686",
+    "type": "temple",
+    "name": "Sri Sri Sri Kedareshwara Temple",
+    "lat": 17.304454,
+    "lon": 78.44058,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/10280090361",
+    "type": "landmark",
+    "name": "Vijaya Kanaka Durga Temple",
+    "lat": 17.301134,
+    "lon": 78.436946,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/10280090362",
+    "type": "temple",
+    "name": "Sri Mahankali Temple",
+    "lat": 17.303587,
+    "lon": 78.439161,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/10280090371",
+    "type": "petrol_pump",
+    "name": "HPCL - Swapna Filling Station",
+    "lat": 17.31286,
+    "lon": 78.440718,
+    "dataSource": "osm",
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/10280090377",
+    "type": "temple",
+    "name": "Ayyappa Temple",
+    "lat": 17.310335,
+    "lon": 78.443186,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/10963348327",
+    "type": "hospital",
+    "name": "Primary Health Centre, Myladeverpally",
+    "lat": 17.318512,
+    "lon": 78.451686,
+    "dataSource": "osm",
+    "osmTag": "clinic"
+  },
+  {
+    "id": "node/11018964479",
+    "type": "hospital",
+    "name": "primary Health centre Peddashapur",
+    "lat": 17.218502,
+    "lon": 78.335536,
+    "dataSource": "osm",
+    "osmTag": "clinic"
+  },
+  {
+    "id": "node/11179144185",
+    "type": "junction",
+    "name": "Pedda Golkonda",
+    "lat": 17.203256,
+    "lon": 78.40266,
+    "dataSource": "osm",
+    "osmTag": "motorway_junction"
+  },
+  {
+    "id": "node/11179144197",
+    "type": "junction",
+    "name": "Shamshabad",
+    "lat": 17.24793,
+    "lon": 78.379403,
+    "dataSource": "osm",
+    "osmTag": "motorway_junction"
+  },
+  {
+    "id": "node/11365536218",
+    "type": "hospital",
+    "name": "Unnamed Hospital",
+    "lat": 17.337349,
+    "lon": 78.468087,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "hospital"
+  },
+  {
+    "id": "node/11365536232",
+    "type": "school",
+    "name": "Sri Chaitanya School",
+    "lat": 17.340346,
+    "lon": 78.4696,
+    "dataSource": "osm",
+    "osmTag": "school"
+  },
+  {
+    "id": "node/11365562379",
+    "type": "landmark",
+    "name": "Rhythu Bazar",
+    "lat": 17.341306,
+    "lon": 78.468442,
+    "dataSource": "osm",
+    "osmTag": "marketplace"
+  },
+  {
+    "id": "node/11548835227",
+    "type": "petrol_pump",
+    "name": "HP",
+    "lat": 17.335473,
+    "lon": 78.410088,
+    "dataSource": "osm",
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/11548963161",
+    "type": "petrol_pump",
+    "name": "Indian Oil",
+    "lat": 17.319039,
+    "lon": 78.436634,
+    "dataSource": "osm",
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/11548982392",
+    "type": "petrol_pump",
+    "name": "Bharat Petroleum",
+    "lat": 17.315341,
+    "lon": 78.44322,
+    "dataSource": "osm",
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/11549068182",
+    "type": "petrol_pump",
+    "name": "Indian Oil",
+    "lat": 17.334657,
+    "lon": 78.426141,
+    "dataSource": "osm",
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/11601232210",
+    "type": "bus_stop",
+    "name": "AP/TS RTC Bus Stop",
+    "lat": 17.237977,
+    "lon": 78.42857,
+    "dataSource": "osm",
+    "osmTag": "bus_stop"
+  },
+  {
+    "id": "node/11930083525",
+    "type": "hospital",
+    "name": "Urban Primary Health Centre, Jahanuma",
+    "lat": 17.338825,
+    "lon": 78.459463,
+    "dataSource": "osm",
+    "osmTag": "clinic"
+  },
+  {
+    "id": "node/11931156246",
+    "type": "hospital",
+    "name": "Urban Health Centre  Shivarampally",
+    "lat": 17.333641,
+    "lon": 78.429529,
+    "dataSource": "osm",
+    "osmTag": "clinic"
+  },
+  {
+    "id": "node/11935458418",
+    "type": "hospital",
+    "name": "Community Health Centre Rajendranagar",
+    "lat": 17.320349,
+    "lon": 78.401804,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "node/11937396786",
+    "type": "hospital",
+    "name": "Urban Primary Health Centre, Teegalkunta",
+    "lat": 17.3339,
+    "lon": 78.457141,
+    "dataSource": "osm",
+    "osmTag": "clinic"
+  },
+  {
+    "id": "node/11938078386",
+    "type": "hospital",
+    "name": "Urban Primary Health Centre HASSAN NAGAR",
+    "lat": 17.337788,
+    "lon": 78.442592,
+    "dataSource": "osm",
+    "osmTag": "clinic"
+  },
+  {
+    "id": "node/11942015614",
+    "type": "hospital",
+    "name": "Urban Primary Health Centre Mailardevpally",
+    "lat": 17.316436,
+    "lon": 78.449083,
+    "dataSource": "osm",
+    "osmTag": "clinic"
+  },
+  {
+    "id": "node/12313760962",
+    "type": "petrol_pump",
+    "name": "HP",
+    "lat": 17.339343,
+    "lon": 78.317954,
+    "dataSource": "osm",
+    "osmTag": "fuel"
+  },
+  {
+    "id": "node/12597525673",
+    "type": "landmark",
+    "name": "misri gunj",
+    "lat": 17.347884,
+    "lon": 78.463577,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/12597537329",
+    "type": "landmark",
+    "name": "taj flaknama place",
+    "lat": 17.330714,
+    "lon": 78.467009,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/12597542416",
+    "type": "landmark",
+    "name": "amenagar place",
+    "lat": 17.326396,
+    "lon": 78.467805,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/13671465424",
+    "type": "landmark",
+    "name": "Omer Shah Masjid",
+    "lat": 17.321735,
+    "lon": 78.455681,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "node/13675868701",
+    "type": "bus_stop",
+    "name": "Shamshabad Bus stand",
+    "lat": 17.282036,
+    "lon": 78.383774,
+    "dataSource": "osm",
+    "osmTag": "bus_stop"
+  },
+  {
+    "id": "node/13713574301",
+    "type": "bus_stop",
+    "name": "Pushpak Airport Bus Stop",
+    "lat": 17.320856,
+    "lon": 78.431062,
+    "dataSource": "osm",
+    "osmTag": "bus_stop"
+  },
+  {
+    "id": "node/14099128601",
+    "type": "school",
+    "name": "Klh Aziznagar",
+    "lat": 17.348937,
+    "lon": 78.341204,
+    "dataSource": "osm",
+    "osmTag": "university"
+  },
+  {
+    "id": "node/14333443848",
+    "type": "temple",
+    "name": "Unnamed Hindu Temple",
+    "lat": 17.259457,
+    "lon": 78.344944,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/246257880",
+    "type": "hospital",
+    "name": "NIRD Health Centre",
+    "lat": 17.314013,
+    "lon": 78.404605,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "way/246261871",
+    "type": "school",
+    "name": "NIRD&PR - National Instuite of Rural Development and Panchayati Raj",
+    "lat": 17.312406,
+    "lon": 78.402259,
+    "dataSource": "osm",
+    "osmTag": "university"
+  },
+  {
+    "id": "way/273912941",
+    "type": "landmark",
+    "name": "Rythu Bazar, Falaknuma",
+    "lat": 17.335227,
+    "lon": 78.468084,
+    "dataSource": "osm",
+    "osmTag": "marketplace"
+  },
+  {
+    "id": "way/356480697",
+    "type": "temple",
+    "name": "Ammavari Temple",
+    "lat": 17.34362,
+    "lon": 78.377521,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/356550449",
+    "type": "temple",
+    "name": "Mata Temple",
+    "lat": 17.342867,
+    "lon": 78.382111,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/356550509",
+    "type": "landmark",
+    "name": "don bosc shrine",
+    "lat": 17.349986,
+    "lon": 78.376964,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/357045188",
+    "type": "temple",
+    "name": "pochamma temple",
+    "lat": 17.319536,
+    "lon": 78.402066,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/357329277",
+    "type": "school",
+    "name": "Mahaveer Engineering College",
+    "lat": 17.30649,
+    "lon": 78.455088,
+    "dataSource": "osm",
+    "osmTag": "college"
+  },
+  {
+    "id": "way/378647186",
+    "type": "school",
+    "name": "Professor Jayashankar Telangana State Agricultural University",
+    "lat": 17.321869,
+    "lon": 78.411643,
+    "dataSource": "osm",
+    "osmTag": "university"
+  },
+  {
+    "id": "way/514817465",
+    "type": "temple",
+    "name": "Ramalayam",
+    "lat": 17.339938,
+    "lon": 78.380756,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/514817466",
+    "type": "temple",
+    "name": "Sai Baba Temple",
+    "lat": 17.338077,
+    "lon": 78.383984,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/515013276",
+    "type": "temple",
+    "name": "Ganesh Mndapam",
+    "lat": 17.340208,
+    "lon": 78.378571,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/515013285",
+    "type": "landmark",
+    "name": "Rock Church",
+    "lat": 17.339594,
+    "lon": 78.384414,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/515014654",
+    "type": "school",
+    "name": "Rock School",
+    "lat": 17.340612,
+    "lon": 78.384495,
+    "dataSource": "osm",
+    "osmTag": "school"
+  },
+  {
+    "id": "way/516210936",
+    "type": "temple",
+    "name": "Maisamma Devalayam",
+    "lat": 17.333683,
+    "lon": 78.39389,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/550578074",
+    "type": "school",
+    "name": "Pranathi Vidyalaya School",
+    "lat": 17.337532,
+    "lon": 78.383732,
+    "dataSource": "osm",
+    "osmTag": "school"
+  },
+  {
+    "id": "way/670633707",
+    "type": "temple",
+    "name": "temple",
+    "lat": 17.341526,
+    "lon": 78.361074,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/681495412",
+    "type": "school",
+    "name": "Sreenidhi International School",
+    "lat": 17.339141,
+    "lon": 78.342405,
+    "dataSource": "osm",
+    "osmTag": "school"
+  },
+  {
+    "id": "way/695655536",
+    "type": "hospital",
+    "name": "Vijaya Lakshmi Hospital",
+    "lat": 17.265011,
+    "lon": 78.388931,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "way/698701428",
+    "type": "hospital",
+    "name": "Bhaskar General Hospital",
+    "lat": 17.332635,
+    "lon": 78.299903,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "way/737506815",
+    "type": "school",
+    "name": "AAR Mahaveer Engineering College",
+    "lat": 17.307545,
+    "lon": 78.455394,
+    "dataSource": "osm",
+    "osmTag": "college"
+  },
+  {
+    "id": "way/756207301",
+    "type": "temple",
+    "name": "Unnamed Hindu Temple",
+    "lat": 17.18586,
+    "lon": 78.330168,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/772164399",
+    "type": "junction",
+    "name": "Chilkur",
+    "lat": 17.337726,
+    "lon": 78.313376,
+    "dataSource": "osm"
+  },
+  {
+    "id": "way/776411864",
+    "type": "landmark",
+    "name": "rock church",
+    "lat": 17.341707,
+    "lon": 78.36173,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/776658792",
+    "type": "school",
+    "name": "Lords Institute of Engineering & Technology",
+    "lat": 17.341857,
+    "lon": 78.368024,
+    "dataSource": "osm",
+    "osmTag": "college"
+  },
+  {
+    "id": "way/787952717",
+    "type": "school",
+    "name": "Sri Saraswathi Shishu Mandir",
+    "lat": 17.344978,
+    "lon": 78.393941,
+    "dataSource": "osm",
+    "osmTag": "school"
+  },
+  {
+    "id": "way/787966250",
+    "type": "school",
+    "name": "ZP High School",
+    "lat": 17.336384,
+    "lon": 78.391923,
+    "dataSource": "osm",
+    "osmTag": "school"
+  },
+  {
+    "id": "way/788002269",
+    "type": "school",
+    "name": "Noble School",
+    "lat": 17.330086,
+    "lon": 78.38139,
+    "dataSource": "osm",
+    "osmTag": "school"
+  },
+  {
+    "id": "way/790167904",
+    "type": "landmark",
+    "name": "New Jerusalem Church",
+    "lat": 17.338757,
+    "lon": 78.372864,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/790167906",
+    "type": "temple",
+    "name": "Hanuman Temple Sannidanam",
+    "lat": 17.338573,
+    "lon": 78.372821,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/867980241",
+    "type": "school",
+    "name": "Governament High School",
+    "lat": 17.320403,
+    "lon": 78.404615,
+    "dataSource": "osm",
+    "osmTag": "school"
+  },
+  {
+    "id": "way/874573425",
+    "type": "hospital",
+    "name": "Indira Hospital",
+    "lat": 17.2653,
+    "lon": 78.39125,
+    "dataSource": "osm",
+    "osmTag": "hospital"
+  },
+  {
+    "id": "way/903250432",
+    "type": "petrol_pump",
+    "name": "Reliance petrol bunk -Fidalis fuel point",
+    "lat": 17.349619,
+    "lon": 78.416478,
+    "dataSource": "osm",
+    "osmTag": "fuel"
+  },
+  {
+    "id": "way/1015402348",
+    "type": "school",
+    "name": "Sloka School",
+    "lat": 17.347714,
+    "lon": 78.322866,
+    "dataSource": "osm",
+    "osmTag": "school"
+  },
+  {
+    "id": "way/1015402350",
+    "type": "school",
+    "name": "VJIT Ground",
+    "lat": 17.346693,
+    "lon": 78.322927,
+    "dataSource": "osm",
+    "osmTag": "university"
+  },
+  {
+    "id": "way/1015403236",
+    "type": "landmark",
+    "name": "Masjid-E-Razzaq",
+    "lat": 17.346622,
+    "lon": 78.327363,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/1062257333",
+    "type": "temple",
+    "name": "Unnamed Hindu Temple",
+    "lat": 17.228457,
+    "lon": 78.397993,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/1177231442",
+    "type": "temple",
+    "name": "Unnamed Hindu Temple",
+    "lat": 17.184866,
+    "lon": 78.333974,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/1177450741",
+    "type": "temple",
+    "name": "Unnamed Hindu Temple",
+    "lat": 17.185838,
+    "lon": 78.333776,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/1177450742",
+    "type": "temple",
+    "name": "Unnamed Hindu Temple",
+    "lat": 17.18577,
+    "lon": 78.332638,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/1177450743",
+    "type": "temple",
+    "name": "Unnamed Hindu Temple",
+    "lat": 17.185253,
+    "lon": 78.333241,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/1225570312",
+    "type": "petrol_pump",
+    "name": "Indian Oil Petrol Pump",
+    "lat": 17.336476,
+    "lon": 78.468401,
+    "dataSource": "osm",
+    "osmTag": "fuel"
+  },
+  {
+    "id": "way/1496346444",
+    "type": "school",
+    "name": "Agriculture Research Instuite",
+    "lat": 17.325385,
+    "lon": 78.393846,
+    "dataSource": "osm",
+    "osmTag": "university"
+  },
+  {
+    "id": "way/1500237699",
+    "type": "temple",
+    "name": "Sri Sita Rama Chandra Swami Temple",
+    "lat": 17.257156,
+    "lon": 78.345101,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/1544841405",
+    "type": "hospital",
+    "name": "Unnamed Hospital",
+    "lat": 17.34821,
+    "lon": 78.392353,
+    "dataSource": "osm",
+    "nameIsFallback": true,
+    "osmTag": "hospital"
+  },
+  {
+    "id": "way/1573661354",
+    "type": "temple",
+    "name": "Pochamma temple",
+    "lat": 17.258403,
+    "lon": 78.340117,
+    "dataSource": "osm",
+    "osmTag": "place_of_worship"
+  },
+  {
+    "id": "way/1573661367",
+    "type": "school",
+    "name": "Oasis School of Excellence",
+    "lat": 17.262788,
+    "lon": 78.352333,
+    "dataSource": "osm",
+    "osmTag": "school"
+  },
+  {
+    "id": "relation/6426218",
+    "type": "junction",
+    "name": "Aramghar Crossroads",
+    "lat": 17.321693,
+    "lon": 78.431943,
+    "dataSource": "osm"
+  },
+  {
+    "id": "relation/6427708",
+    "type": "junction",
+    "name": "PDPC Junction",
+    "lat": 17.345408,
+    "lon": 78.415915,
+    "dataSource": "osm"
+  }
+]

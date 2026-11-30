@@ -1,0 +1,662 @@
+[
+ {
+  "text": "Hyderabad side doosre petrol pump ke paas",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump"
+   ],
+   "ordinal": 2,
+   "direction": "Hyderabad side",
+   "urgent": false
+  }
+ },
+ {
+  "text": "dusra petrol bank ke baad school",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "school"
+   ],
+   "ordinal": 2,
+   "urgent": false
+  }
+ },
+ {
+  "text": "saans nahi aa rahi, doosre petrol pump ke paas",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump"
+   ],
+   "ordinal": 2,
+   "urgent": true
+  }
+ },
+ {
+  "text": "second petrol bunk tarvata school pakkana",
+  "lang": "te-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "school"
+   ],
+   "ordinal": 2,
+   "urgent": false
+  }
+ },
+ {
+  "text": "mandir ke saamne",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "temple"
+   ],
+   "urgent": false
+  }
+ },
+ {
+  "text": "pehla petrol pump ke paas",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump"
+   ],
+   "ordinal": 1,
+   "urgent": false
+  }
+ },
+ {
+  "text": "teesra petrol pump ke baad mandir",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "temple"
+   ],
+   "ordinal": 3,
+   "urgent": false
+  }
+ },
+ {
+  "text": "first petrol bunk daggara",
+  "lang": "te-IN",
+  "expect": {
+   "types": [
+    "petrol_pump"
+   ],
+   "ordinal": 1,
+   "urgent": false
+  }
+ },
+ {
+  "text": "gudi daggara accident ayindi",
+  "lang": "te-IN",
+  "expect": {
+   "types": [
+    "temple"
+   ],
+   "urgent": true
+  }
+ },
+ {
+  "text": "school ke paas accident hua hai",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "school"
+   ],
+   "urgent": true
+  }
+ },
+ {
+  "text": "Bengaluru side second petrol bunk",
+  "lang": "te-IN",
+  "expect": {
+   "types": [
+    "petrol_pump"
+   ],
+   "ordinal": 2,
+   "direction": "Bengaluru side",
+   "urgent": false
+  }
+ },
+ {
+  "text": "highway pe doosre petrol pump ke baad school ke paas",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "school"
+   ],
+   "ordinal": 2,
+   "urgent": false
+  }
+ },
+ {
+  "text": "badi ke paas petrol bunk",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "school",
+    "petrol_pump"
+   ],
+   "urgent": false
+  }
+ },
+ {
+  "text": "temple opposite petrol pump",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "temple",
+    "petrol_pump"
+   ],
+   "urgent": false
+  }
+ },
+ {
+  "text": "rendo petrol bunk tarvata gudi",
+  "lang": "te-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "temple"
+   ],
+   "ordinal": 2,
+   "urgent": false
+  }
+ },
+ {
+  "text": "khoon beh raha hai, mandir ke peeche",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "temple"
+   ],
+   "urgent": true
+  }
+ },
+ {
+  "text": "petrol pump ke paas bada peepal ka ped",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump"
+   ],
+   "urgent": false
+  }
+ },
+ {
+  "text": "doosra mandir ke paas",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "temple"
+   ],
+   "ordinal": 2,
+   "urgent": false
+  }
+ },
+ {
+  "text": "third petrol bunk near school",
+  "lang": "te-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "school"
+   ],
+   "ordinal": 3,
+   "urgent": false
+  }
+ },
+ {
+  "text": "Hyderabad vaipu first gudi",
+  "lang": "te-IN",
+  "expect": {
+   "types": [
+    "temple"
+   ],
+   "ordinal": 1,
+   "direction": "Hyderabad side",
+   "urgent": false
+  }
+ },
+ {
+  "text": "behosh ho gaye hain, school ke saamne",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "school"
+   ],
+   "urgent": true
+  }
+ },
+ {
+  "text": "petrol bank ke baad mandir ke paas",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "temple"
+   ],
+   "urgent": false
+  }
+ },
+ {
+  "text": "second school ke paas",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "school"
+   ],
+   "ordinal": 2,
+   "urgent": false
+  }
+ },
+ {
+  "text": "doosre petrol pump ke saamne",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump"
+   ],
+   "ordinal": 2,
+   "urgent": false
+  }
+ },
+ {
+  "text": "pathshala daggara",
+  "lang": "te-IN",
+  "expect": {
+   "types": [
+    "school"
+   ],
+   "urgent": false
+  }
+ },
+ {
+  "text": "Bengaluru ki taraf pehla mandir",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "temple"
+   ],
+   "ordinal": 1,
+   "direction": "Bengaluru side",
+   "urgent": false
+  }
+ },
+ {
+  "text": "heart attack, doosre petrol pump ke paas",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump"
+   ],
+   "ordinal": 2,
+   "urgent": true
+  }
+ },
+ {
+  "text": "petrol bunk pakkana gudi",
+  "lang": "te-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "temple"
+   ],
+   "urgent": false
+  }
+ },
+ {
+  "text": "teesre mandir ke baad school",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "temple",
+    "school"
+   ],
+   "ordinal": 3,
+   "urgent": false
+  }
+ },
+ {
+  "text": "school ke peeche mandir",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "school",
+    "temple"
+   ],
+   "urgent": false
+  }
+ },
+ {
+  "text": "oopiri adatledu, petrol bunk daggara",
+  "lang": "te-IN",
+  "expect": {
+   "types": [
+    "petrol_pump"
+   ],
+   "urgent": true
+  }
+ },
+ {
+  "text": "first petrol pump after toll",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump"
+   ],
+   "ordinal": 1,
+   "urgent": false
+  }
+ },
+ {
+  "text": "doosra petrol pump",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump"
+   ],
+   "ordinal": 2,
+   "urgent": false
+  }
+ },
+ {
+  "text": "mandir aur school ke beech",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "temple",
+    "school"
+   ],
+   "urgent": false
+  }
+ },
+ {
+  "text": "petrol pump ke baad doosra school",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "school"
+   ],
+   "urgent": false
+  }
+ },
+ {
+  "text": "Hyderabad side pehla petrol pump ke baad mandir",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "temple"
+   ],
+   "ordinal": 1,
+   "direction": "Hyderabad side",
+   "urgent": false
+  }
+ },
+ {
+  "text": "temple daggara school",
+  "lang": "te-IN",
+  "expect": {
+   "types": [
+    "temple",
+    "school"
+   ],
+   "urgent": false
+  }
+ },
+ {
+  "text": "gaadi palat gayi, teesre petrol pump ke paas",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump"
+   ],
+   "ordinal": 3,
+   "urgent": true
+  }
+ },
+ {
+  "text": "petrol pamp ke paas",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump"
+   ],
+   "urgent": false
+  }
+ },
+ {
+  "text": "skool ke saamne",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "school"
+   ],
+   "urgent": false
+  }
+ },
+ {
+  "text": "இரண்டாவது பெட்ரோல் பங்க் தாண்டி பள்ளிக்கு அருகில்",
+  "lang": "ta-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "school"
+   ],
+   "urgent": false,
+   "ordinal": 2
+  }
+ },
+ {
+  "text": "முதல் கோவில் அருகில் விபத்து",
+  "lang": "ta-IN",
+  "expect": {
+   "types": [
+    "temple"
+   ],
+   "urgent": true,
+   "ordinal": 1
+  }
+ },
+ {
+  "text": "randavathu petrol bunk thaandi kovil pakkathula",
+  "lang": "ta-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "temple"
+   ],
+   "urgent": false,
+   "ordinal": 2
+  }
+ },
+ {
+  "text": "ಎರಡನೇ ಪೆಟ್ರೋಲ್ ಬಂಕ್ ನಂತರ ಶಾಲೆಯ ಹತ್ತಿರ",
+  "lang": "kn-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "school"
+   ],
+   "urgent": false,
+   "ordinal": 2
+  }
+ },
+ {
+  "text": "eradane petrol bunk nantara shaale hathira",
+  "lang": "kn-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "school"
+   ],
+   "urgent": false,
+   "ordinal": 2
+  }
+ },
+ {
+  "text": "ಮೊದಲ ದೇವಸ್ಥಾನದ ಎದುರು ರಕ್ತ ಬರುತ್ತಿದೆ",
+  "lang": "kn-IN",
+  "expect": {
+   "types": [
+    "temple"
+   ],
+   "urgent": true,
+   "ordinal": 1
+  }
+ },
+ {
+  "text": "രണ്ടാമത്തെ പെട്രോൾ പമ്പ് കഴിഞ്ഞ് അമ്പലത്തിന്റെ അടുത്ത്",
+  "lang": "ml-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "temple"
+   ],
+   "urgent": false,
+   "ordinal": 2
+  }
+ },
+ {
+  "text": "സ്കൂളിന്റെ മുന്നിൽ അപകടം",
+  "lang": "ml-IN",
+  "expect": {
+   "types": [
+    "school"
+   ],
+   "urgent": true
+  }
+ },
+ {
+  "text": "दुसरा पेट्रोल पंप नंतर शाळा जवळ, अपघात झाला",
+  "lang": "mr-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "school"
+   ],
+   "urgent": true,
+   "ordinal": 2
+  }
+ },
+ {
+  "text": "पहिला मंदिर समोर",
+  "lang": "mr-IN",
+  "expect": {
+   "types": [
+    "temple"
+   ],
+   "urgent": false,
+   "ordinal": 1
+  }
+ },
+ {
+  "text": "দ্বিতীয় পেট্রোল পাম্প পরে স্কুলের কাছে",
+  "lang": "bn-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "school"
+   ],
+   "urgent": false,
+   "ordinal": 2
+  }
+ },
+ {
+  "text": "মন্দিরের পাশে দুর্ঘটনা",
+  "lang": "bn-IN",
+  "expect": {
+   "types": [
+    "temple"
+   ],
+   "urgent": true
+  }
+ },
+ {
+  "text": "બીજો પેટ્રોલ પંપ પછી શાળા પાસે",
+  "lang": "gu-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "school"
+   ],
+   "urgent": false,
+   "ordinal": 2
+  }
+ },
+ {
+  "text": "મંદિર સામે અકસ્માત",
+  "lang": "gu-IN",
+  "expect": {
+   "types": [
+    "temple"
+   ],
+   "urgent": true
+  }
+ },
+ {
+  "text": "ਦੂਜਾ ਪੈਟਰੋਲ ਪੰਪ ਤੋਂ ਬਾਅਦ ਸਕੂਲ ਦੇ ਕੋਲ",
+  "lang": "pa-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "school"
+   ],
+   "urgent": false,
+   "ordinal": 2
+  }
+ },
+ {
+  "text": "ਮੰਦਰ ਦੇ ਨੇੜੇ ਹਾਦਸਾ",
+  "lang": "pa-IN",
+  "expect": {
+   "types": [
+    "temple"
+   ],
+   "urgent": true
+  }
+ },
+ {
+  "text": "ଦ୍ୱିତୀୟ ପେଟ୍ରୋଲ ପମ୍ପ ପରେ ସ୍କୁଲ ପାଖରେ",
+  "lang": "or-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "school"
+   ],
+   "urgent": false,
+   "ordinal": 2
+  }
+ },
+ {
+  "text": "doosre petrol pumpp ke paas skhool",
+  "lang": "hi-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "school"
+   ],
+   "urgent": false,
+   "ordinal": 2
+  }
+ },
+ {
+  "text": "secnd petrol bunk tarvatha gudi",
+  "lang": "te-IN",
+  "expect": {
+   "types": [
+    "petrol_pump",
+    "temple"
+   ],
+   "urgent": false,
+   "ordinal": 2
+  }
+ }
+]
