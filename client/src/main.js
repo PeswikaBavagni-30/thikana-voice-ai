@@ -733,6 +733,15 @@ async function bootstrapApp() {
   let lastFind = { text: '', at: 0 };
   async function findLocation(text, lang, channel = 'laptop') {
     if (!String(text || '').trim()) {
+      const fromLog = [...document.querySelectorAll('#phone-convo-log > div')]
+        .map((d) => d.textContent || '')
+        .filter((s) => s.startsWith('Caller:'))
+        .map((s) => s.replace(/^Caller:\s*/, '').trim())
+        .filter(Boolean)
+        .join('. ');
+      text = fromLog || (window.__thikanaPhoneLines || []).join('. ');
+    }
+    if (!String(text || '').trim()) {
       showFriendlyError('Please enter or speak a landmark description first.');
       return;
     }
