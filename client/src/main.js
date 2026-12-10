@@ -1270,28 +1270,30 @@ async function bootstrapApp() {
     },
     onFinal: (t, lang) => {
       document.querySelector('.qr-overlay')?.remove();
+      const appendConvo = (role, msg) => {
+        let log = document.querySelector('#phone-convo-log');
+        if (!log) {
+          const host = document.querySelector('#controls-panel') || document.querySelector('.controls-card') || document.body;
+          log = document.createElement('div');
+          log.id = 'phone-convo-log';
+          log.style.cssText = 'margin-top:10px;max-height:220px;overflow-y:auto;background:#0b1018;border:1px solid #1e2736;border-radius:8px;padding:10px;font-size:12px;display:flex;flex-direction:column;gap:6px';
+          log.innerHTML = '<div style="font-size:10px;font-weight:700;color:#8b98a9;letter-spacing:.05em">CONVERSATION</div>';
+          host.appendChild(log);
+        }
+        const row = document.createElement('div');
+        const color = role === 'Thikana' ? '#22c55e' : '#38bdf8';
+        row.innerHTML = `<b style="color:${color}">${role}:</b> ${String(msg).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]))}`;
+        log.appendChild(row);
+        log.scrollTop = log.scrollHeight;
+      };
       if (String(t || '').startsWith('__AI__:')) {
         const aiText = t.slice(7);
         controlsPanel.setVoiceStatus(`Thikana: ${aiText}`, 'asking');
-        const log = document.querySelector('#convo-log');
-        if (log) {
-          const row = document.createElement('div');
-          row.className = 'convo-row';
-          row.innerHTML = `<b style="color:#22c55e">Thikana:</b> ${aiText.replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]))}`;
-          log.appendChild(row);
-          log.scrollTop = log.scrollHeight;
-        }
+        appendConvo('Thikana', aiText);
         return;
       }
       controlsPanel.setTranscriptText(t);
-      const log = document.querySelector('#convo-log');
-      if (log) {
-        const row = document.createElement('div');
-        row.className = 'convo-row';
-        row.innerHTML = `<b style="color:#38bdf8">Caller:</b> ${String(t).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]))}`;
-        log.appendChild(row);
-        log.scrollTop = log.scrollHeight;
-      }
+      appendConvo('Caller', t);
       if (/^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara|హలో|హాయ్|నమస్కారం|నమస్తే|हेलो|हाय|नमस्ते)\s*[.!?]*\s*$/i.test(t)) return;
       bottomBar.startTimer();
     },
