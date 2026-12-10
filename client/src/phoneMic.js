@@ -10,7 +10,7 @@ import QRCode from 'qrcode';
 import { io } from 'socket.io-client';
 import { createVoiceEngine, isSpeechRecognitionSupported } from './voice/voiceEngine.js';
 import { LANGS } from './voice/callScript.js';
-import { detectLang } from './voice/detectLang.js';
+import { detectCallerLang } from './voice/detectLang.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -57,7 +57,7 @@ export function renderPhoneMic(root) {
       .catch(() => setState('No connection. Check the internet and try again.', 'bad'));
 
   const sendFinal = (text) => {
-    const detected = detectLang(text);
+    const detected = detectCallerLang(text);
     if (detected && detected !== lang) {
       lang = detected;
       $('#pm-langsel').value = lang;
