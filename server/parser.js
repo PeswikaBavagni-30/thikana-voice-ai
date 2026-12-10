@@ -344,6 +344,7 @@ let endCues = [];
  * recognises as travel-direction cues. Called by the data loader.
  */
 export function setRoadEndLabels(labels) {
+  protectFuzzyWords([labels?.endA, labels?.endB]);
   endCues = [labels?.endA, labels?.endB]
     .filter(Boolean)
     .map((label) => ({ label, patterns: [label.toLowerCase(), ...directionPatternsForLabel(label)] }));
@@ -391,10 +392,18 @@ function editDistance(a, b, max) {
  * Replaces near-miss romanized tokens (e.g. "petrl", "skhool", "tarvatha")
  * with the closest known vocabulary word. 1 edit for 5-7 letters, 2 for 8+.
  */
+// Place and road-end names of loaded corridors ("Narsingi") are real words, not mishearings.
+const FUZZY_PROTECTED = new Set();
+export function protectFuzzyWords(texts = []) {
+  for (const t of texts) {
+    for (const w of String(t || '').toLowerCase().split(/[^a-z]+/)) if (w.length >= 5) FUZZY_PROTECTED.add(w);
+  }
+}
+
 export function fuzzyCorrect(text) {
   return text.replace(/[A-Za-z]{5,}/g, (word) => {
     const w = word.toLowerCase();
-    if (FUZZY_VOCAB.has(w) || FUZZY_STOP.has(w)) return word;
+    if (FUZZY_VOCAB.has(w) || FUZZY_STOP.has(w) || FUZZY_PROTECTED.has(w)) return word;
     const max = w.length >= 8 ? 2 : 1;
     let best = null;
     let bestD = max + 1;
@@ -717,7 +726,21 @@ export function parseTranscript(text, _lang = 'mixed', customLandmarks = []) {
     };
   }
 
-  const mentions = findLandmarkMentions(input, customLandmarks);
+  // Words inside a direction phrase ("towards IFFCO Chowk", "Silk Board side") are not landmarks.
+  const directionSpans = [];
+  for (const cue of endCues) {
+    for (const p of cue.patterns) {
+      if (!mayContain(input, p)) continue;
+      const re = buildBoundaryRegex(p, true);
+      let m;
+      while ((m = re.exec(input)) !== null) {
+        directionSpans.push([m.index, m.index + m[0].length]);
+        if (m[0].length === 0) re.lastIndex += 1;
+      }
+    }
+  }
+  const mentions = findLandmarkMentions(input, customLandmarks)
+    .filter((mm) => !directionSpans.some(([a, b]) => mm.start >= a && mm.end <= b));
   const landmarks = [];
   const relationSources = [];
   let consumedEnd = 0;
@@ -786,8 +809,11 @@ export function parseTranscript(text, _lang = 'mixed', customLandmarks = []) {
       if (!mayContain(input, p)) continue;
       const re = buildBoundaryRegex(p, true);
       let m;
+      const generic = !endCues.includes(cue);
       while ((m = re.exec(input)) !== null) {
-        if (m.index > directionPos) {
+        // "city side" inside "Electronic City side": the road's own end name wins.
+        const inside = generic && directionSpans.some(([a, b]) => m.index >= a && m.index + m[0].length <= b);
+        if (!inside && m.index > directionPos) {
           directionPos = m.index;
           direction = cue.label;
         }

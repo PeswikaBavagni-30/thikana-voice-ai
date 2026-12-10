@@ -68,7 +68,8 @@ describe('Optional LLM parser & schema validation', () => {
       env: { LLM_API_KEY: 'sk-test' },
       fetchFn: invalidSchemaFetch,
     });
-    assert.equal(res1.mode, 'offline');
+    // The rules understood it, so the AI is not needed: still the rule parse.
+    assert.ok(['rules', 'offline'].includes(res1.mode));
     assert.equal(res1.parsed.landmarks[0].type, 'petrol_pump');
 
     const failingFetch = async () => {
@@ -78,7 +79,7 @@ describe('Optional LLM parser & schema validation', () => {
       env: { LLM_API_KEY: 'sk-test' },
       fetchFn: failingFetch,
     });
-    assert.equal(res2.mode, 'offline');
+    assert.ok(['rules', 'offline'].includes(res2.mode));
     assert.equal(res2.parsed.urgent, true);
 
     assert.throws(() => validateParsedSchema({ landmarks: [] }), /urgent/i);
@@ -207,7 +208,12 @@ describe('voice-first additions', () => {
   it('picks STT provider from env, preferring Sarvam, and none by default', () => {
     assert.equal(getSttProvider({}), 'none');
     assert.equal(getSttProvider({ WHISPER_API_KEY: 'x' }), 'whisper');
-    assert.equal(getSttProvider({ WHISPER_API_KEY: 'x', SARVAM_API_KEY: 'y' }), 'sarvam');
+    // Whisper is preferred over Sarvam (Wispr hackathon: OpenAI Whisper + Bhashini).
+    assert.equal(getSttProvider({ WHISPER_API_KEY: 'x', SARVAM_API_KEY: 'y' }), 'whisper');
+    const both = { WHISPER_API_KEY: 'x', BHASHINI_USER_ID: 'u', BHASHINI_API_KEY: 'k' };
+    assert.equal(getSttProvider(both, 'hi-IN'), 'whisper');
+    assert.equal(getSttProvider(both, 'te-IN'), 'bhashini');
+    assert.equal(getSttProvider({ ...both, STT_PROVIDER: 'bhashini' }, 'en-IN'), 'bhashini');
   });
 
   it('keeps unreviewed first-aid speech switched off', () => {

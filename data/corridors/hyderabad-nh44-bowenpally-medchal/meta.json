@@ -1,0 +1,25 @@
+{
+  "id": "hyderabad-nh44-bowenpally-medchal",
+  "name": "NH44 Bowenpally–Medchal",
+  "city": "Hyderabad",
+  "aliases": [
+    "nh44",
+    "nh 44",
+    "medchal highway",
+    "kompally",
+    "bowenpally"
+  ],
+  "source": "osm",
+  "verified": true,
+  "generatedAt": "2026-12-06T17:30:09.574Z",
+  "from": {
+    "lat": 17.47,
+    "lon": 78.485,
+    "label": "Bowenpally"
+  },
+  "to": {
+    "lat": 17.629,
+    "lon": 78.481,
+    "label": "Medchal"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "delhi-ncr-nh44-mukarba-chowk-kundli",
+  "name": "NH44 Mukarba Chowk–Kundli",
+  "city": "Delhi NCR",
+  "aliases": [
+    "gt karnal road",
+    "nh44 delhi",
+    "kundli",
+    "alipur"
+  ],
+  "source": "osm",
+  "verified": false,
+  "generatedAt": "2026-12-06T17:39:41.016Z",
+  "from": {
+    "lat": 28.732,
+    "lon": 77.155,
+    "label": "Mukarba Chowk"
+  },
+  "to": {
+    "lat": 28.878,
+    "lon": 77.121,
+    "label": "Kundli"
+  }
+}

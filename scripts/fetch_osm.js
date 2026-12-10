@@ -9,6 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 
 const DEFAULT_OVERPASS_URLS = [
   'https://overpass-api.de/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
 ];
 
@@ -508,10 +509,15 @@ export async function queryOverpass(
     fetchFn = fetch,
     urls = process.env.OVERPASS_URL ? [process.env.OVERPASS_URL] : DEFAULT_OVERPASS_URLS,
     timeoutMs = 55000,
+    rounds = 3,
+    backoffMs = Number(process.env.OVERPASS_BACKOFF_MS ?? 4000),
   } = {}
 ) {
   let lastError = null;
 
+  // Public servers are often busy: try every mirror, then back off and try them all again.
+  for (let round = 0; round < rounds; round += 1) {
+    if (round > 0) await new Promise((r) => setTimeout(r, backoffMs * round));
   for (const url of urls) {
     let response;
     try {
@@ -519,7 +525,8 @@ export async function queryOverpass(
         method: 'POST',
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-          'User-Agent': 'Thikana-Prototype/0.2 (emergency-dispatch-research)',
+          Accept: 'application/json',
+          'User-Agent': 'Thikana-Prototype/0.3 (emergency-dispatch-research)',
         },
         body: new URLSearchParams({ data: query }),
         signal: AbortSignal.timeout(timeoutMs),
@@ -543,7 +550,7 @@ export async function queryOverpass(
       continue;
     }
 
-    if (response.status === 504 || response.status === 503) {
+    if (response.status === 504 || response.status === 503 || response.status === 502) {
       lastError = new Error(
         `Overpass API is busy or timed out (HTTP ${response.status}) at ${url}.`
       );
@@ -577,6 +584,7 @@ export async function queryOverpass(
     }
 
     return data;
+  }
   }
 
   throw lastError || new Error('Failed to query Overpass API.');

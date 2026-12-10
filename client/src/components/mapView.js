@@ -1,5 +1,6 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { ambulanceIcon } from './ambulanceMarker.js';
 
 const TYPE_SHORT = {
   petrol_pump: 'P',
@@ -38,24 +39,32 @@ export function mountMapView(container, callbacks = {}) {
   container.innerHTML = `
     <div class="card map-card">
       <div class="map-topbar">
-        <h2 class="card-title">Dispatch Map</h2>
+        <h2 class="card-title">Incident map</h2>
+        <select id="area-select" class="select select-sm" aria-label="Map area" title="Map area (view only: each call finds its own road)"></select>
+        <details class="map-legend-wrap">
+          <summary>Legend</summary>
+          <div class="map-legend" aria-label="Map legend">
+            <span><span class="legend-dot" style="background:#e11d2e;"></span>Incident</span>
+            <span><span class="legend-dot" style="background:#3b82f6;"></span>Caller</span>
+            <span><span class="legend-dot" style="background:#22c55e;"></span>Ambulance</span>
+            <span><span class="legend-dot" style="background:#9ca3af;"></span>Road</span>
+            <span><span class="legend-dot" style="background:#ea580c;"></span>Petrol (P)</span>
+            <span><span class="legend-dot" style="background:#2563eb;"></span>School (S)</span>
+            <span><span class="legend-dot" style="background:#7c3aed;"></span>Temple (T)</span>
+            <span><span class="legend-dot" style="background:#db2777;"></span>Hospital (H)</span>
+            <span><span class="legend-dot" style="background:#0284c7;"></span>Bus/Jct (B/J)</span>
+            <span><span class="legend-dot" style="background:#ffffff;"></span>Saved (C)</span>
+          </div>
+        </details>
         <label class="gps-toggle">
           <input id="sim-gps-checkbox" type="checkbox" />
           <span>Simulate phone location</span>
         </label>
       </div>
-      <div class="map-legend" aria-label="Map legend">
-        <span><span class="legend-dot" style="background:#ff2d3d;"></span>Highway</span>
-        <span><span class="legend-dot" style="background:#ea580c;"></span>Petrol (P)</span>
-        <span><span class="legend-dot" style="background:#2563eb;"></span>School (S)</span>
-        <span><span class="legend-dot" style="background:#7c3aed;"></span>Temple (T)</span>
-        <span><span class="legend-dot" style="background:#db2777;"></span>Hospital (H)</span>
-        <span><span class="legend-dot" style="background:#0284c7;"></span>Bus/Jct (B/J)</span>
-        <span><span class="legend-dot" style="background:#ffffff;"></span>Saved (C)</span>
-      </div>
       <div id="sim-gps-readout" class="gps-readout" hidden></div>
       <div id="map-offline-note" class="map-offline-note" hidden>
-        Map tiles failed to load — showing road corridor and landmarks in offline vector mode.
+        <span>⚠ Some map pictures did not load (slow or no internet). Roads, landmarks and pins still work.</span>
+        <button id="map-retry-btn" type="button" class="btn btn-sm">Retry map</button>
       </div>
       <div id="leaflet-map" class="map-canvas" role="region" aria-label="Interactive dispatch map"></div>
     </div>
@@ -72,30 +81,68 @@ export function mountMapView(container, callbacks = {}) {
     zoomControl: true,
   });
 
-  let tileErrorCount = 0;
-  const tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  // Map pictures come through the server's tile cache (OSM, or MapTiler with MAPTILER_KEY).
+  // A few failures show a clear "Retry map" note instead of silent grey squares.
+  let tileErrors = 0;
+  let tileLoads = 0;
+  const tileLayer = L.tileLayer('/tiles/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; OpenStreetMap contributors',
   });
+  fetch('/api/system').then((r) => r.json()).then((sys) => {
+    if (sys?.tileAttribution && /maptiler/i.test(sys.tileAttribution)) {
+      map.attributionControl.removeAttribution('&copy; OpenStreetMap contributors');
+      map.attributionControl.addAttribution('&copy; MapTiler &copy; OpenStreetMap contributors');
+    }
+  }).catch(() => {});
 
-  tileLayer.on('tileerror', () => {
-    tileErrorCount += 1;
-    if (tileErrorCount >= 1) {
-      offlineNoteEl.hidden = false;
+  const retryTimers = new Set();
+  tileLayer.on('tileerror', (e) => {
+    tileErrors += 1;
+    if (tileErrors >= 3) offlineNoteEl.hidden = false;
+    // Retry this tile once on its own after a short wait.
+    const img = e.tile;
+    if (img && !img.dataset.retried) {
+      img.dataset.retried = '1';
+      const t = window.setTimeout(() => {
+        retryTimers.delete(t);
+        img.src = `${String(img.src).split('?')[0]}?r=${Date.now()}`;
+      }, 2500);
+      retryTimers.add(t);
     }
   });
 
   tileLayer.on('tileload', () => {
+    tileLoads += 1;
+    if (tileLoads > tileErrors * 3) offlineNoteEl.hidden = true;
+  });
+
+  container.querySelector('#map-retry-btn')?.addEventListener('click', () => {
+    tileErrors = 0;
+    tileLoads = 0;
     offlineNoteEl.hidden = true;
+    tileLayer.redraw();
   });
 
   tileLayer.addTo(map);
+
+  // Fewer markers when zoomed out: far → only the recommended / moving ambulance; mid → no unit labels.
+  const syncZoomClass = () => {
+    const z = map.getZoom();
+    mapEl.classList.toggle('zoom-far', z < 12);
+    mapEl.classList.toggle('zoom-mid', z < 14);
+  };
+  map.on('zoomend', syncZoomClass);
+  syncZoomClass();
 
   const roadGroup = L.layerGroup().addTo(map);
   const landmarksGroup = L.layerGroup().addTo(map);
   const customGroup = L.layerGroup().addTo(map);
   const candidatesGroup = L.layerGroup().addTo(map);
   const gpsGroup = L.layerGroup().addTo(map);
+  const unitsGroup = L.layerGroup().addTo(map);
+  const callerGroup = L.layerGroup().addTo(map);
+  const unitMarkers = new Map(); // unitId -> marker
 
   let defaultGpsCoord = [17.295, 78.415];
   let corridorBounds = null;
@@ -194,9 +241,9 @@ export function mountMapView(container, callbacks = {}) {
     let roadBounds = null;
     if (Array.isArray(road?.points) && road.points.length >= 2) {
       const polyline = L.polyline(road.points, {
-        color: '#ff2d3d',
-        weight: 5,
-        opacity: 0.9,
+        color: '#9ca3af',
+        weight: 4,
+        opacity: 0.6,
       });
       polyline.bindTooltip(road.name || 'Highway corridor');
       polyline.addTo(roadGroup);
@@ -321,7 +368,63 @@ export function mountMapView(container, callbacks = {}) {
     }
   }
 
+  /** Places or moves a live ambulance marker. */
+  const unitVariant = new Map(); // unitId -> '' | 'out' | 'best'
+  function setUnitPosition(unitId, label, pos, status = null) {
+    if (!pos || !Number.isFinite(pos.lat) || !Number.isFinite(pos.lon)) return;
+    let m = unitMarkers.get(unitId);
+    const variant = recoBest === unitId ? 'best' : status === 'on_job' || pos.source === 'simulated' || pos.source === 'gps' ? 'live' : status && status !== 'available' ? 'out' : (status ? '' : unitVariant.get(unitId) || '');
+    if (!m) {
+      m = L.marker([pos.lat, pos.lon], { icon: ambulanceIcon(label || unitId, variant), zIndexOffset: 1000 }).addTo(unitsGroup);
+      unitMarkers.set(unitId, m);
+    } else {
+      m.setLatLng([pos.lat, pos.lon]);
+      if (unitVariant.get(unitId) !== variant) m.setIcon(ambulanceIcon(label || unitId, variant));
+    }
+    unitVariant.set(unitId, variant);
+    m.options.unitLabel = label || unitId;
+    m.bindTooltip(`${label || unitId}${pos.source === 'simulated' ? ' · simulated drive' : pos.source === 'base' ? ' · at base' : ' · live GPS'}`);
+  }
+
+  // Recommended ambulance: highlighted marker + its road route to the incident.
+  const recoGroup = L.layerGroup().addTo(map);
+  let recoBest = null;
+  function setRecommendation(best, incident = null) {
+    recoGroup.clearLayers();
+    const prev = recoBest;
+    recoBest = best?.id || null;
+    for (const id of [prev, recoBest]) {
+      const m = id && unitMarkers.get(id);
+      if (m) m.setIcon(ambulanceIcon(m.options.unitLabel, id === recoBest ? 'best' : unitVariant.get(id) === 'out' ? 'out' : ''));
+      if (m) unitVariant.set(id, id === recoBest ? 'best' : unitVariant.get(id) === 'best' ? '' : unitVariant.get(id));
+    }
+    if (!best?.position) return;
+    const pts = best.path?.length > 1 ? best.path : [[best.position.lat, best.position.lon], incident ? [incident.lat, incident.lon] : null].filter(Boolean);
+    L.polyline(pts, { color: '#22c55e', weight: 5, opacity: 0.85, dashArray: best.path ? null : '6 8' }).addTo(recoGroup);
+    if (incident) map.fitBounds(L.latLngBounds([...pts, [incident.lat, incident.lon]]), { padding: [70, 70], maxZoom: 16 });
+  }
+
+  /** Where the CALLER is ("guard at M5 ECity Mall"), shown apart from the incident pins. */
+  function setCallerPlace(place) {
+    callerGroup.clearLayers();
+    if (!place || !Number.isFinite(place.lat)) return;
+    const icon = L.divIcon({
+      className: '',
+      html: '<div class="caller-pin-icon" title="Caller is here, not the incident">Caller</div>',
+      iconSize: [54, 26],
+      iconAnchor: [27, 40], // sits just above the spot, so incident labels never cover it
+    });
+    L.circleMarker([place.lat, place.lon], { radius: 6, color: '#fff', weight: 2, fillColor: '#2563eb', fillOpacity: 1 }).addTo(callerGroup);
+    L.marker([place.lat, place.lon], { icon, zIndexOffset: 2000 })
+      .bindTooltip(`Caller: ${place.name} (not the incident spot)`)
+      .addTo(callerGroup);
+  }
+
   return {
+    setUnitPosition,
+    setRecommendation,
+    areaSelect: container.querySelector('#area-select'),
+    setCallerPlace,
     setDataset,
     renderCustomLandmarks,
     setCandidates,

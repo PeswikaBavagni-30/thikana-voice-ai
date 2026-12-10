@@ -1,0 +1,2989 @@
+[
+ {
+  "id": "node/282771649",
+  "type": "junction",
+  "name": "Wakad Chowk",
+  "lat": 18.592351,
+  "lon": 73.762842,
+  "dataSource": "osm",
+  "osmTag": "traffic_signals"
+ },
+ {
+  "id": "node/680016403",
+  "type": "bus_stop",
+  "name": "Akurdi Village BS",
+  "lat": 18.649813,
+  "lon": 73.779193,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/1065025033",
+  "type": "temple",
+  "name": "Sri Krishna Temple",
+  "lat": 18.657945,
+  "lon": 73.770188,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/1065031996",
+  "type": "temple",
+  "name": "Dakshinmukhi Maruti Mandir",
+  "lat": 18.656989,
+  "lon": 73.768085,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/1065031999",
+  "type": "school",
+  "name": "Kendriya Vidyalaya No. 2 Dehu Road",
+  "lat": 18.673054,
+  "lon": 73.745928,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/1065032000",
+  "type": "school",
+  "name": "Mahatma Gandhi Marathi Vidyalaya",
+  "lat": 18.677018,
+  "lon": 73.734105,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/1065032002",
+  "type": "bus_stop",
+  "name": "Sindhunagar Corner",
+  "lat": 18.65581,
+  "lon": 73.768695,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/1065032008",
+  "type": "hospital",
+  "name": "Ayurvedic Hospital",
+  "lat": 18.654855,
+  "lon": 73.769681,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/1065032009",
+  "type": "school",
+  "name": "Kirti Vidyalaya High School",
+  "lat": 18.657162,
+  "lon": 73.766339,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/1065032014",
+  "type": "bus_stop",
+  "name": "Pradhikaran Corner",
+  "lat": 18.659,
+  "lon": 73.777689,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/1072235063",
+  "type": "hospital",
+  "name": "Anand Hospital",
+  "lat": 18.653935,
+  "lon": 73.764692,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/1429382717",
+  "type": "bus_stop",
+  "name": "Chaphekar Chowk",
+  "lat": 18.630087,
+  "lon": 73.779897,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "node/1684953195",
+  "type": "petrol_pump",
+  "name": "Indian Oil",
+  "lat": 18.59206,
+  "lon": 73.761106,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/1716496732",
+  "type": "school",
+  "name": "Podar International School",
+  "lat": 18.624736,
+  "lon": 73.786542,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/1716496734",
+  "type": "temple",
+  "name": "Oam Ganesh Temple",
+  "lat": 18.619457,
+  "lon": 73.782667,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/1737337085",
+  "type": "landmark",
+  "name": "parmar Tailer",
+  "lat": 18.642931,
+  "lon": 73.771756,
+  "dataSource": "osm",
+  "osmTag": "marketplace"
+ },
+ {
+  "id": "node/1831392293",
+  "type": "junction",
+  "name": "Samrat Chowk",
+  "lat": 18.60454,
+  "lon": 73.76479,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/1849550673",
+  "type": "petrol_pump",
+  "name": "Sambhaji chowk Indian Oil",
+  "lat": 18.647249,
+  "lon": 73.770139,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/2432308802",
+  "type": "landmark",
+  "name": "Akurdi",
+  "lat": 18.648636,
+  "lon": 73.764716,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/2445818924",
+  "type": "bus_stop",
+  "name": "Lokmanya Hospital Pradhikaran",
+  "lat": 18.655856,
+  "lon": 73.773485,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/2445818976",
+  "type": "junction",
+  "name": "Swami Vivekananda Chowk",
+  "lat": 18.656211,
+  "lon": 73.765207,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/2598224289",
+  "type": "junction",
+  "name": "Utkarsh chowk",
+  "lat": 18.594821,
+  "lon": 73.763502,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/3498347004",
+  "type": "petrol_pump",
+  "name": "Hindustan Petroleum",
+  "lat": 18.654518,
+  "lon": 73.781085,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/3498347007",
+  "type": "landmark",
+  "name": "Pradhikaran Police Chowki",
+  "lat": 18.662106,
+  "lon": 73.774177,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/3498347008",
+  "type": "temple",
+  "name": "Shitaladevi Aai Mandir",
+  "lat": 18.650484,
+  "lon": 73.783484,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/4147397408",
+  "type": "temple",
+  "name": "Hanuman & Shani Mandir",
+  "lat": 18.613023,
+  "lon": 73.782872,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/4458797506",
+  "type": "junction",
+  "name": "Jai Bhawani Chowk",
+  "lat": 18.593026,
+  "lon": 73.765486,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/4636853590",
+  "type": "hospital",
+  "name": "Sterling Multi-speciality Hospital",
+  "lat": 18.654752,
+  "lon": 73.76918,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/4694076278",
+  "type": "junction",
+  "name": "Shivachatrapati Chauk",
+  "lat": 18.61286,
+  "lon": 73.77759,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/5518866210",
+  "type": "bus_stop",
+  "name": "Wakad Chowk",
+  "lat": 18.592447,
+  "lon": 73.761619,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5764399442",
+  "type": "landmark",
+  "name": "Dehu Road",
+  "lat": 18.680047,
+  "lon": 73.734331,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/5823516365",
+  "type": "school",
+  "name": "City Pride School",
+  "lat": 18.652034,
+  "lon": 73.772228,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/5851703586",
+  "type": "hospital",
+  "name": "Spandan Hospital, Pune",
+  "lat": 18.614165,
+  "lon": 73.765762,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6280457722",
+  "type": "landmark",
+  "name": "Mata Amritanandamayi Math माता अमृतानंदमयी मठ",
+  "lat": 18.66373,
+  "lon": 73.777854,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/6736015125",
+  "type": "bus_stop",
+  "name": "Savtamali Mandir",
+  "lat": 18.592044,
+  "lon": 73.754301,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/6769546871",
+  "type": "hospital",
+  "name": "NRS hospital",
+  "lat": 18.600721,
+  "lon": 73.775181,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7043164500",
+  "type": "hospital",
+  "name": "Dristi Deep Eye Clinic",
+  "lat": 18.627854,
+  "lon": 73.782987,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7043230055",
+  "type": "hospital",
+  "name": "Ranna Nursing Home",
+  "lat": 18.666363,
+  "lon": 73.781218,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7043399088",
+  "type": "hospital",
+  "name": "Bhalerao ENT Hospital & Laser Centre",
+  "lat": 18.649539,
+  "lon": 73.77773,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7045876797",
+  "type": "hospital",
+  "name": "Latai Clinic",
+  "lat": 18.67337,
+  "lon": 73.734575,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7047404403",
+  "type": "hospital",
+  "name": "Bhoir Hospital, Pune",
+  "lat": 18.614228,
+  "lon": 73.764704,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7048045536",
+  "type": "hospital",
+  "name": "Diwan Hospital",
+  "lat": 18.657911,
+  "lon": 73.776295,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7051920833",
+  "type": "hospital",
+  "name": "Hiremath Nursing Home, Pune",
+  "lat": 18.625974,
+  "lon": 73.783772,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7052469735",
+  "type": "hospital",
+  "name": "Disha Netralaya - Pune",
+  "lat": 18.66472,
+  "lon": 73.78497,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7053870877",
+  "type": "hospital",
+  "name": "Phoenix Hospital, Pune",
+  "lat": 18.604718,
+  "lon": 73.776198,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7054152560",
+  "type": "hospital",
+  "name": "Patil Hospital General and Eye Hospital",
+  "lat": 18.652541,
+  "lon": 73.778061,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7054871130",
+  "type": "hospital",
+  "name": "Morya Clinic",
+  "lat": 18.656849,
+  "lon": 73.775216,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7062497119",
+  "type": "hospital",
+  "name": "Paras Polyclinic and General Hospital",
+  "lat": 18.64366,
+  "lon": 73.771013,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7063077061",
+  "type": "hospital",
+  "name": "Bansal Hospital",
+  "lat": 18.678678,
+  "lon": 73.732731,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7063805492",
+  "type": "hospital",
+  "name": "Ushakiran Eye Hospital",
+  "lat": 18.613399,
+  "lon": 73.766438,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7063808902",
+  "type": "hospital",
+  "name": "Shrikhande Clinic, Pune",
+  "lat": 18.653045,
+  "lon": 73.774874,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7064929849",
+  "type": "hospital",
+  "name": "Ankur Hospital, Shivaji Nagar",
+  "lat": 18.606233,
+  "lon": 73.772975,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7067231714",
+  "type": "hospital",
+  "name": "Shriniwas Hospital",
+  "lat": 18.667278,
+  "lon": 73.784687,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7068194981",
+  "type": "hospital",
+  "name": "Varma Ortho - Surgical Centre",
+  "lat": 18.657051,
+  "lon": 73.769787,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7070050993",
+  "type": "hospital",
+  "name": "Om Shree Swami Samarth Hospital",
+  "lat": 18.634534,
+  "lon": 73.779183,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7070279104",
+  "type": "hospital",
+  "name": "Global Multi Speciality Hospital, Pune",
+  "lat": 18.602682,
+  "lon": 73.777254,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7073048621",
+  "type": "hospital",
+  "name": "Shree Krupa Hospital, Pune",
+  "lat": 18.624352,
+  "lon": 73.786481,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7073944670",
+  "type": "hospital",
+  "name": "Ashwini Hospital, Pune",
+  "lat": 18.643642,
+  "lon": 73.773209,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7076447152",
+  "type": "hospital",
+  "name": "Badade Hospital",
+  "lat": 18.657374,
+  "lon": 73.768251,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7082518997",
+  "type": "hospital",
+  "name": "Polaris Health Care",
+  "lat": 18.599491,
+  "lon": 73.763608,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7082738900",
+  "type": "hospital",
+  "name": "Ameya Netralaya (Eye Hospital)",
+  "lat": 18.659893,
+  "lon": 73.777414,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7085422787",
+  "type": "hospital",
+  "name": "Niranjan Nursing Home",
+  "lat": 18.661771,
+  "lon": 73.773883,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7085422859",
+  "type": "hospital",
+  "name": "Shakun Clinic",
+  "lat": 18.66041,
+  "lon": 73.777549,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7086092367",
+  "type": "hospital",
+  "name": "Chaitanya Hospital",
+  "lat": 18.629582,
+  "lon": 73.780653,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7226727300",
+  "type": "hospital",
+  "name": "PCMC-Walhekarwadi Dispensary",
+  "lat": 18.634208,
+  "lon": 73.758699,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7226727373",
+  "type": "hospital",
+  "name": "PCMC-Akurdi Hospital",
+  "lat": 18.649885,
+  "lon": 73.781999,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7226727406",
+  "type": "hospital",
+  "name": "PCMC-Bijalinagar Dispensary",
+  "lat": 18.641322,
+  "lon": 73.774199,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7226727437",
+  "type": "hospital",
+  "name": "PCMC-Talera Hospital, Chinchwad",
+  "lat": 18.626544,
+  "lon": 73.784354,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7600640290",
+  "type": "bus_stop",
+  "name": "Kalewadi Phata",
+  "lat": 18.604597,
+  "lon": 73.777934,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7610056241",
+  "type": "bus_stop",
+  "name": "Dehu Road Railway Station",
+  "lat": 18.680875,
+  "lon": 73.735404,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/7610080761",
+  "type": "bus_stop",
+  "name": "Nigdi",
+  "lat": 18.659813,
+  "lon": 73.777282,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "node/7649461728",
+  "type": "hospital",
+  "name": "Saijyoti Hospital & ICU",
+  "lat": 18.613832,
+  "lon": 73.763289,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7649461775",
+  "type": "hospital",
+  "name": "Global chemist",
+  "lat": 18.614374,
+  "lon": 73.765738,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7649461798",
+  "type": "hospital",
+  "name": "Tongaonkar Hospital",
+  "lat": 18.653062,
+  "lon": 73.781126,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7649461816",
+  "type": "hospital",
+  "name": "Shree Anand Memorial Hospital",
+  "lat": 18.615838,
+  "lon": 73.77035,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7837166086",
+  "type": "petrol_pump",
+  "name": "HP Fuel Station",
+  "lat": 18.611218,
+  "lon": 73.760438,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/7837166116",
+  "type": "petrol_pump",
+  "name": "Rahul Auto Service",
+  "lat": 18.610639,
+  "lon": 73.760294,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/7843109304",
+  "type": "bus_stop",
+  "name": "Chinchwade Farm",
+  "lat": 18.633338,
+  "lon": 73.76769,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7843127846",
+  "type": "bus_stop",
+  "name": "Akurdi Railway Station",
+  "lat": 18.648988,
+  "lon": 73.765353,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7843127849",
+  "type": "bus_stop",
+  "name": "Ashok Bus Stop",
+  "lat": 18.651178,
+  "lon": 73.77511,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7843127852",
+  "type": "bus_stop",
+  "name": "Akurdi",
+  "lat": 18.650888,
+  "lon": 73.784373,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7843127853",
+  "type": "bus_stop",
+  "name": "Bajaj Auto",
+  "lat": 18.65372,
+  "lon": 73.782117,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7843127854",
+  "type": "bus_stop",
+  "name": "Nigdi Rudra bus parking",
+  "lat": 18.65848,
+  "lon": 73.777913,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/7843127855",
+  "type": "bus_stop",
+  "name": "Nigdi Rudra Bus Parking",
+  "lat": 18.656283,
+  "lon": 73.779954,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7930607885",
+  "type": "school",
+  "name": "Orchids The International School Nigdi",
+  "lat": 18.650695,
+  "lon": 73.769834,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/7930693985",
+  "type": "school",
+  "name": "Orchids The International School Tathawade",
+  "lat": 18.62441,
+  "lon": 73.758374,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/7944597702",
+  "type": "landmark",
+  "name": "Wakad Chowk",
+  "lat": 18.590299,
+  "lon": 73.757559,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/8009618916",
+  "type": "junction",
+  "name": "Janoba Chowk",
+  "lat": 18.598741,
+  "lon": 73.763638,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/8266823683",
+  "type": "hospital",
+  "name": "DR PATIL'S FACE DENTAL HOSPITAL",
+  "lat": 18.628461,
+  "lon": 73.780127,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/8273662071",
+  "type": "hospital",
+  "name": "Medinova Clinics",
+  "lat": 18.590838,
+  "lon": 73.7529,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/8299726166",
+  "type": "junction",
+  "name": "अण्णासाहेब चौक",
+  "lat": 18.607807,
+  "lon": 73.765094,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/8813785008",
+  "type": "hospital",
+  "name": "Ojas Multispeciality Hospital",
+  "lat": 18.643254,
+  "lon": 73.754618,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/8814550418",
+  "type": "hospital",
+  "name": "Jeevanjyoti Hospital",
+  "lat": 18.604892,
+  "lon": 73.77854,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/9381249799",
+  "type": "temple",
+  "name": "Chittarao Ganesh Temple",
+  "lat": 18.619255,
+  "lon": 73.782432,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/9887954431",
+  "type": "bus_stop",
+  "name": "Mankar Chowk",
+  "lat": 18.589742,
+  "lon": 73.774229,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9924598654",
+  "type": "hospital",
+  "name": "पेटल्स लहान मुलांचा व दातांचा दवाखाना",
+  "lat": 18.595821,
+  "lon": 73.771983,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/9924623067",
+  "type": "hospital",
+  "name": "आरोग्यम आयुर्वेद पंचकर्म",
+  "lat": 18.595846,
+  "lon": 73.77211,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/9929225867",
+  "type": "temple",
+  "name": "साई बाबा देऊळ",
+  "lat": 18.5986,
+  "lon": 73.769825,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/9943153970",
+  "type": "hospital",
+  "name": "Dr Patil’s dental hospital",
+  "lat": 18.594706,
+  "lon": 73.768882,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/9944255766",
+  "type": "hospital",
+  "name": "Vardan Clinic",
+  "lat": 18.672732,
+  "lon": 73.732357,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/9949603898",
+  "type": "hospital",
+  "name": "Holistic health clinic",
+  "lat": 18.599153,
+  "lon": 73.77312,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/9950727513",
+  "type": "petrol_pump",
+  "name": "Unnamed Petrol Pump",
+  "lat": 18.612758,
+  "lon": 73.766008,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/9950727515",
+  "type": "hospital",
+  "name": "Nishkarsh Imaging Center",
+  "lat": 18.612301,
+  "lon": 73.765933,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/9950811119",
+  "type": "hospital",
+  "name": "Chest And Dental Care",
+  "lat": 18.611991,
+  "lon": 73.765859,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/9956036438",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 18.59494,
+  "lon": 73.769273,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/9957330125",
+  "type": "hospital",
+  "name": "Tiny steps childcare and vaccination clinic",
+  "lat": 18.598843,
+  "lon": 73.763994,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/9979228818",
+  "type": "temple",
+  "name": "परमार्थ निकेतन",
+  "lat": 18.602154,
+  "lon": 73.776097,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/9979606755",
+  "type": "hospital",
+  "name": "आरोग्य क्लिनिक",
+  "lat": 18.593055,
+  "lon": 73.773407,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/9981925165",
+  "type": "hospital",
+  "name": "Little miracle childrens hospital",
+  "lat": 18.594581,
+  "lon": 73.768781,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/9994019936",
+  "type": "hospital",
+  "name": "Liver and gastro clinic",
+  "lat": 18.598837,
+  "lon": 73.764061,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/9994019937",
+  "type": "hospital",
+  "name": "रोहिणी आयुर्वेद",
+  "lat": 18.59881,
+  "lon": 73.76407,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/10079717837",
+  "type": "hospital",
+  "name": "Mamta child care",
+  "lat": 18.595391,
+  "lon": 73.767447,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/10184830871",
+  "type": "hospital",
+  "name": "Able speciality clinic",
+  "lat": 18.594615,
+  "lon": 73.768892,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/10206652105",
+  "type": "temple",
+  "name": "Vishweshwar Mandir",
+  "lat": 18.643118,
+  "lon": 73.773586,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/10220810750",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 18.603949,
+  "lon": 73.771743,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/10230168185",
+  "type": "bus_stop",
+  "name": "Kalewadi Phata",
+  "lat": 18.602643,
+  "lon": 73.776674,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/10235306345",
+  "type": "school",
+  "name": "Thergaav High School",
+  "lat": 18.614654,
+  "lon": 73.779156,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/10258392450",
+  "type": "bus_stop",
+  "name": "मानकर चौक",
+  "lat": 18.590639,
+  "lon": 73.773291,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/10269917157",
+  "type": "bus_stop",
+  "name": "Santosh Nagar",
+  "lat": 18.607718,
+  "lon": 73.772017,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/10270035348",
+  "type": "junction",
+  "name": "Mauli chowk",
+  "lat": 18.597885,
+  "lon": 73.763687,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/10272695419",
+  "type": "temple",
+  "name": "शिव पिंड",
+  "lat": 18.599052,
+  "lon": 73.773196,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/10277254618",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 18.624096,
+  "lon": 73.768575,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/10280898514",
+  "type": "junction",
+  "name": "संत ज्ञानेश्वर चौक",
+  "lat": 18.655817,
+  "lon": 73.771268,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/10281885661",
+  "type": "hospital",
+  "name": "Little star",
+  "lat": 18.596018,
+  "lon": 73.773449,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/10300636345",
+  "type": "hospital",
+  "name": "Sunshine children clinic",
+  "lat": 18.602731,
+  "lon": 73.777409,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/10300636347",
+  "type": "hospital",
+  "name": "Lakshya cancer hospital",
+  "lat": 18.602576,
+  "lon": 73.777399,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/10302381890",
+  "type": "landmark",
+  "name": "Wakad Police Station",
+  "lat": 18.607337,
+  "lon": 73.765311,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/10303754868",
+  "type": "school",
+  "name": "Robotics paathshala",
+  "lat": 18.598309,
+  "lon": 73.76392,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/10304957656",
+  "type": "landmark",
+  "name": "Chinchwad Police Station",
+  "lat": 18.629324,
+  "lon": 73.779996,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/10304968553",
+  "type": "landmark",
+  "name": "Chinchwad Gaon Bhaji Mandai",
+  "lat": 18.629369,
+  "lon": 73.780367,
+  "dataSource": "osm",
+  "osmTag": "marketplace"
+ },
+ {
+  "id": "node/10312951374",
+  "type": "hospital",
+  "name": "sai medical",
+  "lat": 18.656882,
+  "lon": 73.775102,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/10536394543",
+  "type": "hospital",
+  "name": "Global hospital and research center",
+  "lat": 18.646447,
+  "lon": 73.757164,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/10536394546",
+  "type": "temple",
+  "name": "Shani Mandir",
+  "lat": 18.65397,
+  "lon": 73.766586,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/10537043728",
+  "type": "temple",
+  "name": "Shree Dhaneshwar Mahadev Mandir",
+  "lat": 18.624178,
+  "lon": 73.778654,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/10573202801",
+  "type": "school",
+  "name": "Hems International school",
+  "lat": 18.608008,
+  "lon": 73.759583,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/10574610467",
+  "type": "school",
+  "name": "induschamps school CBSE",
+  "lat": 18.603023,
+  "lon": 73.749191,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/10574624797",
+  "type": "school",
+  "name": "SNBP international school wakad",
+  "lat": 18.601902,
+  "lon": 73.754793,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/10574649559",
+  "type": "school",
+  "name": "Snskruti international school Wakad",
+  "lat": 18.604611,
+  "lon": 73.75848,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/10574652151",
+  "type": "school",
+  "name": "Mindseed preschool & daycare",
+  "lat": 18.606778,
+  "lon": 73.761451,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/10574657133",
+  "type": "school",
+  "name": "Kiddonia preschool wakad",
+  "lat": 18.604223,
+  "lon": 73.764047,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/10574673482",
+  "type": "school",
+  "name": "EuroKids Pre-School Choudhary Park",
+  "lat": 18.606789,
+  "lon": 73.761746,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/10574692637",
+  "type": "school",
+  "name": "Early nest best preschool in wakad",
+  "lat": 18.597348,
+  "lon": 73.763979,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/10579277150",
+  "type": "hospital",
+  "name": "Alpha hospital",
+  "lat": 18.59848,
+  "lon": 73.764039,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/10590934028",
+  "type": "bus_stop",
+  "name": "Kaspate Vasti Shala",
+  "lat": 18.59443,
+  "lon": 73.773573,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/10604463437",
+  "type": "hospital",
+  "name": "Skin spirit clinic",
+  "lat": 18.594669,
+  "lon": 73.768773,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/10605368767",
+  "type": "hospital",
+  "name": "विधया क्लिनिक",
+  "lat": 18.592694,
+  "lon": 73.768779,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/10650812100",
+  "type": "junction",
+  "name": "Sai Chowk",
+  "lat": 18.598548,
+  "lon": 73.769695,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/10650939309",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 18.604788,
+  "lon": 73.768388,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/10653360069",
+  "type": "temple",
+  "name": "Ganpati Temple",
+  "lat": 18.605826,
+  "lon": 73.770138,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/10654184123",
+  "type": "hospital",
+  "name": "Unnamed Hospital",
+  "lat": 18.608452,
+  "lon": 73.777273,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/10657354394",
+  "type": "landmark",
+  "name": "Police Station Ravet",
+  "lat": 18.6419,
+  "lon": 73.755452,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/10679656824",
+  "type": "hospital",
+  "name": "Orion hospital",
+  "lat": 18.60011,
+  "lon": 73.763411,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/10679656826",
+  "type": "hospital",
+  "name": "Nakshatra eye hospital",
+  "lat": 18.599922,
+  "lon": 73.76343,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/10679700961",
+  "type": "hospital",
+  "name": "Kaizen gastro care",
+  "lat": 18.600677,
+  "lon": 73.763659,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/10679700962",
+  "type": "hospital",
+  "name": "Dr. Kartik Bhosale cardiology clinic",
+  "lat": 18.600612,
+  "lon": 73.763641,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/10679700963",
+  "type": "hospital",
+  "name": "Uresta speciality clinic",
+  "lat": 18.60052,
+  "lon": 73.763632,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/10698586882",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 18.604,
+  "lon": 73.769384,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/10725512714",
+  "type": "bus_stop",
+  "name": "Hinjawadi MSRTC Bus Stand",
+  "lat": 18.59138,
+  "lon": 73.757068,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/10725513809",
+  "type": "landmark",
+  "name": "Wakad Police Chowky",
+  "lat": 18.59205,
+  "lon": 73.75756,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/10726412388",
+  "type": "bus_stop",
+  "name": "Sant Tukaram Mangal Karyalaya",
+  "lat": 18.60442,
+  "lon": 73.750796,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/10726437583",
+  "type": "bus_stop",
+  "name": "Bhumkar Vasti Bus Stop",
+  "lat": 18.603306,
+  "lon": 73.749845,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/10726443000",
+  "type": "bus_stop",
+  "name": "Bhumkar Nagar",
+  "lat": 18.603027,
+  "lon": 73.749413,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/10727091155",
+  "type": "temple",
+  "name": "Shiv Temple",
+  "lat": 18.610055,
+  "lon": 73.763673,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/10727125136",
+  "type": "hospital",
+  "name": "Chirayu hospital",
+  "lat": 18.598118,
+  "lon": 73.763967,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/10748064043",
+  "type": "bus_stop",
+  "name": "Bijli Nagar",
+  "lat": 18.644261,
+  "lon": 73.769308,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/10796662985",
+  "type": "temple",
+  "name": "Datta mandir",
+  "lat": 18.623396,
+  "lon": 73.77308,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/10806890166",
+  "type": "temple",
+  "name": "shri Hanuman temple",
+  "lat": 18.60762,
+  "lon": 73.765163,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/10806995856",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 18.639971,
+  "lon": 73.7744,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/10807014822",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 18.64232,
+  "lon": 73.775503,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/10807085881",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 18.670788,
+  "lon": 73.758119,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/11065531169",
+  "type": "hospital",
+  "name": "Siddhi Clinic",
+  "lat": 18.595693,
+  "lon": 73.771597,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/11102457621",
+  "type": "temple",
+  "name": "Ganesh Mandir",
+  "lat": 18.667714,
+  "lon": 73.728436,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/11145411354",
+  "type": "junction",
+  "name": "संभाजी चौक",
+  "lat": 18.649129,
+  "lon": 73.770657,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/11411586787",
+  "type": "hospital",
+  "name": "FeverCare Centre for Infectious Diseases",
+  "lat": 18.596225,
+  "lon": 73.772405,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/11411783987",
+  "type": "school",
+  "name": "Dr. D Y Patil College Of Pharmacy, Akurdi",
+  "lat": 18.64495,
+  "lon": 73.760164,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/11411783988",
+  "type": "school",
+  "name": "DY Patil College of Engineering,Akurdi",
+  "lat": 18.645012,
+  "lon": 73.758223,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/11411784023",
+  "type": "school",
+  "name": "Dr. D. Y. Patil ACS Junior College",
+  "lat": 18.64457,
+  "lon": 73.758734,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/11411784068",
+  "type": "school",
+  "name": "D.Y Patil Polytechnic, Akurdi, Pune",
+  "lat": 18.644354,
+  "lon": 73.759286,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/11411784469",
+  "type": "school",
+  "name": "D. Y. Patil International University",
+  "lat": 18.645883,
+  "lon": 73.76012,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/11411784470",
+  "type": "school",
+  "name": "D. Y. PATIL INSTITUTE OF MASTER OF COMPUTER APPLICATIONS",
+  "lat": 18.646746,
+  "lon": 73.76037,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/11411784471",
+  "type": "school",
+  "name": "Dr D Y Patil College of Agricultural Business Management",
+  "lat": 18.647704,
+  "lon": 73.76045,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/11411784472",
+  "type": "school",
+  "name": "Dr. D. Y. Patil College of Architecture",
+  "lat": 18.647313,
+  "lon": 73.76036,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/11411784473",
+  "type": "school",
+  "name": "DYPCOE WORKSHOP",
+  "lat": 18.644319,
+  "lon": 73.76003,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/11462482469",
+  "type": "bus_stop",
+  "name": "Big India chowk",
+  "lat": 18.657086,
+  "lon": 73.765189,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11507852355",
+  "type": "hospital",
+  "name": "Waghmare Clinic",
+  "lat": 18.606481,
+  "lon": 73.773114,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/11507953891",
+  "type": "school",
+  "name": "Infant Jesus School",
+  "lat": 18.603104,
+  "lon": 73.770844,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/11508114799",
+  "type": "school",
+  "name": "Ministry of School Education",
+  "lat": 18.646905,
+  "lon": 73.755158,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/11511089577",
+  "type": "temple",
+  "name": "Hanuman Mandir",
+  "lat": 18.654787,
+  "lon": 73.777191,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/11536761700",
+  "type": "temple",
+  "name": "Dakshin Mukhi Maruti Mandir",
+  "lat": 18.647922,
+  "lon": 73.771972,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/11576278897",
+  "type": "landmark",
+  "name": "church",
+  "lat": 18.653942,
+  "lon": 73.778344,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/11639408071",
+  "type": "hospital",
+  "name": "Bhaktisindhant Hospital",
+  "lat": 18.667437,
+  "lon": 73.783642,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/11700117430",
+  "type": "temple",
+  "name": "Ganesh Mandir",
+  "lat": 18.60449,
+  "lon": 73.76675,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/11700177276",
+  "type": "hospital",
+  "name": "Dr Makarand Dani Clinic",
+  "lat": 18.6071,
+  "lon": 73.773377,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/11700182023",
+  "type": "temple",
+  "name": "Morya Gosavi Temple",
+  "lat": 18.626316,
+  "lon": 73.778442,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/11700199075",
+  "type": "temple",
+  "name": "Swami Samarth Mandir",
+  "lat": 18.603481,
+  "lon": 73.771204,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/11700219151",
+  "type": "petrol_pump",
+  "name": "HP Petrol Pump - Sarita Services",
+  "lat": 18.620127,
+  "lon": 73.770209,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/11756992957",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 18.613364,
+  "lon": 73.775414,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/12054223836",
+  "type": "junction",
+  "name": "छत्रपती चौक",
+  "lat": 18.596187,
+  "lon": 73.773905,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/12144566373",
+  "type": "landmark",
+  "name": "Alamgheer Masjid",
+  "lat": 18.590159,
+  "lon": 73.761032,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/12176140940",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 18.628619,
+  "lon": 73.786198,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/12595038299",
+  "type": "bus_stop",
+  "name": "Indraprabha Society(Shinde petrol pump)",
+  "lat": 18.667269,
+  "lon": 73.727954,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/12595038311",
+  "type": "bus_stop",
+  "name": "TC Colony",
+  "lat": 18.669811,
+  "lon": 73.730346,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/12595038312",
+  "type": "bus_stop",
+  "name": "TC Colony",
+  "lat": 18.669646,
+  "lon": 73.732846,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/12647553312",
+  "type": "hospital",
+  "name": "My Doctor",
+  "lat": 18.598379,
+  "lon": 73.767797,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/12651720438",
+  "type": "hospital",
+  "name": "Saarathi Superspeciality Clinic",
+  "lat": 18.600994,
+  "lon": 73.760708,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/13014878905",
+  "type": "hospital",
+  "name": "Dr. Abhijeet Karad",
+  "lat": 18.601188,
+  "lon": 73.760965,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/13038753203",
+  "type": "hospital",
+  "name": "Aesthecity Clinic",
+  "lat": 18.64388,
+  "lon": 73.754146,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/13067898901",
+  "type": "bus_stop",
+  "name": "Tilak Chowk",
+  "lat": 18.659439,
+  "lon": 73.777633,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13296572429",
+  "type": "school",
+  "name": "Rasiklal M. Dhariwal International School Ground",
+  "lat": 18.632723,
+  "lon": 73.776281,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/13582724606",
+  "type": "bus_stop",
+  "name": "Wakad Bridge",
+  "lat": 18.59177,
+  "lon": 73.756942,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13582724607",
+  "type": "bus_stop",
+  "name": "Wakad Bridge",
+  "lat": 18.590786,
+  "lon": 73.757924,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13582741397",
+  "type": "bus_stop",
+  "name": "Hinjawadi Jakat Naka",
+  "lat": 18.590943,
+  "lon": 73.75048,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13594714993",
+  "type": "hospital",
+  "name": "Silver Birch Multispeciality Hospital",
+  "lat": 18.610647,
+  "lon": 73.765474,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/13619797648",
+  "type": "hospital",
+  "name": "Morya Medical",
+  "lat": 18.62735,
+  "lon": 73.782017,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/13619832076",
+  "type": "school",
+  "name": "DY Patil Sports Ground",
+  "lat": 18.647455,
+  "lon": 73.758712,
+  "dataSource": "osm",
+  "osmTag": "university"
+ },
+ {
+  "id": "node/13619879541",
+  "type": "school",
+  "name": "Prof Ramkrishna More College",
+  "lat": 18.647762,
+  "lon": 73.775697,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/13631453231",
+  "type": "bus_stop",
+  "name": "Mankar Chowk",
+  "lat": 18.589666,
+  "lon": 73.774477,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13632425434",
+  "type": "bus_stop",
+  "name": "Mount Vert Society Wakad",
+  "lat": 18.590088,
+  "lon": 73.769749,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13638581260",
+  "type": "school",
+  "name": "MM School",
+  "lat": 18.614013,
+  "lon": 73.783982,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/13638581262",
+  "type": "school",
+  "name": "MM Polytechnic College",
+  "lat": 18.615439,
+  "lon": 73.784902,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/13640019463",
+  "type": "school",
+  "name": "Shree Mhalsakant Vidhyalaya",
+  "lat": 18.648483,
+  "lon": 73.775658,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/13640129322",
+  "type": "landmark",
+  "name": "Gurudwara,Dehu Road",
+  "lat": 18.683499,
+  "lon": 73.729534,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/13640134582",
+  "type": "landmark",
+  "name": "Police Station",
+  "lat": 18.686306,
+  "lon": 73.721188,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/13644823986",
+  "type": "junction",
+  "name": "Chintamani Chowk",
+  "lat": 18.637321,
+  "lon": 73.767854,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/13644823988",
+  "type": "landmark",
+  "name": "Akurdi Railway Station",
+  "lat": 18.64822,
+  "lon": 73.764899,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/13644823995",
+  "type": "school",
+  "name": "Gurumaya School",
+  "lat": 18.634843,
+  "lon": 73.774796,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/13647412351",
+  "type": "landmark",
+  "name": "Bhakti Shakti",
+  "lat": 18.662561,
+  "lon": 73.774574,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/13647412352",
+  "type": "landmark",
+  "name": "Nigdi",
+  "lat": 18.658399,
+  "lon": 73.778398,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/13647412354",
+  "type": "landmark",
+  "name": "Akurdi",
+  "lat": 18.65116,
+  "lon": 73.784747,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/13665666020",
+  "type": "bus_stop",
+  "name": "Savtamali Mandir",
+  "lat": 18.591181,
+  "lon": 73.753068,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13906955646",
+  "type": "hospital",
+  "name": "Saishree Vitalife Hospital",
+  "lat": 18.592696,
+  "lon": 73.759781,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/13968372122",
+  "type": "bus_stop",
+  "name": "Bhumkar Chowk",
+  "lat": 18.607249,
+  "lon": 73.751661,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13968372123",
+  "type": "bus_stop",
+  "name": "Bhumkar Chowk",
+  "lat": 18.606026,
+  "lon": 73.752758,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13968372124",
+  "type": "bus_stop",
+  "name": "Bhumkar Chowk",
+  "lat": 18.60564,
+  "lon": 73.752665,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/14024342580",
+  "type": "hospital",
+  "name": "Vr Speech And Hearing Clinic",
+  "lat": 18.605784,
+  "lon": 73.75307,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/14024342615",
+  "type": "bus_stop",
+  "name": "Kala Khadak Colony",
+  "lat": 18.607587,
+  "lon": 73.756094,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/14174202080",
+  "type": "hospital",
+  "name": "Dr Rahul Chavan | Gynaecologist and Laparoscopic Surgeon Wakad | Ira Women's Clinic",
+  "lat": 18.602707,
+  "lon": 73.764744,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/14304167147",
+  "type": "bus_stop",
+  "name": "Dange Chowk",
+  "lat": 18.614463,
+  "lon": 73.76606,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/14304167153",
+  "type": "bus_stop",
+  "name": "Laxman Nagar",
+  "lat": 18.611337,
+  "lon": 73.768609,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/14304167159",
+  "type": "bus_stop",
+  "name": "Kalewadi Phata",
+  "lat": 18.604423,
+  "lon": 73.776096,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "way/129720099",
+  "type": "school",
+  "name": "D. Y. Patil Educational Complex",
+  "lat": 18.646065,
+  "lon": 73.759586,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/177084644",
+  "type": "school",
+  "name": "Pimpri Chinchwad College Of Engineering",
+  "lat": 18.652773,
+  "lon": 73.762096,
+  "dataSource": "osm",
+  "osmTag": "university"
+ },
+ {
+  "id": "way/177085054",
+  "type": "hospital",
+  "name": "Dhanwantari Hospital, Nigdi",
+  "lat": 18.655866,
+  "lon": 73.76813,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/236559543",
+  "type": "junction",
+  "name": "Hedgewar Chowk",
+  "lat": 18.652356,
+  "lon": 73.765898,
+  "dataSource": "osm",
+  "osmTag": "secondary"
+ },
+ {
+  "id": "way/236559545",
+  "type": "junction",
+  "name": "Lalbahadur Shastri Chowk",
+  "lat": 18.659364,
+  "lon": 73.771213,
+  "dataSource": "osm",
+  "osmTag": "primary"
+ },
+ {
+  "id": "way/236559548",
+  "type": "junction",
+  "name": "Pu. La. Deshpande Chowk",
+  "lat": 18.650786,
+  "lon": 73.767309,
+  "dataSource": "osm",
+  "osmTag": "secondary"
+ },
+ {
+  "id": "way/236559573",
+  "type": "junction",
+  "name": "Hutatma Chowk",
+  "lat": 18.653716,
+  "lon": 73.764656,
+  "dataSource": "osm",
+  "osmTag": "primary"
+ },
+ {
+  "id": "way/242690115",
+  "type": "junction",
+  "name": "Chaphekar Chowk",
+  "lat": 18.629608,
+  "lon": 73.781461,
+  "dataSource": "osm",
+  "osmTag": "secondary"
+ },
+ {
+  "id": "way/262803649",
+  "type": "petrol_pump",
+  "name": "HP",
+  "lat": 18.601196,
+  "lon": 73.754348,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/265902954",
+  "type": "landmark",
+  "name": "Akurdi Police Chowky",
+  "lat": 18.650741,
+  "lon": 73.767068,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "way/342875890",
+  "type": "hospital",
+  "name": "Lokmanya Hospital",
+  "lat": 18.656125,
+  "lon": 73.773193,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/342875893",
+  "type": "school",
+  "name": "Rasiklal M. Dhariwal Institute of Management",
+  "lat": 18.652881,
+  "lon": 73.772246,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/359483838",
+  "type": "hospital",
+  "name": "Morya Hospital",
+  "lat": 18.627464,
+  "lon": 73.781992,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/359501923",
+  "type": "temple",
+  "name": "Shri Swami Samartha Mandir",
+  "lat": 18.616915,
+  "lon": 73.768886,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/359525300",
+  "type": "school",
+  "name": "DYP COE",
+  "lat": 18.644964,
+  "lon": 73.758239,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/359525887",
+  "type": "temple",
+  "name": "Shri Mhatoba Devasthan",
+  "lat": 18.588659,
+  "lon": 73.760184,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/359526007",
+  "type": "petrol_pump",
+  "name": "Kaspte Bharat Gas Agency",
+  "lat": 18.591657,
+  "lon": 73.755952,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/359537126",
+  "type": "hospital",
+  "name": "Helambe Hospital",
+  "lat": 18.58978,
+  "lon": 73.752051,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/359540338",
+  "type": "temple",
+  "name": "गणपती देऊळ",
+  "lat": 18.594488,
+  "lon": 73.773078,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/359540416",
+  "type": "temple",
+  "name": "विठ्ठल रुख्मिणी देऊळ",
+  "lat": 18.59458,
+  "lon": 73.773025,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/359559677",
+  "type": "temple",
+  "name": "दत्त मंदिर",
+  "lat": 18.596169,
+  "lon": 73.763885,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/359575801",
+  "type": "bus_stop",
+  "name": "PK Stop",
+  "lat": 18.631575,
+  "lon": 73.77181,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/359749077",
+  "type": "school",
+  "name": "Spenglish medium school",
+  "lat": 18.606723,
+  "lon": 73.763998,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/359749150",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 18.591749,
+  "lon": 73.755039,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/359751162",
+  "type": "temple",
+  "name": "गणपती मंदिर",
+  "lat": 18.614116,
+  "lon": 73.777819,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/359777767",
+  "type": "temple",
+  "name": "श्री विठ्ठल रुखमिणी देऊळ",
+  "lat": 18.61468,
+  "lon": 73.779994,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/359777986",
+  "type": "temple",
+  "name": "दत्त देऊळ",
+  "lat": 18.614368,
+  "lon": 73.778109,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/359806719",
+  "type": "temple",
+  "name": "Mayureshwar Ganesh Mandir",
+  "lat": 18.612852,
+  "lon": 73.76293,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/359807808",
+  "type": "temple",
+  "name": "श्री बापुजीबुवा देऊळ",
+  "lat": 18.614371,
+  "lon": 73.780189,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/359936165",
+  "type": "landmark",
+  "name": "Datta Mandir",
+  "lat": 18.655293,
+  "lon": 73.765878,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/359964259",
+  "type": "temple",
+  "name": "Shree Gajanan Maharaj Temple",
+  "lat": 18.653889,
+  "lon": 73.766515,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/360275604",
+  "type": "bus_stop",
+  "name": "Chinchwad Bus Station",
+  "lat": 18.627923,
+  "lon": 73.782377,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/360298462",
+  "type": "hospital",
+  "name": "Bhalerao Hospital",
+  "lat": 18.649504,
+  "lon": 73.777682,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/360535525",
+  "type": "hospital",
+  "name": "Kamat Hospital",
+  "lat": 18.629749,
+  "lon": 73.78023,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/364911195",
+  "type": "school",
+  "name": "Sunday science school Wakad",
+  "lat": 18.602618,
+  "lon": 73.76488,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/561168113",
+  "type": "temple",
+  "name": "Tulja Bhavani Temple",
+  "lat": 18.646556,
+  "lon": 73.77097,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/619198981",
+  "type": "petrol_pump",
+  "name": "Bharat Petroleum",
+  "lat": 18.621739,
+  "lon": 73.759588,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/619198982",
+  "type": "petrol_pump",
+  "name": "Hindustan Petroleum",
+  "lat": 18.624602,
+  "lon": 73.758241,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/693742394",
+  "type": "landmark",
+  "name": "Kaverinagar Mandai",
+  "lat": 18.604836,
+  "lon": 73.773812,
+  "dataSource": "osm",
+  "osmTag": "marketplace"
+ },
+ {
+  "id": "way/752309307",
+  "type": "school",
+  "name": "Balaji Institute",
+  "lat": 18.610272,
+  "lon": 73.75478,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/814138922",
+  "type": "bus_stop",
+  "name": "VRL Logistics Akurdi",
+  "lat": 18.649414,
+  "lon": 73.765106,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/814703524",
+  "type": "bus_stop",
+  "name": "Rudra Bus Parking Nigdi",
+  "lat": 18.656507,
+  "lon": 73.780805,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/822889441",
+  "type": "bus_stop",
+  "name": "Bhakti Shakti Pmpml Terminal",
+  "lat": 18.66547,
+  "lon": 73.772324,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/822923032",
+  "type": "bus_stop",
+  "name": "Bhakti Shakti Electric Bus Depot",
+  "lat": 18.66531,
+  "lon": 73.770545,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/1058936457",
+  "type": "school",
+  "name": "PC primary school",
+  "lat": 18.591967,
+  "lon": 73.762222,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1084226076",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 18.610369,
+  "lon": 73.77137,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1084237929",
+  "type": "temple",
+  "name": "शिव गणेश दुर्गा मंदिर",
+  "lat": 18.597335,
+  "lon": 73.773863,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1084969936",
+  "type": "school",
+  "name": "कस्पटे वस्ती शाळा",
+  "lat": 18.594507,
+  "lon": 73.773444,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1085938283",
+  "type": "school",
+  "name": "Euro School",
+  "lat": 18.59893,
+  "lon": 73.769037,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1086648597",
+  "type": "temple",
+  "name": "मंगलमूर्ती वाडा",
+  "lat": 18.624414,
+  "lon": 73.779142,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1086836322",
+  "type": "hospital",
+  "name": "Surya Mother and Child Care Super Speciality Hospital",
+  "lat": 18.587265,
+  "lon": 73.758072,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/1086983391",
+  "type": "school",
+  "name": "Walnut School",
+  "lat": 18.60563,
+  "lon": 73.770525,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1087137075",
+  "type": "temple",
+  "name": "Shri Chintamani Ganesh temple",
+  "lat": 18.604492,
+  "lon": 73.766742,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1087903656",
+  "type": "hospital",
+  "name": "Khinwsara Patil Hospital",
+  "lat": 18.606883,
+  "lon": 73.768459,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/1090038950",
+  "type": "temple",
+  "name": "म्हसोबा देऊळ",
+  "lat": 18.594903,
+  "lon": 73.768398,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1092805747",
+  "type": "school",
+  "name": "Podar International School",
+  "lat": 18.624714,
+  "lon": 73.787207,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1099315742",
+  "type": "school",
+  "name": "Unnamed College",
+  "lat": 18.634057,
+  "lon": 73.777988,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "college"
+ },
+ {
+  "id": "way/1123804654",
+  "type": "hospital",
+  "name": "Aditya Birla Memorial Hospital",
+  "lat": 18.625975,
+  "lon": 73.774997,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/1124700055",
+  "type": "hospital",
+  "name": "थेरगाव रुग्णालय",
+  "lat": 18.613508,
+  "lon": 73.781473,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/1124737330",
+  "type": "school",
+  "name": "Dhaniraj school",
+  "lat": 18.600397,
+  "lon": 73.772643,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1136404815",
+  "type": "school",
+  "name": "Cambridge school ground",
+  "lat": 18.6491,
+  "lon": 73.782913,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1144239558",
+  "type": "school",
+  "name": "Infant Jesus high school",
+  "lat": 18.603049,
+  "lon": 73.771144,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1144240959",
+  "type": "school",
+  "name": "Mount Litera School",
+  "lat": 18.599245,
+  "lon": 73.770447,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1162009042",
+  "type": "school",
+  "name": "D. Y. Patil Dnyanshanti School",
+  "lat": 18.647597,
+  "lon": 73.75951,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1162015879",
+  "type": "school",
+  "name": "Dy Patil Ground",
+  "lat": 18.647474,
+  "lon": 73.75871,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/1167374338",
+  "type": "temple",
+  "name": "श्री हनुमान मंदिर वाकडगाव",
+  "lat": 18.590188,
+  "lon": 73.761247,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1167374342",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 18.588757,
+  "lon": 73.759891,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1167374361",
+  "type": "temple",
+  "name": "मंजोबा मंदिर",
+  "lat": 18.588583,
+  "lon": 73.760351,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1167374362",
+  "type": "temple",
+  "name": "महादेव मंदिर",
+  "lat": 18.588638,
+  "lon": 73.76036,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1170526580",
+  "type": "temple",
+  "name": "सूर्यमुखी गणपती देऊळ",
+  "lat": 18.608973,
+  "lon": 73.774508,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1170526581",
+  "type": "temple",
+  "name": "श्रीशक्ती गणपती मंदिर",
+  "lat": 18.60976,
+  "lon": 73.775811,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1172335340",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 18.589293,
+  "lon": 73.761699,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1186362010",
+  "type": "temple",
+  "name": "विर देवस्थान",
+  "lat": 18.614932,
+  "lon": 73.780716,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1241634767",
+  "type": "temple",
+  "name": "Shankar Mandir",
+  "lat": 18.646153,
+  "lon": 73.773019,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1270580315",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 18.591729,
+  "lon": 73.76823,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/1274490677",
+  "type": "temple",
+  "name": "Ganesh Mandir",
+  "lat": 18.656226,
+  "lon": 73.759292,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1274497264",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 18.658957,
+  "lon": 73.764447,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1360551446",
+  "type": "petrol_pump",
+  "name": "shinde petrolpump",
+  "lat": 18.667996,
+  "lon": 73.727853,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/1412654212",
+  "type": "hospital",
+  "name": "Thergaon Hospital",
+  "lat": 18.613339,
+  "lon": 73.781604,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/1455821250",
+  "type": "bus_stop",
+  "name": "Gharkul Ravet",
+  "lat": 18.665459,
+  "lon": 73.743432,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/1455821254",
+  "type": "bus_stop",
+  "name": "Durga Devi Tekadi / Appughar",
+  "lat": 18.661329,
+  "lon": 73.764528,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/1455821255",
+  "type": "bus_stop",
+  "name": "Vahatuknagari",
+  "lat": 18.662506,
+  "lon": 73.76901,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/1487975650",
+  "type": "hospital",
+  "name": "Morya Medical",
+  "lat": 18.627087,
+  "lon": 73.782032,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/1488485366",
+  "type": "bus_stop",
+  "name": "Bhakti-Shakti Bus stop",
+  "lat": 18.665467,
+  "lon": 73.772834,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/1488489337",
+  "type": "temple",
+  "name": "Saibaba mandir",
+  "lat": 18.666417,
+  "lon": 73.774349,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1492226511",
+  "type": "junction",
+  "name": "Mankar Chowk",
+  "lat": 18.590147,
+  "lon": 73.773314,
+  "dataSource": "osm"
+ },
+ {
+  "id": "way/1504554796",
+  "type": "junction",
+  "name": "Bhujbal Chowk",
+  "lat": 18.592,
+  "lon": 73.75721,
+  "dataSource": "osm"
+ },
+ {
+  "id": "way/1532726223",
+  "type": "school",
+  "name": "My School",
+  "lat": 18.611022,
+  "lon": 73.751286,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1540277085",
+  "type": "junction",
+  "name": "Bhumkar Chowk",
+  "lat": 18.605436,
+  "lon": 73.752167,
+  "dataSource": "osm"
+ },
+ {
+  "id": "way/1574166485",
+  "type": "junction",
+  "name": "Dange Chowk",
+  "lat": 18.615379,
+  "lon": 73.765326,
+  "dataSource": "osm"
+ },
+ {
+  "id": "way/1574166493",
+  "type": "junction",
+  "name": "Kalewadi Phata",
+  "lat": 18.603569,
+  "lon": 73.777173,
+  "dataSource": "osm"
+ },
+ {
+  "id": "relation/12276871",
+  "type": "temple",
+  "name": "मोरया गोसावी मंदीर",
+  "lat": 18.626454,
+  "lon": 73.778412,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ }
+]

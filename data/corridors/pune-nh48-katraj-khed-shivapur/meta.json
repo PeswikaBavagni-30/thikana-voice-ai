@@ -1,0 +1,24 @@
+{
+  "id": "pune-nh48-katraj-khed-shivapur",
+  "name": "NH48 Katraj–Khed Shivapur",
+  "city": "Pune",
+  "aliases": [
+    "katraj",
+    "satara road",
+    "khed shivapur",
+    "bengaluru highway pune"
+  ],
+  "source": "osm",
+  "verified": false,
+  "generatedAt": "2026-12-06T17:41:01.237Z",
+  "from": {
+    "lat": 18.453,
+    "lon": 73.858,
+    "label": "Katraj"
+  },
+  "to": {
+    "lat": 18.329,
+    "lon": 73.864,
+    "label": "Khed Shivapur"
+  }
+}

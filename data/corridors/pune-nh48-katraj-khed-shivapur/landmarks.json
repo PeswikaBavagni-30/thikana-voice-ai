@@ -1,0 +1,699 @@
+[
+ {
+  "id": "node/1709944514",
+  "type": "petrol_pump",
+  "name": "Unnamed Petrol Pump",
+  "lat": 18.463841,
+  "lon": 73.858418,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/1886884517",
+  "type": "hospital",
+  "name": "Sanjiwini Hospital",
+  "lat": 18.443367,
+  "lon": 73.848079,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/2308947788",
+  "type": "school",
+  "name": "Bharati Vidhyapeeth College Of Engineering",
+  "lat": 18.456614,
+  "lon": 73.856302,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/2973043893",
+  "type": "petrol_pump",
+  "name": "Rajgad Petroleum",
+  "lat": 18.322444,
+  "lon": 73.857087,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/4735665048",
+  "type": "school",
+  "name": "Bharati Vidyapeeth Dental College",
+  "lat": 18.457287,
+  "lon": 73.855285,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/7042939577",
+  "type": "hospital",
+  "name": "Nityanand Rehabilitation and Residential Mental Heal",
+  "lat": 18.456551,
+  "lon": 73.851543,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7044577805",
+  "type": "hospital",
+  "name": "Pawar Hospital, Pune",
+  "lat": 18.465877,
+  "lon": 73.860123,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7053694071",
+  "type": "hospital",
+  "name": "Siddhi Hospital and Laproscopy Centre Pvt Ltd",
+  "lat": 18.464116,
+  "lon": 73.859008,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7062592060",
+  "type": "hospital",
+  "name": "Shree.J.Hospital",
+  "lat": 18.465303,
+  "lon": 73.864194,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7065820604",
+  "type": "hospital",
+  "name": "Sai Sneh Hospital and Diagnostic Centre Pvt Ltd",
+  "lat": 18.446548,
+  "lon": 73.859783,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7080878120",
+  "type": "hospital",
+  "name": "Yashraj Nursing Home",
+  "lat": 18.448102,
+  "lon": 73.870931,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7226627619",
+  "type": "hospital",
+  "name": "Bharati Vidyapeeth Dental College and Hospital",
+  "lat": 18.457239,
+  "lon": 73.855026,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7649461741",
+  "type": "hospital",
+  "name": "Shree Sai Prasad Hospital",
+  "lat": 18.449573,
+  "lon": 73.848438,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7649461804",
+  "type": "hospital",
+  "name": "Bhakare Super Speciality Hospital",
+  "lat": 18.448115,
+  "lon": 73.849133,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7651453336",
+  "type": "hospital",
+  "name": "Vivekanand Homeopathic Clinic",
+  "lat": 18.457031,
+  "lon": 73.850113,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7651453350",
+  "type": "hospital",
+  "name": "Prerna Hospital",
+  "lat": 18.45531,
+  "lon": 73.869011,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7651453351",
+  "type": "hospital",
+  "name": "Dr. Khabia Clinic",
+  "lat": 18.455453,
+  "lon": 73.871294,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7651453355",
+  "type": "hospital",
+  "name": "Shivneri Hospital",
+  "lat": 18.449571,
+  "lon": 73.85723,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7651453356",
+  "type": "hospital",
+  "name": "Panse Eye Care - Health Clinic",
+  "lat": 18.445885,
+  "lon": 73.859377,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7651453384",
+  "type": "hospital",
+  "name": "Moraya Nursing Home",
+  "lat": 18.44729,
+  "lon": 73.866284,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7651453395",
+  "type": "hospital",
+  "name": "Anandi PolyClinic",
+  "lat": 18.463074,
+  "lon": 73.866155,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7651453397",
+  "type": "hospital",
+  "name": "Jeevandhara Multispeciality Hospital",
+  "lat": 18.449126,
+  "lon": 73.857768,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7651453404",
+  "type": "hospital",
+  "name": "Siddhivinayak Hospital",
+  "lat": 18.455901,
+  "lon": 73.870994,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/8035317726",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 18.46284,
+  "lon": 73.853381,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/8035317727",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 18.463307,
+  "lon": 73.853977,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/8813306832",
+  "type": "hospital",
+  "name": "Shlok Hospital",
+  "lat": 18.347981,
+  "lon": 73.849729,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/8813588472",
+  "type": "hospital",
+  "name": "Vasant More Hospital",
+  "lat": 18.453397,
+  "lon": 73.869852,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/8813631718",
+  "type": "hospital",
+  "name": "Hazrat Maulana Yunus Sahab Rahmatullah Alaih Dawakhana",
+  "lat": 18.448216,
+  "lon": 73.856594,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/9457486863",
+  "type": "temple",
+  "name": "Kadjai Maata temple",
+  "lat": 18.357756,
+  "lon": 73.84615,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/10120679239",
+  "type": "temple",
+  "name": "waghjai temple",
+  "lat": 18.399911,
+  "lon": 73.857232,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/11104142436",
+  "type": "landmark",
+  "name": "Ichapueti Temple",
+  "lat": 18.455816,
+  "lon": 73.850847,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/11422209903",
+  "type": "school",
+  "name": "Sarhad College of Arts, Commerce and Science",
+  "lat": 18.454997,
+  "lon": 73.85409,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/11583657115",
+  "type": "hospital",
+  "name": "patil hospital",
+  "lat": 18.447511,
+  "lon": 73.848829,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/12640063699",
+  "type": "hospital",
+  "name": "Dr. SANDHYA'S SKIN & HAIR CLINIC",
+  "lat": 18.453878,
+  "lon": 73.851037,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/12872646333",
+  "type": "hospital",
+  "name": "Synergy Dental & Cosmetic Clinic",
+  "lat": 18.449206,
+  "lon": 73.847738,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/12895623505",
+  "type": "bus_stop",
+  "name": "Wonder City (Katraj)",
+  "lat": 18.449936,
+  "lon": 73.853476,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/12895623506",
+  "type": "bus_stop",
+  "name": "Wonder City (Katraj)",
+  "lat": 18.449582,
+  "lon": 73.853382,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13335331646",
+  "type": "temple",
+  "name": "sacchai mata mandir",
+  "lat": 18.440053,
+  "lon": 73.853261,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/13481188635",
+  "type": "temple",
+  "name": "sachhai mata mandir",
+  "lat": 18.44008,
+  "lon": 73.853259,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/13556630797",
+  "type": "bus_stop",
+  "name": "More Baug / Sawant Vihar BRT",
+  "lat": 18.449405,
+  "lon": 73.858256,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13556637825",
+  "type": "bus_stop",
+  "name": "Katraj",
+  "lat": 18.447591,
+  "lon": 73.858481,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13556651711",
+  "type": "bus_stop",
+  "name": "Katraj",
+  "lat": 18.446809,
+  "lon": 73.858659,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13556651712",
+  "type": "bus_stop",
+  "name": "Katraj",
+  "lat": 18.446762,
+  "lon": 73.859075,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13556672520",
+  "type": "bus_stop",
+  "name": "Late Rajiv Gandhi Udyan BRT",
+  "lat": 18.453457,
+  "lon": 73.858424,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "node/13556711604",
+  "type": "bus_stop",
+  "name": "Katraj (Bypass) Bus Stop",
+  "lat": 18.448409,
+  "lon": 73.857726,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13556724492",
+  "type": "bus_stop",
+  "name": "Datta Nagar Katraj Dehu Road Bypass",
+  "lat": 18.450834,
+  "lon": 73.849964,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13556724493",
+  "type": "bus_stop",
+  "name": "Datta Nagar Katraj Dehu Road Bypass",
+  "lat": 18.4509,
+  "lon": 73.84886,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13556724495",
+  "type": "bus_stop",
+  "name": "Trimurti Garden",
+  "lat": 18.452518,
+  "lon": 73.844288,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13577528831",
+  "type": "bus_stop",
+  "name": "Bharati Vidyapeeth",
+  "lat": 18.457288,
+  "lon": 73.851386,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13577528832",
+  "type": "bus_stop",
+  "name": "Icchapurti Ganesh Mandir Bus Stop",
+  "lat": 18.455639,
+  "lon": 73.851015,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13577528833",
+  "type": "bus_stop",
+  "name": "Thorve School",
+  "lat": 18.454012,
+  "lon": 73.851371,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13577528834",
+  "type": "bus_stop",
+  "name": "Bharati Vidyapeeth School",
+  "lat": 18.456633,
+  "lon": 73.853403,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13577528835",
+  "type": "bus_stop",
+  "name": "Rajaram Gas Agency",
+  "lat": 18.454797,
+  "lon": 73.853686,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13577528836",
+  "type": "bus_stop",
+  "name": "Rajaram Gas Agency",
+  "lat": 18.454519,
+  "lon": 73.85389,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13577528837",
+  "type": "bus_stop",
+  "name": "Katraj Dairy",
+  "lat": 18.454432,
+  "lon": 73.858079,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13609010446",
+  "type": "temple",
+  "name": "shree kashivishveshwar",
+  "lat": 18.449031,
+  "lon": 73.852862,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/13747524894",
+  "type": "temple",
+  "name": "Amba Mata Mandir",
+  "lat": 18.455811,
+  "lon": 73.869403,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/13781681735",
+  "type": "bus_stop",
+  "name": "Gulab Nagar",
+  "lat": 18.465961,
+  "lon": 73.853741,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13781681737",
+  "type": "bus_stop",
+  "name": "Daulatnagar Dhankawadi Road",
+  "lat": 18.46408,
+  "lon": 73.856353,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13982194851",
+  "type": "temple",
+  "name": "Narayan Dham",
+  "lat": 18.453359,
+  "lon": 73.853574,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/178326748",
+  "type": "school",
+  "name": "Shri Chakradhar Swami School",
+  "lat": 18.447464,
+  "lon": 73.849454,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/213874316",
+  "type": "school",
+  "name": "Vishwakarma Institute of Technology (VIT)",
+  "lat": 18.463743,
+  "lon": 73.868337,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/264279789",
+  "type": "landmark",
+  "name": "Katraj Jain Temple, Aagam Mandir",
+  "lat": 18.446922,
+  "lon": 73.853224,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/264404139",
+  "type": "bus_stop",
+  "name": "Katraj-Sarpodyan Bus Depot",
+  "lat": 18.455254,
+  "lon": 73.859242,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/293714117",
+  "type": "petrol_pump",
+  "name": "Shell",
+  "lat": 18.310336,
+  "lon": 73.867527,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/342502162",
+  "type": "school",
+  "name": "Jilha Parishad Shala, Shivapur",
+  "lat": 18.341194,
+  "lon": 73.839334,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/360256873",
+  "type": "petrol_pump",
+  "name": "Rathi Cng gas Station",
+  "lat": 18.453989,
+  "lon": 73.853487,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/360667231",
+  "type": "landmark",
+  "name": "NSS Kriya Diksha",
+  "lat": 18.456571,
+  "lon": 73.867086,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/843414696",
+  "type": "school",
+  "name": "Bharati Vidyapeeth Campus",
+  "lat": 18.457752,
+  "lon": 73.854423,
+  "dataSource": "osm",
+  "osmTag": "university"
+ },
+ {
+  "id": "way/888608978",
+  "type": "bus_stop",
+  "name": "Katraj PMPML Bus Stand",
+  "lat": 18.446902,
+  "lon": 73.858508,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/888608981",
+  "type": "bus_stop",
+  "name": "Katraj PMPML Bus Stand",
+  "lat": 18.447447,
+  "lon": 73.859658,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/1078895379",
+  "type": "bus_stop",
+  "name": "Gujarwadi Phata (Katraj) PMPML Bus Stand",
+  "lat": 18.440518,
+  "lon": 73.860244,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/1193132658",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 18.387325,
+  "lon": 73.852642,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1231306120",
+  "type": "school",
+  "name": "Bharti school ground",
+  "lat": 18.455796,
+  "lon": 73.854585,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1299088048",
+  "type": "petrol_pump",
+  "name": "Shell Express",
+  "lat": 18.45115,
+  "lon": 73.846534,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/1299088065",
+  "type": "petrol_pump",
+  "name": "Bharat Petroleum",
+  "lat": 18.451839,
+  "lon": 73.844369,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/1477879214",
+  "type": "bus_stop",
+  "name": "PMPML",
+  "lat": 18.449404,
+  "lon": 73.858256,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ }
+]

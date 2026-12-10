@@ -6,6 +6,8 @@ import { resetDispatch } from '../server/dispatch.js';
 describe('Driver dispatch (simulated units)', () => {
   let server;
   let base;
+  let lm; // a real landmark from the loaded dataset
+  let lm2;
   const json = (p, body, method = 'POST') =>
     fetch(base + p, { method, headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) })
       .then(async (r) => ({ status: r.status, body: await r.json() }));
@@ -28,6 +30,7 @@ describe('Driver dispatch (simulated units)', () => {
 
   before(async () => {
     const app = createApp();
+    [lm, lm2] = app.locals.dataset.landmarks;
     server = await new Promise((r) => { const s = app.listen(0, () => r(s)); });
     base = `http://127.0.0.1:${server.address().port}`;
   });
@@ -53,7 +56,7 @@ describe('Driver dispatch (simulated units)', () => {
 
   it('driver sees the job and moves it assigned → accepted → arrived only in order', async () => {
     const { body } = await json('/api/dispatch/jobs', {
-      unitId: 'AMB-02', destination: { name: 'Indian Oil', lat: 17.27, lon: 78.39 },
+      unitId: 'AMB-02', destination: { id: lm.id },
     });
     const id = body.job.id;
     assert.equal((await get('/api/driver/AMB-02/job')).job.id, id);
@@ -64,7 +67,7 @@ describe('Driver dispatch (simulated units)', () => {
   });
 
   it('allows one active job per unit and rejects invalid units and destinations', async () => {
-    const dest = { name: 'X', lat: 17.27, lon: 78.39 };
+    const dest = { id: lm.id };
     assert.equal((await json('/api/dispatch/jobs', { unitId: 'AMB-03', destination: dest })).status, 201);
     assert.equal((await json('/api/dispatch/jobs', { unitId: 'AMB-03', destination: dest })).status, 409);
     assert.equal((await json('/api/dispatch/jobs', { unitId: 'AMB-99', destination: dest })).status, 400);
@@ -74,8 +77,21 @@ describe('Driver dispatch (simulated units)', () => {
   });
 
   it('dispatcher can cancel an active job, freeing the unit', async () => {
-    const { body } = await json('/api/dispatch/jobs', { unitId: 'AMB-01', destination: { lat: 17.2, lon: 78.3 } });
+    const { body } = await json('/api/dispatch/jobs', { unitId: 'AMB-01', destination: { id: lm2.id } });
     assert.equal((await json(`/api/dispatch/jobs/${body.job.id}/cancel`)).body.job.status, 'cancelled');
     assert.equal((await get('/api/units')).units.find((u) => u.id === 'AMB-01').available, true);
+  });
+
+  it('console assignment ignores client coordinates and rejects unknown destinations', async () => {
+    const r = await json('/api/dispatch/jobs', {
+      unitId: 'AMB-02', destination: { id: lm.id, name: 'Fake', lat: 1, lon: 1 },
+    });
+    assert.equal(r.status, 201);
+    assert.equal(r.body.job.destination.lat, lm.lat);
+    assert.equal(r.body.job.destination.name, lm.name);
+    const bad = await json('/api/dispatch/jobs', { unitId: 'AMB-03', destination: { lat: 17.27, lon: 78.39 } });
+    assert.equal(bad.status, 400);
+    const unknown = await json('/api/dispatch/jobs', { unitId: 'AMB-03', destination: { id: 'nope', lat: 17.27, lon: 78.39 } });
+    assert.equal(unknown.status, 400);
   });
 });

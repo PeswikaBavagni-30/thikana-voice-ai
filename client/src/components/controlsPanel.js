@@ -41,7 +41,7 @@ const esc = (t) =>
  * clarification prompt, and top-3 candidate list.
  */
 export function mountControlsPanel(container, callbacks) {
-  let selectedLang = 'te-IN';
+  let selectedLang = 'auto';
   const speechSupported = Boolean(callbacks.speechSupported);
   const serverStt = callbacks.serverStt || 'none';
   const canVoice = speechSupported || serverStt !== 'none';
@@ -49,43 +49,49 @@ export function mountControlsPanel(container, callbacks) {
   container.innerHTML = `
     <div class="panel-head">
       <h2 class="panel-title"><span class="step-num">1</span>Caller</h2>
-      <select id="lang-select" class="select" style="width:auto" aria-label="Caller language">
-        ${LANGS.filter((l) => l.reviewed).map((l) => `<option value="${l.code}" ${l.code === 'te-IN' ? 'selected' : ''}>${l.label}</option>`).join('')}
-        <optgroup label="Experimental">
-          ${LANGS.filter((l) => !l.reviewed).map((l) => `<option value="${l.code}">${l.label}</option>`).join('')}
-        </optgroup>
-      </select>
+      <div class="lang-wrap">
+        <span id="lang-detected" class="lang-detected" hidden></span>
+        <select id="lang-select" class="select select-sm" style="width:auto" aria-label="Caller language" title="Auto-detect answers in the caller's language">
+          <option value="auto" selected>Auto-detect</option>
+          ${LANGS.filter((l) => l.reviewed).map((l) => `<option value="${l.code}">${l.label}</option>`).join('')}
+          <optgroup label="Experimental">
+            ${LANGS.filter((l) => !l.reviewed).map((l) => `<option value="${l.code}">${l.label}</option>`).join('')}
+          </optgroup>
+        </select>
+      </div>
     </div>
 
-    <button id="mic-btn" type="button" class="mic-btn" ${canVoice ? '' : 'hidden'}>
-      <span class="mic-icon">●</span><span class="mic-label">Start voice call</span>
-    </button>
-    <div id="voice-unsupported-note" class="voice-status is-warn" ${canVoice ? 'hidden' : ''}>
-      Voice input isn't available in this browser. Type or dictate below.
-    </div>
     <div id="voice-status-box" class="voice-status" hidden></div>
 
-    <div class="divider">or type what the caller says</div>
-    <textarea id="caller-transcript" class="textarea" placeholder="e.g. second petrol bunk tarvata school pakkana"></textarea>
+    <div class="field-label">What the caller says</div>
+    <textarea id="caller-transcript" class="textarea" placeholder=""></textarea>
     <div class="row" style="margin-top:8px">
       <button id="find-location-btn" type="button" class="btn btn-primary grow">Find location</button>
       <button id="clear-transcript-btn" type="button" class="btn">Reset</button>
     </div>
 
-    <div class="divider">sample calls</div>
-    <div class="samples">
-      ${DEMO_CASES.map((item) => `<button type="button" class="sample-chip demo-btn ${item.urgent ? 'is-urgent' : ''}" data-demo-id="${item.id}">${item.label}</button>`).join('')}
-    </div>
-
-    <details class="settings">
-      <summary>Settings</summary>
+    <details class="settings test-tools">
+      <summary>Test tools &amp; settings</summary>
       <div class="inner">
+        <p class="footnote" style="margin:0">Calls normally arrive from the phone (Phone mic / Caller QR) or Wispr Flow dictation into the box above. These are for testing on this laptop.</p>
+        <button id="mic-btn" type="button" class="mic-btn" ${canVoice ? '' : 'hidden'}>
+          <span class="mic-icon">●</span><span class="mic-label">Start voice call</span>
+        </button>
+        <div id="voice-unsupported-note" class="voice-status is-warn" ${canVoice ? 'hidden' : ''}>
+      Voice input isn't available in this browser. Type or dictate below.
+        </div>
+            <div class="field-label">Sample calls</div>
+        <div class="samples">
+      ${DEMO_CASES.map((item) => `<button type="button" class="sample-chip demo-btn ${item.urgent ? 'is-urgent' : ''}" data-demo-id="${item.id}">${item.label}</button>`).join('')}
+        </div>
+
+
         <label class="field" style="margin:0">
           <span class="field-label">Speech engine</span>
           <select id="stt-engine" class="select">
             <option value="browser" ${speechSupported ? '' : 'disabled'}>Browser speech (no key)</option>
             <option value="server" ${serverStt === 'none' ? 'disabled' : ''}>
-              ${serverStt === 'sarvam' ? 'Sarvam AI' : serverStt === 'whisper' ? 'Whisper' : 'Sarvam / Whisper (key not set)'}
+              ${serverStt === 'none' ? 'Whisper / Bhashini (key not set)' : 'Server: Whisper + Bhashini (by language)'}
             </option>
           </select>
         </label>
@@ -101,9 +107,6 @@ export function mountControlsPanel(container, callbacks) {
       <span id="result-state" class="badge">Waiting</span>
     </div>
     <div id="results-empty" class="empty">
-      <div class="empty-icon">📍</div>
-      <strong>No location yet</strong>
-      Start a call, type a description, or open a phone call.
     </div>
     <div id="urgent-inline-banner" class="urgent-strip" hidden>⚠ Urgent — caller may need immediate help</div>
     <div id="readback-container" hidden></div>
@@ -145,22 +148,71 @@ export function mountControlsPanel(container, callbacks) {
     callbacks.onLangChange?.(selectedLang);
   });
 
-  // Wispr Flow (and other OS dictation tools) insert text into the focused field.
-  // When dictation pauses for 1.5s, auto-run the search so the flow stays hands-free.
+  // Wispr Flow (and other OS dictation tools) insert text into the focused field in bursts.
+  // A burst (dictation or paste) auto-runs the search after 1.5 s of quiet; letter-by-letter
+  // typing waits 4 s, so a half-typed sentence is not searched while the dispatcher types.
   let wisprTimer = null;
   let lastSubmitted = '';
+  let prevLen = textarea.value.length;
+  let sawBurst = false;
+  // Answer mode: Thikana asked the caller something. Whatever is dictated or typed now is the
+  // ANSWER (even a single "yes"), and the box is cleared for the next answer.
+  let answerMode = false;
+  const descriptionPlaceholder = textarea.getAttribute('placeholder');
+  const runFind = async () => {
+    window.clearTimeout(wisprTimer);
+    const text = textarea.value.replace(/^\s*\/+\s*/, '').trim();
+    if (!text) return;
+    if (answerMode) {
+      textarea.value = '';
+      prevLen = 0;
+      lastSubmitted = '';
+      await callbacks.onTextAnswer?.(text, selectedLang);
+      return;
+    }
+    if (text.split(/\s+/).length < 3 || text === lastSubmitted) return;
+    lastSubmitted = text;
+    callbacks.onFirstInput();
+    await callbacks.onFindLocation(text, selectedLang);
+  };
+  function setAnswerMode(on, prompt = '') {
+    answerMode = Boolean(on);
+    window.clearTimeout(wisprTimer);
+    textarea.classList.toggle('is-answer', answerMode);
+    textarea.setAttribute('placeholder', '');
+    if (answerMode) { textarea.value = ''; prevLen = 0; }
+  }
   textarea.addEventListener('input', () => {
+    const grew = textarea.value.length - prevLen;
+    prevLen = textarea.value.length;
+    if (grew >= 8) sawBurst = true;
     if (textarea.value.trim().length > 0) {
       callbacks.onFirstInput();
     }
     if (!wisprToggle.checked) return;
     window.clearTimeout(wisprTimer);
-    wisprTimer = window.setTimeout(async () => {
-      const text = textarea.value.trim();
-      if (text.split(/\s+/).length < 3 || text === lastSubmitted) return;
-      lastSubmitted = text;
-      await callbacks.onFindLocation(text, selectedLang);
-    }, 1500);
+    const wait = sawBurst || answerMode ? 1500 : 4000;
+    wisprTimer = window.setTimeout(() => {
+      sawBurst = false;
+      runFind();
+    }, wait);
+  });
+  // Enter finds now; Shift+Enter adds a new line.
+  textarea.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      lastSubmitted = '';
+      runFind();
+    }
+  });
+  // "/" anywhere (outside a text field) jumps to the transcript box, ready for Flow.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    e.preventDefault();
+    textarea.focus();
+    textarea.select();
   });
 
   if (micBtn) {
@@ -170,7 +222,8 @@ export function mountControlsPanel(container, callbacks) {
   }
 
   findBtn.addEventListener('click', async () => {
-    const text = textarea.value.trim();
+    if (answerMode) { await runFind(); return; }
+    const text = textarea.value.replace(/^\s*\/+\s*/, '').trim();
     if (!text) return;
     callbacks.onFirstInput();
     findBtn.disabled = true;
@@ -337,7 +390,7 @@ export function mountControlsPanel(container, callbacks) {
     setResultState(locked ? 'Confirmed' : `${candidates.length} candidate${candidates.length > 1 ? 's' : ''}`, locked ? 'badge-ok' : 'badge-blue');
 
     candidatesContainer.innerHTML = `
-      <div class="section-label"><span>Candidate locations</span><span>match score</span></div>
+      <div class="section-label"><span>Locations</span><span>match score</span></div>
       <div class="cands">
         ${candidates.map((c, idx) => {
           // matchScore is the normalised evidence share (0–0.95), NOT a probability.
@@ -359,14 +412,10 @@ export function mountControlsPanel(container, callbacks) {
                 <span class="cand-name">${TYPE_ICON[c.type] || '📌'} ${esc(c.name)}</span>
                 <span class="score" title="Relative evidence share among top candidates — not a probability">${score}</span>
               </div>
-              <div class="cand-meta">${relBadge}<span class="badge">±${c.radiusMeters ?? '?'}m</span><span class="badge">${esc(c.direction || '')}</span>${src}</div>
-              ${isLocked
-                ? '<div class="cand-confirmed">Confirmed by dispatcher · landmark reference, verify exact spot on arrival</div>'
-                : `<div class="cand-ev">${esc(ev)}</div>`}
+              ${isLocked ? '<div class="cand-confirmed">Confirmed by dispatcher</div>' : ''}
             </button>`;
         }).join('')}
       </div>
-      <div class="footnote">Pins mark landmarks, not exact incident spots. Match score compares candidates; it is not a probability.</div>
     `;
     candidatesContainer.querySelectorAll('.cand').forEach((card) => {
       card.addEventListener('click', () => callbacks.onSelectCandidate(Number(card.getAttribute('data-cand-idx'))));
@@ -375,7 +424,14 @@ export function mountControlsPanel(container, callbacks) {
 
   return {
     getSelectedLang: () => selectedLang,
+    /** Auto-detect: show which language the agent is using for this call. */
+    setDetectedLang(code, label) {
+      const el = container.querySelector('#lang-detected');
+      el.hidden = selectedLang !== 'auto' || !code;
+      el.textContent = label ? `Speaking ${label}` : '';
+    },
     setTranscriptText,
+    setAnswerMode,
     focusTypingBox,
     setListeningState,
     setVoiceStatus,

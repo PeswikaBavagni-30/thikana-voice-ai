@@ -1,20 +1,42 @@
 /**
  * Optional server-side speech-to-text for Indian, code-mixed speech.
  *
- * Provider order (first configured wins):
- *   1. Sarvam AI  (SARVAM_API_KEY)  — Indic-first ASR, handles Telugu/Hindi + English mixing
- *   2. Whisper    (WHISPER_API_KEY) — any OpenAI-compatible /audio/transcriptions endpoint
+ * Providers (any combination may be configured):
+ *   whisper   WHISPER_API_KEY                     OpenAI-compatible /audio/transcriptions
+ *   bhashini  BHASHINI_USER_ID + BHASHINI_API_KEY Govt of India Indic ASR
+ *   sarvam    SARVAM_API_KEY                      optional, tried last
  *
- * With no keys set, the app still runs fully on the browser Web Speech API
- * (or Wispr Flow / typing). Nothing here is required to boot.
+ * Order depends on the caller's language: Indic languages other than Hindi go to Bhashini
+ * first (Whisper is weak on Telugu/Tamil/Kannada); Hindi and English go to Whisper first.
+ * If a provider fails, the next one is tried. STT_PROVIDER=whisper|bhashini|sarvam forces one first.
+ * With no keys set, the app runs on the browser Web Speech API (or Wispr Flow / typing).
  */
+import { bhashiniAsr, bhashiniConfigured } from './bhashini.js';
 
 const TIMEOUT_MS = 15000;
 
-export function getSttProvider(env = process.env) {
-  if (env.SARVAM_API_KEY && env.SARVAM_API_KEY.trim()) return 'sarvam';
-  if (env.WHISPER_API_KEY && env.WHISPER_API_KEY.trim()) return 'whisper';
-  return 'none';
+function available(env) {
+  return {
+    whisper: Boolean(env.WHISPER_API_KEY && env.WHISPER_API_KEY.trim()),
+    bhashini: bhashiniConfigured(env),
+    sarvam: Boolean(env.SARVAM_API_KEY && env.SARVAM_API_KEY.trim()),
+  };
+}
+
+/** Providers to try, in order, for a language. */
+export function sttProviderOrder(env = process.env, lang = 'hi-IN') {
+  const base = String(lang || 'hi').split('-')[0];
+  const indicFirst = !['hi', 'en'].includes(base);
+  let order = indicFirst ? ['bhashini', 'whisper', 'sarvam'] : ['whisper', 'bhashini', 'sarvam'];
+  const forced = String(env.STT_PROVIDER || '').toLowerCase();
+  if (order.includes(forced)) order = [forced, ...order.filter((p) => p !== forced)];
+  const ok = available(env);
+  return order.filter((p) => ok[p]);
+}
+
+/** Primary provider (for /api/health): 'whisper' | 'bhashini' | 'sarvam' | 'none'. */
+export function getSttProvider(env = process.env, lang = 'hi-IN') {
+  return sttProviderOrder(env, lang)[0] || 'none';
 }
 
 function extFor(mime = '') {
@@ -39,23 +61,14 @@ async function postForm(url, headers, form) {
   }
 }
 
-/**
- * @param {Buffer} audio
- * @param {{ mime?: string, lang?: string, env?: NodeJS.ProcessEnv }} opts
- * @returns {Promise<{ transcript: string, provider: string }>}
- */
-export async function transcribeAudio(audio, { mime = 'audio/webm', lang = 'te-IN', env = process.env } = {}) {
-  const provider = getSttProvider(env);
-  if (provider === 'none') {
-    const err = new Error('No server STT key configured (set SARVAM_API_KEY or WHISPER_API_KEY).');
-    err.status = 503;
-    throw err;
+async function transcribeWith(provider, audio, { mime, lang, env }) {
+  if (provider === 'bhashini') {
+    if (!mime.includes('wav')) throw new Error('Bhashini needs 16 kHz WAV audio');
+    return bhashiniAsr(audio, lang, env);
   }
-
   const file = new Blob([audio], { type: mime });
-  const filename = `call.${extFor(mime)}`;
   const form = new FormData();
-  form.append('file', file, filename);
+  form.append('file', file, `call.${extFor(mime)}`);
 
   if (provider === 'sarvam') {
     form.append('model', env.SARVAM_MODEL || 'saarika:v2.5');
@@ -66,7 +79,7 @@ export async function transcribeAudio(audio, { mime = 'audio/webm', lang = 'te-I
       { 'api-subscription-key': env.SARVAM_API_KEY },
       form
     );
-    return { transcript: String(body.transcript || '').trim(), provider };
+    return String(body.transcript || '').trim();
   }
 
   form.append('model', env.WHISPER_MODEL || 'whisper-1');
@@ -82,7 +95,38 @@ export async function transcribeAudio(audio, { mime = 'audio/webm', lang = 'te-I
     { Authorization: `Bearer ${env.WHISPER_API_KEY}` },
     form
   );
-  return { transcript: String(body.text || '').trim(), provider };
+  return String(body.text || '').trim();
+}
+
+/**
+ * Tries each configured provider for the language until one returns text.
+ * @param {Buffer} audio
+ * @param {{ mime?: string, lang?: string, env?: NodeJS.ProcessEnv }} opts
+ * @returns {Promise<{ transcript: string, provider: string, tried: string[] }>}
+ */
+export async function transcribeAudio(audio, { mime = 'audio/webm', lang = 'te-IN', env = process.env } = {}) {
+  const order = sttProviderOrder(env, lang);
+  if (!order.length) {
+    const err = new Error('No server STT key configured (set WHISPER_API_KEY or BHASHINI_USER_ID + BHASHINI_API_KEY).');
+    err.status = 503;
+    throw err;
+  }
+  const tried = [];
+  let lastError = null;
+  for (const provider of order) {
+    tried.push(provider);
+    try {
+      const transcript = await transcribeWith(provider, audio, { mime, lang, env });
+      if (transcript) return { transcript, provider, tried };
+      lastError = new Error(`${provider} returned no speech`);
+    } catch (e) {
+      lastError = e;
+      console.error(`[thikana-stt] ${provider} failed: ${e.message}`);
+    }
+  }
+  const err = new Error(lastError?.message || 'Transcription failed');
+  err.status = 502;
+  throw err;
 }
 
 export function createTranscribeHandler() {

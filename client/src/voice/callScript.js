@@ -27,6 +27,13 @@ export const LANGS = [
 ];
 
 const LINES = {
+  arranging: {
+    'hi-IN': 'Dhanyavaad. Madad bheji ja rahi hai. Line par bane rahiye.',
+    'te-IN': 'Dhanyavaadalu. Sahayam pamputunnamu. Line lo undandi.',
+    'ta-IN': 'நன்றி. உதவி ஏற்பாடு செய்யப்படுகிறது. லைனில் இருங்கள்.',
+    'kn-IN': 'ಧನ್ಯವಾದಗಳು. ಸಹಾಯ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ. ಲೈನ್‌ನಲ್ಲಿ ಇರಿ.',
+    'en-IN': 'Thank you. Help is being arranged. Please stay on the line.',
+  },
   greeting: {
     'hi-IN': 'Namaste, emergency line. Aap kahan hain? Paas ka koi landmark bataiye.',
     'te-IN': 'Namaskaram, emergency line. Meeru ekkada unnaru? Daggaralo unna landmark cheppandi.',
@@ -68,6 +75,15 @@ const LINES = {
     'or-IN': 'ଆପଣଙ୍କ ସ୍ଥାନ ନୋଟ୍ ହୋଇଛି। ଡିସ୍ପ୍ୟାଚର ନିଶ୍ଚିତ କରୁଛନ୍ତି। ଲାଇନ୍‌ରେ ରୁହନ୍ତୁ।',
     'en-IN': 'Your location has been noted. A dispatcher is confirming. Please stay on the line.',
   },
+  // dispatcherHandoff: spoken when the call is handed to a human dispatcher WITHOUT a
+  // resolved location (clarification exhausted / turn limit). Must not claim a location.
+  dispatcherHandoff: {
+    'hi-IN': 'Hum aapki location abhi pakki nahi kar paaye. Ek dispatcher aapse turant baat karega. Line par bane rahiye.',
+    'te-IN': 'Mee location inka kachitanga teliyaledu. Oka dispatcher ventane meetho matladutaru. Line lo undandi.',
+    'ta-IN': 'உங்கள் இருப்பிடத்தை இன்னும் உறுதி செய்ய முடியவில்லை. ஒரு டிஸ்பேட்சர் உடனே உங்களிடம் பேசுவார். லைனில் இருங்கள்.',
+    'kn-IN': 'ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಇನ್ನೂ ಖಚಿತಪಡಿಸಲು ಆಗಿಲ್ಲ. ಒಬ್ಬ ಡಿಸ್ಪ್ಯಾಚರ್ ತಕ್ಷಣ ನಿಮ್ಮೊಂದಿಗೆ ಮಾತನಾಡುತ್ತಾರೆ. ಲೈನ್‌ನಲ್ಲಿ ಇರಿ.',
+    'en-IN': 'We could not confirm your location yet. A dispatcher will speak to you right away. Please stay on the line.',
+  },
   // dispatcherConfirmed: spoken in the browser flow only, when the dispatcher
   // has explicitly clicked the Confirm button. Does NOT claim dispatch.
   dispatcherConfirmed: {
@@ -82,6 +98,14 @@ const LINES = {
     'pa-IN': 'ਥਾਂ ਪੱਕੀ ਹੋ ਗਈ। ਡਿਸਪੈਚਰ ਨੇ ਪਿੰਨ ਲਾਕ ਕੀਤਾ।',
     'or-IN': 'ସ୍ଥାନ ନିଶ୍ଚିତ ହୋଇଛି। ଡିସ୍ପ୍ୟାଚର ପିନ ଲକ୍ କରିଛନ୍ତି।',
     'en-IN': 'Location confirmed by dispatcher. Pin locked.',
+  },
+  // whichRoad: asked when Thikana cannot tell which highway/area the caller is on.
+  whichRoad: {
+    'hi-IN': 'Aap kaunse highway ya shehar ke paas hain?',
+    'te-IN': 'Meeru e highway leda e ooru daggara unnaru?',
+    'ta-IN': 'நீங்கள் எந்த நெடுஞ்சாலை அல்லது ஊருக்கு அருகில் இருக்கிறீர்கள்?',
+    'kn-IN': 'ನೀವು ಯಾವ ಹೆದ್ದಾರಿ ಅಥವಾ ಊರಿನ ಹತ್ತಿರ ಇದ್ದೀರಿ?',
+    'en-IN': 'Which highway or town are you near?',
   },
   another: {
     'hi-IN': 'Paas ka koi aur landmark bataiye.',
@@ -123,6 +147,12 @@ export function line(key, lang) {
 export const GREETING = LINES.greeting;
 
 export function confirmPinPrompt(candidate, lang) {
+  // An estimate offset from a landmark ("Just before SBI Toll Plaza") reads badly as
+  // "near Just before…": in English, say the spot and the carriageway plainly.
+  if (candidate?.anchorOffset && (lang === 'en-IN' || !lang)) {
+    const side = candidate.carriageway ? `, on the ${candidate.carriageway} side` : '';
+    return `So the accident is ${candidate.name.replace(/^./, (c) => c.toLowerCase())}${side}. Is that right? Say yes or no.`;
+  }
   const pct = Math.round((candidate?.confidence || 0) * 100);
   return line('confirm', lang).replace('{name}', candidate?.name || 'location').replace('{pct}', String(pct));
 }
@@ -142,6 +172,14 @@ export function dispatcherConfirmedLine(lang) {
  */
 export function locationNotedLine(lang) {
   return line('locationNoted', lang);
+}
+
+/**
+ * Tells the caller no location was resolved and a human dispatcher is taking over.
+ * Used for needs_dispatcher outcomes; never claims a location was noted.
+ */
+export function dispatcherHandoffLine(lang) {
+  return line('dispatcherHandoff', lang);
 }
 
 /**

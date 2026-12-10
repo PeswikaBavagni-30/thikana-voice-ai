@@ -1,9 +1,32 @@
 services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      - POSTGRES_USER=thikana
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-thikana}
+      - POSTGRES_DB=thikana
+    volumes:
+      - thikana-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U thikana -d thikana"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
   thikana:
     build: .
     ports:
       - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
+      - DATABASE_URL=postgres://thikana:${POSTGRES_PASSWORD:-thikana}@db:5432/thikana
+      - AUTH_ENABLED=${AUTH_ENABLED:-true}
+      - DISPATCHER_PIN=${DISPATCHER_PIN:-1122}
+      - DRIVER_PIN=${DRIVER_PIN:-3344}
+      - ADMIN_PIN=${ADMIN_PIN:-9900}
+      - AUTH_SECRET=${AUTH_SECRET:-}
       - LLM_API_KEY=${LLM_API_KEY:-}
       - LLM_API_URL=${LLM_API_URL:-}
       - LLM_MODEL=${LLM_MODEL:-}
@@ -11,3 +34,14 @@ services:
       - WHISPER_API_KEY=${WHISPER_API_KEY:-}
       - WHISPER_API_URL=${WHISPER_API_URL:-}
       - WHISPER_MODEL=${WHISPER_MODEL:-}
+      - PUBLIC_URL=${PUBLIC_URL:-}
+      - STT_PROVIDER=${STT_PROVIDER:-}
+      - BHASHINI_USER_ID=${BHASHINI_USER_ID:-}
+      - BHASHINI_API_KEY=${BHASHINI_API_KEY:-}
+      - BHASHINI_PIPELINE_ID=${BHASHINI_PIPELINE_ID:-}
+      - BHASHINI_TTS_GENDER=${BHASHINI_TTS_GENDER:-}
+      - GEOCODER=${GEOCODER:-auto}
+      - PHOTON_URL=${PHOTON_URL:-}
+
+volumes:
+  thikana-db:

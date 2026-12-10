@@ -1,8 +1,9 @@
 import { isPrimaryEligible, RELEVANCE_CLASSES } from './dataLoader.js';
 import { distanceMeters, resolveDirections } from './resolver.js';
+import { brandOf } from './brands.js';
 
 const CONFIDENCE_GAP_THRESHOLD = 0.15;
-const MAX_EXTRA_LANDMARK_ASKS = 2;
+const MAX_EXTRA_LANDMARK_ASKS = 1;
 
 /**
  * Checks whether asking about a nearby landmark type would split the top two candidates.
@@ -47,6 +48,8 @@ function buildSpecificLandmarkQuestion(candidates) {
   const n1 = String(candidates[1].name || '').trim();
   if (!n0 || !n1 || n0 === n1) return null;
   if (/^unnamed\b/i.test(n0) || /^unnamed\b/i.test(n1)) return null;
+  // "HP or Hindustan Petroleum?" is one company under two names: not a real choice.
+  if (candidates[0].type === 'petrol_pump' && brandOf(n0) && brandOf(n0) === brandOf(n1)) return null;
 
   const type = candidates[0].type.replace('_', ' ');
   return {
@@ -77,6 +80,7 @@ export function chooseClarification({
   clarificationHistory = [],
   labels = {},
   insufficientEvidence = false,
+  pumpBrands = [],
 }) {
   const corridorLandmarks = projectedLandmarks.filter(
     (lm) => lm.relevanceClass !== RELEVANCE_CLASSES.CONTEXTUAL
@@ -171,6 +175,23 @@ export function chooseClarification({
       field: 'direction',
       question: `Which direction are you travelling — towards ${labels.endB || 'one end'} or ${labels.endA || 'the other end'}?`,
       options: [labels.endB, labels.endA].filter(Boolean),
+    };
+  }
+
+  // 2b. Several petrol pumps of different companies: the caller can read the sign.
+  //     One answer usually cuts 20+ pumps to a handful, so it beats generic questions.
+  if (
+    !answers.pumpBrand && !askedIds.has('pump_brand') &&
+    candidates[0].type === 'petrol_pump' && candidates[1].type === 'petrol_pump' &&
+    pumpBrands.length >= 2
+  ) {
+    const options = [...pumpBrands.slice(0, 3), "don't know"];
+    return {
+      needed: true,
+      id: 'pump_brand',
+      field: 'pumpBrand',
+      question: `Which company is the petrol pump — ${pumpBrands.slice(0, 3).join(', ')}? Look at the big sign.`,
+      options,
     };
   }
 

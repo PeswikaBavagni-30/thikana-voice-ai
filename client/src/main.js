@@ -1,4 +1,16 @@
+import { mountAmbulancePanel } from './components/ambulancePanel.js';
+import { detectCallerLang } from './voice/detectLang.js';
+import { buildReadback } from './voice/readback.js';
+import { line as scriptLine } from './voice/callScript.js';
+import { LANGS as CALL_LANGS } from './voice/callScript.js';
 import './styles/theme.css';
+import { connectRealtime, currentUser, ensureLogin, logout } from './session.js';
+import { renderCallerApp } from './caller.js';
+import { renderErss } from './erss.js';
+import { renderAnalytics } from './analytics.js';
+import { renderAdmin } from './admin.js';
+import { openCallerQr } from './components/callerQr.js';
+import { autoPairPhoneMic, openPhoneMicPairing, phoneMicCode, renderPhoneMic, sayOnPhone } from './phoneMic.js';
 import { renderDriverDashboard, renderSharedDriverLink } from './driver.js';
 import { buildDriverDirections, mountBottomBar } from './components/bottomBar.js';
 import { mountControlsPanel } from './components/controlsPanel.js';
@@ -15,6 +27,7 @@ import {
   formatReadback,
   matchClarificationSpeech,
 } from './voice/voiceHelpers.js';
+import { renderLanding } from './landing.js';
 import {
   GREETING,
   buildDriverLink,
@@ -29,14 +42,47 @@ async function bootstrapApp() {
   if (!root) return;
 
   const urlParams = new URLSearchParams(window.location.search);
+  if (window.location.pathname.startsWith('/analytics')) {
+    await renderAnalytics(root);
+    return;
+  }
+  if (window.location.pathname.startsWith('/admin')) {
+    await renderAdmin(root);
+    return;
+  }
+  if (window.location.pathname.startsWith('/erss')) {
+    await renderErss(root);
+    return;
+  }
+  if (window.location.pathname.startsWith('/mic')) {
+    renderPhoneMic(root);
+    return;
+  }
+  if (window.location.pathname.startsWith('/call')) {
+    await renderCallerApp(root);
+    return;
+  }
   if (window.location.pathname.startsWith('/driver')) {
-    renderDriverDashboard(root);
+    const { units = [] } = await fetch('/api/units').then((r) => r.json()).catch(() => ({}));
+    const user = await ensureLogin({ role: 'driver', units, title: 'Thikana Driver' });
+    renderDriverDashboard(root, { user });
+    return;
+  }
+  if (window.location.pathname === '/' && urlParams.get('driver') !== '1') {
+    renderLanding(root);
     return;
   }
   if (urlParams.get('driver') === '1') {
     renderSharedDriverLink(root, urlParams);
     return;
   }
+
+  await ensureLogin({ role: 'dispatcher', title: 'Thikana Dispatcher' });
+  const sessionUser = currentUser();
+  const realtime = connectRealtime({
+    role: 'dispatcher',
+    onStatus: (online) => document.querySelector('#rt-pill')?.classList.toggle('is-warn', !online),
+  });
 
   const health = await fetch('/api/health')
     .then((r) => r.json())
@@ -46,38 +92,76 @@ async function bootstrapApp() {
   root.innerHTML = `
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">T</div>
+        <a href="/" class="brand-mark" aria-label="Home" style="text-decoration:none;color:#fff">T</a>
         <div>
-          <div class="brand-name">Thikana</div>
-          <div class="brand-sub">Emergency location by voice</div>
+          <div class="brand-name">THIKANA</div>
         </div>
       </div>
       <nav class="tabs" aria-label="Views">
-        <a class="tab is-active" href="/">Dispatcher</a>
-        <a class="tab" href="/driver" target="_blank" rel="noopener">Driver app ↗</a>
+        <a class="tab is-active" href="/console">Dispatcher</a>
+        <details class="more-menu">
+          <summary class="tab">More ▾</summary>
+          <div class="more-pop">
+            <button id="phone-mic-btn" class="more-item" type="button" title="Speak on your phone; the words appear here">Phone mic</button>
+            <button id="caller-qr-btn" class="more-item" type="button">Caller QR</button>
+            <button id="demo-btn" type="button" class="more-item" title="Demo controls">Demo controls</button>
+            <a class="more-item" href="/analytics" target="_blank" rel="noopener">Analytics ↗</a>
+            <a class="more-item" href="/erss" target="_blank" rel="noopener">112 receiver (mock) ↗</a>
+            <a class="more-item" href="/admin" target="_blank" rel="noopener">Corridors (add a road) ↗</a>
+            <label class="more-item theme-pick">Theme <select id="theme-select">
+              <option value="navy">Navy + Blue</option><option value="teal">Teal medical</option>
+              <option value="graphite">Graphite + Indigo</option><option value="light">Light (projector)</option>
+              <option value="classic">Classic red</option></select></label>
+            <div class="more-status"><span id="sys-pill" class="sys-pill"><span class="dot"></span><span id="sys-pill-text">Connecting…</span></span></div>
+          </div>
+        </details>
       </nav>
       <div class="topbar-right">
         <span id="header-urgent-badge" class="urgent-flag" hidden>URGENT CALL</span>
-        <span id="sys-pill" class="sys-pill"><span class="dot"></span><span id="sys-pill-text">Connecting…</span></span>
+        <span id="rt-pill" class="sys-pill" title="Live updates"><span class="dot"></span>System online</span>
         <button id="mute-voice-btn" type="button" class="icon-btn" title="Mute the assistant's voice">🔊 Voice on</button>
+        ${sessionUser ? `<button id="logout-btn" type="button" class="icon-btn" title="Log out">${sessionUser.name.replace(/[<>&"']/g, '')} · Log out</button>` : ''}
       </div>
     </header>
+    <section class="ops-strip" aria-label="Operations summary">
+      <div class="ops-incident" id="ops-incident" data-stage="idle">
+        <span class="ops-label">Active emergency</span>
+        <b id="ops-title">No active incident</b>
+        <span id="ops-sub" class="ops-sub">Waiting for a call</span>
+      </div>
+      <div class="ops-stat"><b id="ops-calls">0</b><span>Live calls</span></div>
+      <div class="ops-stat"><b id="ops-units">–</b><span>Ambulances available</span></div>
+      <div class="ops-stat"><b id="ops-pending">0</b><span>Awaiting driver</span></div>
+      <div class="ops-stat"><b id="ops-enroute">0</b><span>En route</span></div>
+    </section>
     <div id="prototype-note-banner" class="sample-banner" hidden></div>
     <div id="global-error-banner" class="error-banner" role="alert" hidden></div>
 
     <main class="console-grid">
-      <aside class="col">
+      <aside class="col calls-col">
+        <button id="calls-mini" class="calls-mini" type="button" title="Phone calls (none right now)"><span class="calls-mini-icon">📞</span><b id="calls-mini-count">0</b><small>Calls</small></button>
         <div id="live-calls-panel" class="panel panel-fill"></div>
       </aside>
       <section id="map-panel" class="col col-map" aria-label="Map"></section>
-      <aside class="col col-scroll">
+      <aside class="col col-scroll" id="flow-col">
+        <nav id="flow-steps" class="flow" aria-label="Call progress">
+          <button type="button" data-step="1" data-target="controls-panel"><i>1</i>Caller</button>
+          <button type="button" data-step="2" data-target="result-panel"><i>2</i>Location</button>
+          <button type="button" data-step="3" data-target="bottom-bar-mount"><i>3</i>Ambulance</button>
+          <button type="button" data-step="4" data-target="bottom-bar-mount"><i>4</i>Driver</button>
+        </nav>
         <div id="controls-panel" class="panel"></div>
         <div id="result-panel" class="panel"></div>
         <div id="bottom-bar-mount"></div>
       </aside>
     </main>
-    <footer class="console-foot">Prototype · phone calls and ambulances are simulated · not connected to 112</footer>
     <div id="status-panel" hidden></div>
+    <div id="case-close" class="case-close" role="status" hidden>
+      <div id="case-summary" class="case-sum"></div>
+      <span id="case-close-text">Ambulance arrived. Case closed.</span>
+      <button id="case-close-now" type="button" class="btn btn-sm btn-danger">New call now</button>
+      <button id="case-close-keep" type="button" class="btn btn-sm btn-ghost">Keep open</button>
+    </div>
   `;
 
   const urgentHeaderEl = root.querySelector('#header-urgent-badge');
@@ -108,6 +192,7 @@ async function bootstrapApp() {
     voiceRetries: 0,
     lang: 'te-IN',
     phoneLocation: null,
+    callerPlace: null, // where the caller is, when they said it ("guard at M5 Mall")
     engine: speechSupported ? 'browser' : 'server',
     transcript: '',
   };
@@ -119,6 +204,9 @@ async function bootstrapApp() {
   let mapView;
   let controlsPanel;
   let bottomBar;
+  let ambulancePanel = null;
+  let recoIncident = null;
+  let recoKey = null;
   let statusPanel;
 
   function showFriendlyError(message) {
@@ -182,11 +270,12 @@ async function bootstrapApp() {
     controlsPanel.renderClarification(state.clarification);
 
     const showCandidates =
-      state.locked || hasConfidentPin() || state.clarification?.exhausted ? state.candidates : [];
-    const visibleCandidates = state.insufficientEvidence ? [] : showCandidates;
+      state.locked || hasConfidentPin() || state.clarification?.exhausted || state.callerConfirmed ? state.candidates : [];
+    const visibleCandidates = state.insufficientEvidence || state.pinsHidden ? [] : showCandidates;
 
     controlsPanel.renderCandidates(visibleCandidates, state.selectedIndex, state.locked);
     mapView.setCandidates(visibleCandidates, state.selectedIndex, state.locked);
+    mapView.setCallerPlace(state.callerPlace);
 
     const activeCand = visibleCandidates[state.selectedIndex] || visibleCandidates[0] || null;
     const directionsText =
@@ -208,6 +297,102 @@ async function bootstrapApp() {
           ? buildDriverLink({ origin: window.location.origin, candidate: activeCand, directions: directionsText })
           : '',
     });
+    syncRecommendation(activeCand);
+    syncOps(activeCand);
+  }
+
+  /** Header strip + right-column steps: one place that says where this call is. */
+  const flowCol = root.querySelector('#flow-col');
+  const opsEl = { box: root.querySelector('#ops-incident'), title: root.querySelector('#ops-title'), sub: root.querySelector('#ops-sub') };
+  let lastStage = 0;
+  let jobStatus = null;
+  function syncOps(activeCand) {
+    const located = (state.candidates || []).length > 0;
+    let stage = 1;
+    if (state.parsed || located || state.convo) stage = 1;
+    if (located || state.clarification?.needed) stage = 2;
+    if (state.locked) stage = 3;
+    if (state.locked && state.currentJobId) stage = 4;
+
+    const name = activeCand?.name || state.candidates?.[0]?.name || '';
+    const title = !state.parsed && !located && !state.convo ? 'No active incident'
+      : state.locked ? `Incident at ${name}`
+      : name ? `Locating: near ${name}` : 'Locating the incident';
+    const sub = {
+      1: state.convo || state.parsed ? 'Listening to the caller' : 'Waiting for a call',
+      2: state.clarification?.needed ? 'Asking the caller a question' : 'Awaiting dispatcher confirmation',
+      3: 'Location confirmed · choose an ambulance',
+      4: { assigned: 'Ambulance assigned · waiting for driver', accepted: 'Ambulance en route', arrived: 'Ambulance arrived' }[jobStatus] || 'Ambulance assigned',
+    }[stage];
+    opsEl.title.textContent = title;
+    opsEl.sub.textContent = sub;
+    opsEl.box.dataset.stage = !state.parsed && !located && !state.convo ? 'idle' : state.locked ? (stage === 4 ? 'done' : 'confirmed') : 'active';
+
+    for (const b of root.querySelectorAll('#flow-steps button')) {
+      const n = Number(b.dataset.step);
+      b.classList.toggle('is-now', n === stage);
+      b.classList.toggle('is-done', n < stage);
+    }
+    // Step by step: only the caller box at first; Location opens once the caller has spoken,
+    // Dispatch once there is a pin. Earlier steps fold to a one-line summary (click to reopen).
+    const started = Boolean(state.parsed || located || state.convo || state.clarification?.needed);
+    root.querySelector('#result-panel').classList.toggle('step-hidden', !started);
+    root.querySelector('#bottom-bar-mount').classList.toggle('step-hidden', !located);
+    const sumOf = (id, txt) => {
+      const h = root.querySelector(`#${id} .panel-head`);
+      if (h) h.dataset.sum = txt ? (txt.length > 48 ? `${txt.slice(0, 47)}…` : txt) : '';
+    };
+    sumOf('controls-panel', state.transcript || '');
+    sumOf('result-panel', name);
+    // Progressive detail: once the pin is confirmed, the caller and location panels fold away.
+    if (stage !== lastStage) {
+      const fold = stage >= 3;
+      root.querySelector('#controls-panel').classList.toggle('is-folded', fold);
+      root.querySelector('#result-panel').classList.toggle('is-folded', fold);
+      if (stage >= 3 && lastStage < 3) root.querySelector('#bottom-bar-mount')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      lastStage = stage;
+    }
+  }
+
+  /** After the pin is confirmed: rank nearby ambulances by road ETA (demo fleet). */
+  async function loadRecommendation(cand) {
+    if (!ambulancePanel) return;
+    ambulancePanel.setLoading();
+    const key = recoKey;
+    try {
+      const res = await fetch('/api/ambulances/recommend', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          callId: state.activeCallStatus === 'dispatcher_confirmed' ? state.activeCallId : null,
+          destination: { lat: cand.lat, lon: cand.lon, name: cand.name },
+          direction: state.parsed?.direction || null,
+          critical: Boolean(state.parsed?.urgent),
+        }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (key !== recoKey) return; // pin changed meanwhile
+      if (!res.ok) { ambulancePanel.setError(body.error || `Could not rank ambulances (HTTP ${res.status}).`); return; }
+      recoIncident = body.incident;
+      ambulancePanel.setResult(body);
+      if (state.currentJobId) ambulancePanel.setAssigned(true);
+      const best = (body.candidates || []).find((c) => c.id === body.recommended);
+      mapView.setRecommendation(best || null, body.incident);
+    } catch (_e) {
+      if (key === recoKey) ambulancePanel.setError('Could not reach the server.');
+    }
+  }
+
+  function syncRecommendation(activeCand) {
+    if (state.locked && activeCand) {
+      const key = `${activeCand.lat},${activeCand.lon}`;
+      if (key !== recoKey) { recoKey = key; loadRecommendation(activeCand); }
+    } else if (recoKey) {
+      recoKey = null;
+      recoIncident = null;
+      ambulancePanel?.clear();
+      mapView.setRecommendation(null);
+    }
   }
 
   function speakPrompt(text, onAfterSpeak) {
@@ -227,6 +412,7 @@ async function bootstrapApp() {
     const listenFn = state.engine === 'server' ? voice.startServerListening : voice.startListening;
     listenFn({
       lang: state.lang,
+      pauseMs: phase === 'capture' ? 2500 : 1300,
       onInterim: (interim) => {
         if (phase === 'capture') {
           controlsPanel.setTranscriptText(interim);
@@ -275,15 +461,62 @@ async function bootstrapApp() {
     });
   }
 
+  /**
+   * Phase 4: shows how the location was found (named place / relative landmark / both, and
+   * which corridor) and switches the map when the caller is on a different corridor.
+   */
+  async function applyRoute(route) {
+    if (!route) return;
+    const c = route.corridor;
+    if (c?.id && c.id !== state.corridorId) {
+      const data = await fetch(`/api/data?corridor=${encodeURIComponent(c.id)}`).then((r) => r.json()).catch(() => null);
+      if (data?.road) {
+        state.corridorId = c.id;
+        state.dataset = data;
+        mapView.setDataset(data);
+      }
+    }
+    const host = root.querySelector('#result-panel');
+    let el = host.querySelector('#route-note');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'route-note';
+      el.className = 'route-note';
+      host.prepend(el);
+    }
+    const how = {
+      named: '📍 Named place (geocoder)',
+      relative: '🧭 Relative landmark (corridor resolver)',
+      anchor_offset: '🧭 Spot before/after a landmark, by direction',
+      both: '📍🧭 Named place + relative landmark',
+      none: '❔ No landmark yet',
+    }[route.mode] || '';
+    const via = { gps: 'caller GPS', named_road: 'road named by caller', direction_label: 'direction words', place: 'named place', chosen: 'chosen', only: 'only corridor', default: 'default' }[c?.method] || '';
+    el.textContent = c ? `${how} · ${c.name}${c.city ? `, ${c.city}` : ''}${via ? ` (${via})` : ''}` : `${how} · Corridor unknown: ask which highway or town`;
+  }
+
   async function applyResolutionResult(resolved, fromVoice) {
     if (!resolved) return;
     if (state.locked && state.activeCallStatus === 'dispatcher_confirmed') {
       return; // Stale resolution must never overwrite a newer dispatcher confirmation.
     }
+    await applyRoute(resolved.route);
     state.candidates = resolved.candidates || [];
+    state.callerPlace = resolved.callerPlace || null;
+    state.placeQuery = resolved.route?.placeQuery || null;
+    renderConvoLog();
+    state.unconfirmed = resolved.unconfirmed || [];
+    if (resolved.parsed) state.parsed = resolved.parsed; // carries an answered direction
+    if (resolved.answers) state.answers = resolved.answers;
+    if (resolved.clarificationHistory) state.clarificationHistory = resolved.clarificationHistory;
     state.supportingReferences = resolved.supportingReferences || [];
     state.insufficientEvidence = Boolean(resolved.insufficientEvidence);
     state.clarification = resolved.clarification || null;
+
+    if (state.convo) {
+      convoNext();
+      return;
+    }
 
     const noEvidence = state.insufficientEvidence;
 
@@ -382,10 +615,12 @@ async function bootstrapApp() {
     const resolved = await apiJson('/api/resolve', {
       method: 'POST',
       body: JSON.stringify({
+        lang: state.lang,
         parsed: state.parsed,
         answers: state.answers,
         clarificationHistory: state.clarificationHistory,
         phoneLocation: state.phoneLocation,
+        corridorId: state.corridorId,
       }),
     });
     if (resolved) {
@@ -494,23 +729,36 @@ async function bootstrapApp() {
     });
   }
 
-  async function findLocation(text, lang) {
+  let lastFind = { text: '', at: 0 };
+  async function findLocation(text, lang, channel = 'laptop') {
     if (!String(text || '').trim()) {
       showFriendlyError('Please enter or speak a landmark description first.');
       return;
     }
+    // Dictation auto-find and the Find button can fire for the same words: run it once.
+    const key = String(text).trim();
+    if (key === lastFind.text && Date.now() - lastFind.at < 5000) return;
+    lastFind = { text: key, at: Date.now() };
     voice.stopListening();
+    // Auto-detect: the agent answers in the language the caller used.
+    if (!lang || lang === 'auto') lang = detectCallerLang(text);
+    controlsPanel.setDetectedLang(lang, CALL_LANGS.find((l) => l.code === lang)?.label);
     state.lang = lang;
     state.activeCallId = null;
     state.activeCallStatus = null;
     state.locked = false;
     state.answers = {};
     state.clarificationHistory = [];
+    state.unconfirmed = [];
+    state.callerPlace = null;
     state.supportingReferences = [];
     state.insufficientEvidence = false;
     state.selectedIndex = 0;
     state.readbackText = null;
     state.uncertainMessage = null;
+    // A new description picks its own road (GPS, road name or named place). The map's
+    // current corridor is only a view and must not force the search onto that road.
+    state.corridorId = null;
     controlsPanel.setVoiceStatus('Finding location…', 'listening');
 
     const parsed = await runParseOnly(text, lang);
@@ -518,8 +766,238 @@ async function bootstrapApp() {
     if (!parsed) return;
     state.parsed = parsed;
     state.transcript = text;
+    state.candidates = [];
+    state.clarification = null;
+    state.callerConfirmed = false;
+    // Conversation: ask only what is needed, then read the location back, then show pins.
+    state.convo = { channel, stage: null, lang: channel === 'phone' ? lang || 'en-IN' : state.lang };
+    state.pinsHidden = true;
+    convoLog('caller', text);
     await resolveCurrentParsed(false);
-    speakFirstAidIfUrgent(text);
+  }
+
+  /* ---------------- Conversation (Wispr Flow on the laptop, or the phone mic) ----------------
+   * description → questions only if Thikana needs them → one final read-back → Yes → pins.
+   * Questions are spoken on the laptop (Flow) or on the phone (phone mic); every line is
+   * also shown in the conversation log here. The dispatcher still confirms the pin.
+   */
+  function convoLog(who, text) {
+    state.convoLog = [...(state.convoLog || []), { who, text }].slice(-12);
+    renderConvoLog();
+  }
+
+  function renderConvoLog() {
+    const host = root.querySelector('#result-panel');
+    if (!host) return;
+    let el = host.querySelector('#convo-log');
+    if (!state.convoLog?.length) { el?.remove(); return; }
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'convo-log';
+      el.className = 'convo-log';
+      const note = host.querySelector('#route-note');
+      if (note) note.after(el); else host.prepend(el);
+    }
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    // Caller lines: key words coloured (where the caller is, where the incident is, direction,
+    // side / before-after), and a new line appears word by word, as if heard live.
+    const rx = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const marks = [];
+    if (state.callerPlace?.query) marks.push([rx(state.callerPlace.query), 'hl-caller']);
+    if (state.placeQuery) marks.push([rx(state.placeQuery), 'hl-incident']);
+    marks.push(['towards?\\s+\\p{L}+(?:\\s+(?:side|road|junction))?|\\p{L}+\\s+(?:side|vaipu|taraf|kade|pakkam)', 'hl-dir']);
+    marks.push(['opposite side|other side|same side|my side|just before|just after|before|after|opposite|avatali|saamne|mundu|tarvata|taruvata|pehle|baad', 'hl-rel']);
+    const legend = '<div class="convo-legend"><span class="hl-caller">caller is at</span><span class="hl-incident">incident</span><span class="hl-dir">direction</span><span class="hl-rel">side / before-after</span></div>';
+    const paint = (text) => {
+      let html = esc(text);
+      for (const [pat, cls] of marks) {
+        try { html = html.replace(new RegExp(`(?<![\\p{L}>])(${pat})(?![\\p{L}])`, 'giu'), `<mark class="${cls}">$1</mark>`); } catch (_e) { /* bad pattern */ }
+      }
+      return html;
+    };
+    const wordByWord = (html) => {
+      let i = 0;
+      return html.replace(/(<mark[^>]*>.*?<\/mark>|[^\s<]+)/g, (w) => `<span class="ww" style="animation-delay:${(i++) * 90}ms">${w}</span>`);
+    };
+    el.innerHTML = `<div class="convo-title">Conversation${state.convo?.channel === 'phone' ? ' · on phone' : ''}</div>${state.convoLog
+      .map((l) => {
+        if (l.who !== 'caller') return `<div class="convo-line convo-${l.who}"><b>Thikana:</b> ${esc(l.text)}</div>`;
+        const body = l.shown ? paint(l.text) : wordByWord(paint(l.text));
+        l.shown = true;
+        return `<div class="convo-line convo-caller"><b>Caller:</b> ${body}</div>`;
+      }).join('')}${state.convoLog.some((l) => l.who === 'caller') ? legend : ''}`;
+    el.scrollTop = el.scrollHeight;
+  }
+
+  function convoSay(text, kind = 'info', options = [], channel = state.convo?.channel, lang = state.convo?.lang) {
+    if (!text) return;
+    convoLog('thikana', text);
+    controlsPanel.setVoiceStatus(`Thikana: ${text}`, kind === 'done' ? '' : 'listening');
+    if (channel === 'phone' && phoneMicCode()) {
+      sayOnPhone(text, { kind, options, lang: lang || 'en-IN' });
+    } else {
+      speakPrompt(text);
+    }
+  }
+
+  function endConvo() {
+    state.convo = null;
+    state.pinsHidden = false;
+    state.readbackText = null;
+    controlsPanel.setAnswerMode(false);
+  }
+
+  /** After each resolution: ask the next question, or read the location back. */
+  function convoNext() {
+    const noEvidence = state.insufficientEvidence;
+    // Questions used up but there is a best match: read it back instead of giving up.
+    if (state.clarification?.exhausted && !noEvidence && state.candidates.length) {
+      state.clarification = null;
+      state.convo.stage = 'final';
+      state.uncertainMessage = 'Best match after the questions; check it carefully before confirming.';
+      state.readbackText = finalReadback(state.candidates[0]);
+      state.pinsHidden = true;
+      syncUI();
+      controlsPanel.setAnswerMode(true, 'Yes or No');
+      convoSay(state.readbackText, 'yesno');
+      return;
+    }
+    if (state.clarification?.exhausted) {
+      state.uncertainMessage = `${state.clarification.message} Review the candidates; none is confirmed.`;
+      const { channel, lang } = state.convo;
+      endConvo();
+      syncUI();
+      convoSay('Thank you. A dispatcher will take over now. Please stay on the line.', 'done', [], channel, lang);
+      return;
+    }
+    if (!hasConfidentPin() || noEvidence || state.clarification?.needed) {
+      if (!state.clarification?.needed) {
+        state.clarification = {
+          needed: true,
+          id: 'extra_landmark',
+          field: 'extraText',
+          question: noEvidence
+            ? 'I could not find that place on the road. Can you name a petrol pump, school, hospital or bus stop nearby?'
+            : 'Tell me one more landmark near you.',
+          options: ["I don't know"],
+        };
+      }
+      state.uncertainMessage = null;
+      state.convo.stage = 'clarify';
+      state.pinsHidden = true;
+      syncUI();
+      const q = state.clarification.question;
+      controlsPanel.setAnswerMode(true, q);
+      convoSay(q, 'question', state.clarification.options || []);
+      return;
+    }
+    // Enough to place it: one final read-back, pins stay hidden until the caller says yes.
+    state.convo.stage = 'final';
+    state.clarification = null;
+    state.uncertainMessage = null;
+    state.readbackText = finalReadback(state.candidates[0]);
+    state.pinsHidden = true;
+    syncUI();
+    controlsPanel.setAnswerMode(true, 'Yes or No');
+    convoSay(state.readbackText, 'yesno');
+  }
+
+  /** Drop bare "no / nothing / ledu" answers to the extra-landmark question. */
+  function cleanExtra(t) {
+    const parts = String(t || '').split(/,\s*/).map((s) => s.trim())
+      .filter((s) => s && !/^(no|nope|nothing|none|no landmark|not really|ledu|ledhu|emi ledu|nahi|nahin|kuch nahi|illa|illai|no sir|no madam)\.?$/i.test(s));
+    return parts.length ? parts.join(', ') : null;
+  }
+
+  /** "You are near Wipro Gate. The accident is … just before SBI Toll Plaza, towards Bengaluru. Is that correct?" */
+  function finalReadback(top) {
+    if (!top) return 'I could not place it yet. Is that correct?';
+    const text = state.transcript || '';
+    const opposite = /\bopposite\s+side\b|avatali|doosri taraf|ಆಚೆ|எதிர்/i.test(text) || Boolean(top.oppositeSide) || state.answers?.roadSide === 'opposite';
+    const unconfirmed = state.unconfirmed || [];
+    if (top.anchorOffset) {
+      const said = (String(text).match(/\btowards?\s+(\p{L}+)/iu) || [])[1];
+      const towards = said ? `${said[0].toUpperCase()}${said.slice(1)}` : String(top.directionLabel || '').replace(/\s+side$/i, '');
+      return buildReadback({
+        anchor: { rel: top.anchorOffset.relation, name: top.anchorOffset.anchorName, near: top.callerNear || null },
+        opposite: Boolean(top.oppositeSide), towards, unconfirmed,
+      }, state.lang);
+    }
+    const direction = state.parsed?.direction && state.parsed.direction !== 'highway' ? state.parsed.direction : null;
+    // Read back the caller's own words ("the Electronic City Toll Gate"), not the raw map label
+    // ("Elevated Section/ Electronic City"), when the pin is a named place matched from them.
+    const spoken = top.relevanceClass === 'geocoded' && state.placeQuery ? state.placeQuery : String(top.name).replace(/^just (before|after) /, '');
+    const the = state.lang === 'en-IN' && !/^(the|a)\s/i.test(spoken) && /\b(gate|plaza|junction|toll|bus stop|signal|flyover)\b/i.test(spoken) ? 'the ' : '';
+    let you = null;
+    if (state.callerPlace?.name) you = { kind: 'at', name: state.callerPlace.name };
+    else if (state.answers?.samePlace === 'same') you = { kind: 'same' };
+    else if (state.answers?.samePlace === 'elsewhere') you = { kind: 'elsewhere' };
+    return buildReadback({
+      you, place: `${the}${spoken}`, road: top.roadName || state.dataset?.road?.name || null,
+      opposite, towards: direction ? direction.replace(/\s+side$/i, '') : null,
+      relation: top.relationApplied || (['before', 'after'].includes(state.answers?.relation) ? state.answers.relation : null),
+      extra: cleanExtra(state.answers?.extraText), unconfirmed,
+    }, state.lang);
+  }
+
+  /** " Not confirmed: direction of travel." — said in the read-back, never guessed. */
+  function unconfirmedLine() {
+    const list = state.unconfirmed || [];
+    return list.length ? ` Not confirmed: ${list.join(', ')}.` : '';
+  }
+
+  /** An answer from Flow / typing (answer mode), the phone, or the Yes/No buttons. */
+  async function convoAnswer(text) {
+    if (!state.convo) return;
+    const answer = String(text || '').trim();
+    if (!answer) return;
+    convoLog('caller', answer);
+    const stage = state.convo.stage;
+    if (stage === 'restart') {
+      const { channel, lang } = state.convo;
+      controlsPanel.setAnswerMode(false);
+      controlsPanel.setTranscriptText(answer);
+      await findLocation(answer, lang, channel);
+      return;
+    }
+    if (stage === 'clarify' && state.clarification) {
+      const c = state.clarification;
+      const value = matchClarificationSpeech(answer, c);
+      const opts = c.options || [];
+      if (opts.length && !opts.includes(value) && !['nearby_landmark', 'more_landmark', 'extra_landmark'].includes(c.id) && !(c.id === 'incident_relation' && value)) {
+        convoSay(`Sorry, please say one of: ${opts.join(', ')}.`, 'question', opts);
+        return;
+      }
+      await answerClarification(c.id, value, false);
+      return;
+    }
+    if (stage === 'final') {
+      const yn = classifyYesNo(answer);
+      if (yn === 'yes') {
+        const { channel, lang } = state.convo;
+        state.callerConfirmed = true; // the caller agreed with the read-back: show the pins
+        endConvo();
+        syncUI();
+        convoSay(scriptLine('arranging', lang), 'done', [], channel, lang);
+        controlsPanel.setVoiceStatus('Caller confirmed the location. Dispatcher: check and confirm the pin.', 'warn');
+      } else if (yn === 'no') {
+        state.convo.stage = 'restart';
+        state.readbackText = null;
+        state.candidates = [];
+        syncUI();
+        controlsPanel.setAnswerMode(true, 'Describe the place again');
+        convoSay('Okay. Please tell me again where it is.', 'question');
+      } else if (answer.split(/\s+/).length >= 3) {
+        // Not yes/no but more detail ("no, it's after the toll"): add it and locate again.
+        const { channel, lang } = state.convo;
+        const combined = `${state.transcript || ''}. ${answer}`;
+        controlsPanel.setAnswerMode(false);
+        controlsPanel.setTranscriptText(combined);
+        await findLocation(combined, lang, channel);
+      } else {
+        convoSay('Please say yes or no. Is that correct?', 'yesno');
+      }
+    }
   }
 
   async function answerClarification(questionId, answer, fromVoice = false) {
@@ -531,12 +1009,14 @@ async function bootstrapApp() {
     const clarified = await apiJson('/api/clarify', {
       method: 'POST',
       body: JSON.stringify({
+        lang: state.lang,
         parsed: state.parsed,
         answers: state.answers,
         clarificationHistory: state.clarificationHistory,
         questionId,
         answer,
         phoneLocation: state.phoneLocation,
+        corridorId: state.corridorId,
       }),
     });
     if (!clarified) return;
@@ -619,14 +1099,16 @@ async function bootstrapApp() {
       state.engine = engine;
     },
     onLangChange: (lang) => {
-      state.lang = lang;
+      state.lang = lang === 'auto' ? state.lang || 'en-IN' : lang;
     },
-    onFirstInput: () => bottomBar.startTimer(),
+    onFirstInput: () => { if (!state.callStartedAt) state.callStartedAt = Date.now(); bottomBar.startTimer(); },
     onToggleMic: (lang) => {
-      state.lang = lang;
+      // Laptop mic needs a language for the browser recogniser; auto → English (code-mixed is fine).
+      state.lang = lang === 'auto' ? 'en-IN' : lang;
       bottomBar.startTimer();
       if (state.listening) {
-        voice.stopListening();
+        // "Tap to stop" means "done speaking": keep and process what was said.
+        voice.finishListening();
         state.listening = false;
         controlsPanel.setListeningState(false);
         controlsPanel.setVoiceStatus('');
@@ -639,12 +1121,20 @@ async function bootstrapApp() {
         startPhaseListening('capture');
       });
     },
-    onReadbackConfirm: () => confirmReadback(false),
-    onReadbackReject: () => rejectReadback(voiceAvailable()),
+    onReadbackConfirm: () => (state.convo?.stage === 'final' ? convoAnswer('yes') : confirmReadback(false)),
+    onReadbackReject: () => (state.convo?.stage === 'final' ? convoAnswer('no') : rejectReadback(voiceAvailable())),
+    onTextAnswer: (text) => convoAnswer(text),
     onFindLocation: findLocation,
-    onAnswerClarification: (id, ans) => answerClarification(id, ans, false),
+    onAnswerClarification: (id, ans) => {
+      if (state.convo) convoLog('caller', ans);
+      return answerClarification(id, ans, false);
+    },
     onSelectCandidate: selectCandidate,
     onClear: () => {
+      endConvo();
+      state.callerConfirmed = false;
+      state.convoLog = [];
+      renderConvoLog();
       voice.stopListening();
       voice.stopSpeaking();
       showFriendlyError('');
@@ -672,37 +1162,48 @@ async function bootstrapApp() {
     },
   });
 
+  async function bottomBarAssign(unitId) {
+    const activeCand = state.candidates[state.selectedIndex] || state.candidates[0];
+    if (!state.locked || !activeCand) return { error: 'Confirm a location first.' };
+    const directions = buildDriverDirections({ parsed: state.parsed, candidate: activeCand, road: state.dataset?.road });
+    try {
+      const res = await fetch('/api/dispatch/jobs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          unitId,
+          // Phone calls: the server uses its own confirmed record for this call.
+          callId: state.activeCallStatus === 'dispatcher_confirmed' ? state.activeCallId : null,
+          destination: activeCand,
+          directions,
+          urgent: Boolean(state.parsed?.urgent),
+        }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) return { error: body.error || `Assignment failed (HTTP ${res.status}).` };
+      state.currentJobId = body.job.id;
+      bottomBar.setJob(body.job);
+      ambulancePanel?.setAssigned(unitId);
+      refreshDispatch();
+      return {};
+    } catch (_e) {
+      return { error: 'Could not reach the server.' };
+    }
+  }
+
   bottomBar = mountBottomBar(root.querySelector('#bottom-bar-mount'), {
-    onAssign: async (unitId) => {
-      const activeCand = state.candidates[state.selectedIndex] || state.candidates[0];
-      if (!state.locked || !activeCand) return { error: 'Confirm a location first.' };
-      const directions = buildDriverDirections({ parsed: state.parsed, candidate: activeCand, road: state.dataset?.road });
-      try {
-        const res = await fetch('/api/dispatch/jobs', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            unitId,
-            // Phone calls: the server uses its own confirmed record for this call.
-            callId: state.activeCallStatus === 'dispatcher_confirmed' ? state.activeCallId : null,
-            destination: activeCand,
-            directions,
-            urgent: Boolean(state.parsed?.urgent),
-          }),
-        });
-        const body = await res.json().catch(() => ({}));
-        if (!res.ok) return { error: body.error || `Assignment failed (HTTP ${res.status}).` };
-        state.currentJobId = body.job.id;
-        bottomBar.setJob(body.job);
-        refreshDispatch();
-        return {};
-      } catch (_e) {
-        return { error: 'Could not reach the server.' };
-      }
+    onAssign: (unitId) => bottomBarAssign(unitId),
+    onSimulateDrive: async (jobId) => {
+      await fetch(`/api/dispatch/jobs/${encodeURIComponent(jobId)}/simulate`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ seconds: 45 }),
+      }).catch(() => {});
     },
     onCancelJob: async (jobId) => {
       await fetch(`/api/dispatch/jobs/${encodeURIComponent(jobId)}/cancel`, { method: 'POST' }).catch(() => {});
+      state.currentJobId = null;
+      recoKey = null; // re-rank: the cancelled unit is free again
       refreshDispatch();
+      syncUI();
     },
     onConfirm: () => confirmPin(),
     onNotRight: () => askAnotherLandmark(),
@@ -728,12 +1229,72 @@ async function bootstrapApp() {
     },
   });
 
+  ambulancePanel = mountAmbulancePanel(bottomBar.recoEl, {
+    onAssign: (unitId) => bottomBarAssign(unitId),
+    onFocus: (c) => { if (c) mapView.setRecommendation(c, recoIncident); },
+  });
+
+  const themeSel = root.querySelector('#theme-select');
+  const applyTheme = (t) => { document.documentElement.dataset.theme = t; localStorage.setItem('thikana.theme', t); };
+  themeSel.value = localStorage.getItem('thikana.theme') || 'navy';
+  applyTheme(themeSel.value);
+  themeSel.addEventListener('change', () => applyTheme(themeSel.value));
+  themeSel.addEventListener('click', (e) => e.stopPropagation());
+  root.querySelector('#flow-steps').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-target]');
+    if (!b) return;
+    const el = root.querySelector(`#${b.dataset.target}`);
+    el?.classList.remove('is-folded');
+    el?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+  // A folded panel opens again when its header is clicked.
+  for (const id of ['controls-panel', 'result-panel']) {
+    root.querySelector(`#${id}`).addEventListener('click', (e) => {
+      const panel = e.currentTarget;
+      if (panel.classList.contains('is-folded') && e.target.closest('.panel-head')) panel.classList.remove('is-folded');
+    });
+  }
+  root.querySelector('.more-pop')?.addEventListener('click', (e) => {
+    if (e.target.closest('.more-item')) root.querySelector('.more-menu').open = false;
+  });
+  root.querySelector('#logout-btn')?.addEventListener('click', logout);
+  root.querySelector('#caller-qr-btn')?.addEventListener('click', openCallerQr);
+  // Phone mic: the phone's words land in the transcript box, then the location is found.
+  const phoneHandlers = {
+    realtime,
+    onInterim: (t) => {
+      if (state.convo && state.convo.stage !== 'restart') {
+        controlsPanel.setVoiceStatus(`Phone (answering): "${t}"`, 'listening');
+        return;
+      }
+      controlsPanel.setTranscriptText(t);
+      controlsPanel.setVoiceStatus(`Phone: "${t}"`, 'listening');
+    },
+    onFinal: (t, lang) => {
+      document.querySelector('.qr-overlay')?.remove();
+      if (state.convo) {
+        state.convo.channel = 'phone';
+        if (lang) state.convo.lang = lang;
+        return convoAnswer(t);
+      }
+      controlsPanel.setTranscriptText(t);
+      bottomBar.startTimer();
+      return findLocation(t, lang || 'en-IN', 'phone');
+    },
+  };
+  // A bookmarked phone link works straight away: the console pairs on load with the same code.
+  autoPairPhoneMic(phoneHandlers);
+  root.querySelector('#phone-mic-btn')?.addEventListener('click', () => openPhoneMicPairing(phoneHandlers));
+  root.querySelector('#demo-btn')?.addEventListener('click', openDemoMenu);
+
   mountLiveCallsPanel(root.querySelector('#live-calls-panel'), {
+    realtime,
     onLoadCall: (call, selectedCandidateId) => {
       voice.stopListening();
       state.activeCallId = call.id;
       state.activeCallStatus = call.status;
       state.lang = call.lang;
+      if (call.phoneLocation) state.phoneLocation = call.phoneLocation;
       state.parsed = call.parsed;
       state.answers = call.answers || {};
       state.clarificationHistory = call.clarificationHistory || [];
@@ -819,6 +1380,77 @@ async function bootstrapApp() {
   }
 
   // Ambulance units + current job status (simulated dispatch).
+  // Calls column: click the strip to open it by hand (stays open until reload).
+  let callsPinnedOpen = false;
+  function setCallsCollapsed(on) {
+    const grid = root.querySelector('.console-grid');
+    if (grid.classList.contains('calls-collapsed') === on) return;
+    grid.classList.toggle('calls-collapsed', on);
+    // The map's box changed: let Leaflet re-measure after the column animation.
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 260);
+  }
+  root.querySelector('#calls-mini').addEventListener('click', () => {
+    callsPinnedOpen = true;
+    setCallsCollapsed(false);
+  });
+
+  // Ambulance arrived → the case closes and the screen resets for the next call.
+  let closeTimer = null;
+  let closeJobId = null;
+  const closeBox = root.querySelector('#case-close');
+  function startCaseClose() {
+    if (closeTimer || closeJobId === state.currentJobId) return;
+    closeJobId = state.currentJobId;
+    renderCaseSummary();
+    let left = 15;
+    closeBox.hidden = false;
+    const tick = () => {
+      root.querySelector('#case-close-text').textContent = `Ambulance arrived · case closed. New call screen in ${left} s.`;
+      if (left <= 0) return finishCaseClose();
+      left -= 1;
+      closeTimer = setTimeout(tick, 1000);
+      return undefined;
+    };
+    tick();
+  }
+  async function renderCaseSummary() {
+    const box = root.querySelector('#case-summary');
+    const { jobs = [] } = await fetch('/api/dispatch/jobs').then((r) => r.json()).catch(() => ({}));
+    const job = jobs.find((j) => j.id === closeJobId);
+    const at = (st) => job?.history?.find((h) => h.status === st)?.at;
+    const mmss = (ms) => (ms == null || ms < 0 ? '–' : `${Math.floor(ms / 60000)}:${String(Math.round((ms % 60000) / 1000)).padStart(2, '0')}`);
+    const start = state.callStartedAt || job?.createdAt;
+    const e = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const lang = CALL_LANGS.find((l) => l.code === state.lang)?.label || state.lang || '–';
+    const qs = (state.clarificationHistory || []).length;
+    const rows = [
+      ['Incident', job?.destination?.name || state.candidates?.[0]?.name],
+      ['Caller was at', state.callerPlace?.name || (state.answers?.samePlace === 'same' ? 'At the incident' : '–')],
+      ['Language', lang],
+      ['Questions asked', `${qs} of 4`],
+      ['Call → ambulance assigned', mmss(start && job ? job.createdAt - start : null)],
+      ['Ambulance', job?.unitLabel],
+      ['Assigned → arrived', mmss(at('arrived') && job ? at('arrived') - job.createdAt : null)],
+      ['Total', mmss(start && at('arrived') ? at('arrived') - start : null)],
+    ];
+    box.innerHTML = `<div class="case-sum-h">✅ Case closed${job ? ` · ${e(job.id)}` : ''}</div>
+      <dl>${rows.map(([k, v]) => `<dt>${e(k)}</dt><dd>${e(v || '–')}</dd>`).join('')}</dl>
+      <a href="/analytics" target="_blank" rel="noopener" class="case-sum-a">Open analytics ↗</a>`;
+  }
+  function finishCaseClose() {
+    state.callStartedAt = null;
+    clearTimeout(closeTimer);
+    closeTimer = null;
+    closeBox.hidden = true;
+    root.querySelector('#clear-transcript-btn')?.click();
+  }
+  root.querySelector('#case-close-now').addEventListener('click', finishCaseClose);
+  root.querySelector('#case-close-keep').addEventListener('click', () => {
+    clearTimeout(closeTimer);
+    closeTimer = null;
+    closeBox.hidden = true;
+  });
+
   async function refreshDispatch() {
     try {
       const [{ units = [] }, { jobs = [] }] = await Promise.all([
@@ -826,16 +1458,64 @@ async function bootstrapApp() {
         fetch('/api/dispatch/jobs').then((r) => r.json()),
       ]);
       bottomBar.setUnits(units);
+      units.forEach((u) => mapView.setUnitPosition(u.id, u.label, u.position, u.status));
       if (state.currentJobId) bottomBar.setJob(jobs.find((j) => j.id === state.currentJobId) || null);
+      jobStatus = jobs.find((j) => j.id === state.currentJobId)?.status || null;
+      root.querySelector('#ops-units').textContent = String(units.filter((u) => u.available).length);
+      root.querySelector('#ops-pending').textContent = String(jobs.filter((j) => j.status === 'assigned').length);
+      root.querySelector('#ops-enroute').textContent = String(jobs.filter((j) => j.status === 'accepted').length);
+      const calls = await fetch('/api/live-calls').then((r) => (r.ok ? r.json() : { calls: [] })).catch(() => ({ calls: [] }));
+      const liveCount = (calls.calls || []).filter((c) => !['ended', 'closed', 'completed'].includes(c.status)).length;
+      root.querySelector('#ops-calls').textContent = String(liveCount);
+      root.querySelector('#calls-mini-count').textContent = String(liveCount);
+      // No phone call: the calls column folds to a thin strip; a call opens it again.
+      if (!callsPinnedOpen) setCallsCollapsed(liveCount === 0);
+      syncUI();
+      if (jobStatus === 'arrived') startCaseClose();
     } catch (_e) { /* keep last view */ }
   }
   refreshDispatch();
-  window.setInterval(refreshDispatch, 2000);
+  // Live push; slow polling only as a safety net if the socket is down.
+  realtime.on('job:update', refreshDispatch);
+  realtime.on('call:update', refreshDispatch); // a new phone call opens the calls column
+  const unitLabels = {};
+  realtime.on('unit:location', (u) => {
+    mapView.setUnitPosition(u.unitId, unitLabels[u.unitId] || u.unitId, { ...u.position });
+    if (u.jobId && u.jobId === bottomBar.currentJobId()) bottomBar.setEta(u);
+  });
+  fetch('/api/units').then((r) => r.json()).then(({ units = [] }) => units.forEach((x) => { unitLabels[x.id] = x.label; })).catch(() => {});
+  realtime.on('connect', refreshDispatch);
+  window.setInterval(refreshDispatch, 15000);
 
   if (statusResult.data) {
     state.dataset = statusResult.data;
+    state.corridorId = statusResult.data.corridorId || null;
     mapView.setDataset(statusResult.data);
   }
+
+  // Map area (view only): pick a city road to look at. Defaults to the last one used, else
+  // Electronic City (the pitch example). Each new call still finds its own road.
+  const areaSelect = mapView.areaSelect;
+  async function showArea(id) {
+    const data = await fetch(`/api/data?corridor=${encodeURIComponent(id)}`).then((r) => r.json()).catch(() => null);
+    if (!data?.road) return;
+    state.dataset = data;
+    state.corridorId = id;
+    mapView.setDataset(data);
+    areaSelect.value = id;
+    localStorage.setItem('thikana.area', id);
+  }
+  fetch('/api/corridors').then((r) => r.json()).then(({ corridors = [] }) => {
+    if (!corridors.length) { areaSelect.hidden = true; return; }
+    const byCity = {};
+    for (const c of corridors) (byCity[c.city || 'Other'] ||= []).push(c);
+    areaSelect.innerHTML = Object.keys(byCity).sort().map((city) => `<optgroup label="${city.replace(/[<>&"]/g, '')}">${
+      byCity[city].map((c) => `<option value="${c.id.replace(/[<>&"]/g, '')}">${String(c.name).replace(/[<>&"]/g, '')}</option>`).join('')}</optgroup>`).join('');
+    const saved = localStorage.getItem('thikana.area');
+    const pick = [saved, 'bengaluru-hosur-road', state.corridorId].find((id) => id && corridors.some((c) => c.id === id));
+    if (pick && pick !== state.corridorId) showArea(pick); else if (pick) areaSelect.value = pick;
+  }).catch(() => { areaSelect.hidden = true; });
+  areaSelect.addEventListener('change', () => { if (!state.locked && !state.convo) showArea(areaSelect.value); else areaSelect.value = state.corridorId || ''; });
 }
 
 window.addEventListener('unhandledrejection', (event) => {
@@ -854,3 +1534,34 @@ bootstrapApp().catch(() => {
     el.textContent = 'Failed to initialize dispatch workspace. Please refresh the page.';
   }
 });
+
+/** Demo controls: clean slate, or a realistic busy console in one click. */
+function openDemoMenu() {
+  const overlay = document.createElement('div');
+  overlay.className = 'qr-overlay';
+  overlay.innerHTML = `
+    <div class="qr-card demo-card" role="dialog" aria-label="Demo controls">
+      <button type="button" class="qr-close" aria-label="Close">✕</button>
+      <h2>Demo controls</h2>
+      <button type="button" class="btn btn-primary demo-act" data-act="scenario">Load 3 demo calls</button>
+      <p class="qr-note">Hindi caller on the Hyderabad flyover (ready to confirm), Telugu caller mid-question,
+        English caller near Silk Board, Bengaluru.</p>
+      <button type="button" class="btn demo-act demo-danger" data-act="reset">Reset everything</button>
+      <p class="qr-note">Clears calls, ambulance jobs, 112 handoffs and positions on every open screen.
+        The audit log is kept (it is append-only).</p>
+      <div class="qr-note" id="demo-msg" role="status"></div>
+    </div>`;
+  document.body.appendChild(overlay);
+  const close = () => overlay.remove();
+  overlay.querySelector('.qr-close').addEventListener('click', close);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+  overlay.querySelectorAll('.demo-act').forEach((b) => b.addEventListener('click', async () => {
+    const act = b.dataset.act;
+    if (act === 'reset' && !window.confirm('Clear all calls and jobs on every screen?')) return;
+    const msg = overlay.querySelector('#demo-msg');
+    msg.textContent = act === 'reset' ? 'Resetting…' : 'Playing three callers…';
+    const res = await fetch(`/api/demo/${act}`, { method: 'POST' });
+    msg.textContent = res.ok ? 'Done.' : 'Failed: check you are logged in as dispatcher.';
+    if (res.ok && act === 'scenario') setTimeout(close, 600);
+  }));
+}

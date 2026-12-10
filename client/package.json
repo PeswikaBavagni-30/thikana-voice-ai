@@ -10,7 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "leaflet": "^1.9.4"
+    "leaflet": "^1.9.4",
+    "qrcode": "^1.5.4",
+    "socket.io-client": "^4.8.4"
   },
   "devDependencies": {
     "vite": "^6.0.11"

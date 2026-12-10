@@ -1,0 +1,24 @@
+{
+  "id": "bengaluru-hosur-road",
+  "name": "Hosur Road",
+  "city": "Bengaluru",
+  "aliases": [
+    "hosur road",
+    "silk board",
+    "electronic city",
+    "bommanahalli"
+  ],
+  "source": "osm",
+  "verified": true,
+  "generatedAt": "2026-12-06T17:32:01.523Z",
+  "from": {
+    "lat": 12.9172,
+    "lon": 77.6229,
+    "label": "Silk Board"
+  },
+  "to": {
+    "lat": 12.8452,
+    "lon": 77.6602,
+    "label": "Electronic City"
+  }
+}

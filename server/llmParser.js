@@ -110,11 +110,14 @@ export async function parseWithOptionalLlm(
   { customLandmarks = [], env = process.env, fetchFn = fetch } = {}
 ) {
   const apiKey = env.LLM_API_KEY?.trim();
+  const rules = parseTranscript(text, lang, customLandmarks);
   if (!apiKey) {
-    return {
-      parsed: parseTranscript(text, lang, customLandmarks),
-      mode: 'offline',
-    };
+    return { parsed: rules, mode: 'offline' };
+  }
+  // The phrase rules are fast, offline and tuned for the corridors: use them whenever they
+  // understood something. The AI only helps with wordings the rules did not catch.
+  if (rules.landmarks.length || rules.direction) {
+    return { parsed: rules, mode: 'rules' };
   }
 
   const endpoint = env.LLM_API_URL?.trim() || DEFAULT_LLM_URL;
@@ -159,12 +162,13 @@ export async function parseWithOptionalLlm(
     const jsonText = content.replace(/^```json\s*|\s*```$/g, '').trim();
     const candidate = JSON.parse(jsonText);
     const validated = validateParsedSchema(candidate);
-
+    // Keep the original transcript context (the locator reads place names and
+    // "just before the toll plaza" from it).
+    validated.incidentContext = { ...(rules.incidentContext || {}), ...(validated.incidentContext || {}),
+      originalTranscript: rules.incidentContext?.originalTranscript || text };
+    if (!validated.landmarks.length && !validated.direction) return { parsed: rules, mode: 'rules' };
     return { parsed: validated, mode: 'llm' };
   } catch (_err) {
-    return {
-      parsed: parseTranscript(text, lang, customLandmarks),
-      mode: 'offline',
-    };
+    return { parsed: rules, mode: 'offline' };
   }
 }

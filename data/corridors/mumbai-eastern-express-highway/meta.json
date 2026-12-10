@@ -1,0 +1,25 @@
+{
+  "id": "mumbai-eastern-express-highway",
+  "name": "Eastern Express Highway",
+  "city": "Mumbai",
+  "aliases": [
+    "eastern express highway",
+    "eeh",
+    "ghatkopar",
+    "mulund",
+    "thane"
+  ],
+  "source": "osm",
+  "verified": false,
+  "generatedAt": "2026-12-06T17:37:58.140Z",
+  "from": {
+    "lat": 19.04,
+    "lon": 72.864,
+    "label": "Sion"
+  },
+  "to": {
+    "lat": 19.197,
+    "lon": 72.975,
+    "label": "Thane"
+  }
+}

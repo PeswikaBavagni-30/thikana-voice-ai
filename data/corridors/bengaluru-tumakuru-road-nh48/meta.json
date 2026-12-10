@@ -1,0 +1,24 @@
+{
+  "id": "bengaluru-tumakuru-road-nh48",
+  "name": "Tumakuru Road NH48",
+  "city": "Bengaluru",
+  "aliases": [
+    "tumkur road",
+    "tumakuru road",
+    "nelamangala",
+    "peenya"
+  ],
+  "source": "osm",
+  "verified": false,
+  "generatedAt": "2026-12-06T17:32:55.508Z",
+  "from": {
+    "lat": 13.028,
+    "lon": 77.54,
+    "label": "Yeshwanthpur"
+  },
+  "to": {
+    "lat": 13.099,
+    "lon": 77.393,
+    "label": "Nelamangala"
+  }
+}

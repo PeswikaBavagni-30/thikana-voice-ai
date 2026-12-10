@@ -1,4 +1,5 @@
 import { parseTranscript } from './parser.js';
+import { brandOf, brandsAmong } from './brands.js';
 import {
   isPrimaryEligible,
   isSupportingEligible,
@@ -215,11 +216,25 @@ function partitionClues(clues, corridorProjected, betweenPairs = [], hasAnswerCl
 
 const CALLER_NAMED_POINTS = 3;
 
-function callerNamedLandmark(candidate, answers = {}) {
-  const said = String(answers.extraText || '').toLowerCase();
+// Words that appear in many landmark names and so cannot identify one.
+const COMMON_NAME_WORDS = new Set(`petrol pump bunk school college hospital clinic temple mandir church masjid mosque
+bus stop stand station junction road nagar main cross circle government public high primary english medium
+centre center multispeciality speciality terminus layout colony market complex limited private`.split(/\s+/));
+
+/**
+ * The caller named this landmark: in a clarification answer ("Which hospital: LIMS or Trident?"
+ * → "LIMS") or in their first sentence ("GST road Tambaram bus stop" → Tambaram MTC Terminus).
+ * A distinctive word of the name is enough, but never the road's own name or direction words.
+ */
+function callerNamedLandmark(candidate, answers = {}, transcript = '', roadWords = new Set()) {
+  const said = `${answers.extraText || ''} ${transcript || ''}`.toLowerCase();
   const name = String(candidate.name || '').trim().toLowerCase();
-  if (!said || !name || /^unnamed/.test(name) || name.length < 3) return false;
-  return said.includes(name);
+  if (!said.trim() || !name || /^unnamed/.test(name) || name.length < 3) return false;
+  if (said.includes(name)) return true;
+  const saidWords = new Set(said.split(/[^\p{L}\p{N}]+/u).filter(Boolean));
+  return name.split(/[^\p{L}\p{N}]+/u)
+    .filter((w) => w.length >= 5 && !COMMON_NAME_WORDS.has(w) && !roadWords.has(w))
+    .some((w) => saidWords.has(w));
 }
 
 function matchesClueType(candidate, clue) {
@@ -807,6 +822,11 @@ export function resolveLocation({
   const directions = resolveDirections(effectiveParsed.direction, answers, dataset?.road || {});
   const explicitDirectionSpecified = directions.length === 1;
   const rawHypotheses = [];
+  const transcript = parsed?.incidentContext?.originalTranscript || '';
+  const roadWords = new Set(
+    [dataset?.road?.name, dataset?.road?.endA, dataset?.road?.endB, dataset?.name, ...(dataset?.aliases || [])]
+      .join(' ').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+  );
 
   for (const direction of directions) {
     const ordinalById = buildOrdinalMap(corridorProjected, direction, roadLength);
@@ -830,7 +850,19 @@ export function resolveLocation({
       if (res.score > 0) {
         // The caller named this exact landmark in a clarification answer ("Which hospital —
         // LIMS or Trident?" → "LIMS"). Only real names count; "Unnamed ..." never matches.
-        const namedByCaller = callerNamedLandmark(candidate, answers);
+        // The caller read the company sign ("Which company is the petrol pump?" → "HP"):
+        // keep pumps of that brand (and unbranded ones), drop the other brands.
+        const wantBrand = answers.pumpBrand ? brandOf(answers.pumpBrand) : null;
+        if (wantBrand && candidate.type === 'petrol_pump') {
+          const has = brandOf(candidate.name);
+          if (has && has !== wantBrand) continue;
+          if (has === wantBrand) {
+            res.score += CALLER_NAMED_POINTS;
+            res.matchedClues = [...res.matchedClues, `caller saw the ${wantBrand} sign`];
+            res.evidenceBreakdown = [...res.evidenceBreakdown, { factor: 'pump_brand', points: CALLER_NAMED_POINTS, detail: wantBrand }];
+          }
+        }
+        const namedByCaller = callerNamedLandmark(candidate, answers, transcript, roadWords);
         if (namedByCaller) {
           res.score += CALLER_NAMED_POINTS;
           res.matchedClues = [...res.matchedClues, `caller named "${candidate.name}"`];
@@ -923,6 +955,9 @@ export function resolveLocation({
     }
   }
 
+  // Brands among the plausible pumps (top 12): lets the clarifier ask "which company?".
+  const pumpBrands = brandsAmong(uniqueById.slice(0, 12).filter((c) => c.type === 'petrol_pump'));
+
   const top3 = uniqueById.slice(0, 3);
   const totalTopScore = top3.reduce((sum, item) => sum + item.score, 0);
 
@@ -974,5 +1009,6 @@ export function resolveLocation({
     directionsEvaluated: directions,
     insufficientEvidence,
     insufficientReason,
+    pumpBrands,
   };
 }

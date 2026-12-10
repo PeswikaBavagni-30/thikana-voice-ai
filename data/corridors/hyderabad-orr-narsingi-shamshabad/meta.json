@@ -1,0 +1,24 @@
+{
+  "id": "hyderabad-orr-narsingi-shamshabad",
+  "name": "ORR Narsingi–Shamshabad",
+  "city": "Hyderabad",
+  "aliases": [
+    "orr",
+    "outer ring road",
+    "narsingi",
+    "shamshabad"
+  ],
+  "source": "osm",
+  "verified": true,
+  "generatedAt": "2026-12-06T17:29:59.597Z",
+  "from": {
+    "lat": 17.388,
+    "lon": 78.354,
+    "label": "Narsingi"
+  },
+  "to": {
+    "lat": 17.24,
+    "lon": 78.429,
+    "label": "Shamshabad"
+  }
+}

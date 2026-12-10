@@ -1,0 +1,25 @@
+{
+  "id": "delhi-ncr-nh48-dhaula-kuan-gurugram",
+  "name": "NH48 Dhaula Kuan–Gurugram",
+  "city": "Delhi NCR",
+  "aliases": [
+    "nh48 delhi",
+    "gurgaon highway",
+    "gurugram",
+    "mahipalpur",
+    "iffco chowk"
+  ],
+  "source": "osm",
+  "verified": false,
+  "generatedAt": "2026-12-06T17:38:31.031Z",
+  "from": {
+    "lat": 28.592,
+    "lon": 77.161,
+    "label": "Dhaula Kuan"
+  },
+  "to": {
+    "lat": 28.472,
+    "lon": 77.072,
+    "label": "IFFCO Chowk"
+  }
+}

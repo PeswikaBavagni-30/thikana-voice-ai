@@ -40,6 +40,42 @@ export function pickVoiceForLang(lang) {
 /**
  * Creates a lightweight voice controller wrapping SpeechSynthesis and SpeechRecognition.
  */
+/**
+ * Converts a recorded clip (webm/ogg/mp4) to 16 kHz mono 16-bit WAV, the format Bhashini ASR
+ * expects (Whisper accepts it too). Returns the original blob if the browser cannot decode it.
+ */
+export async function toWav16k(blob) {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx || typeof OfflineAudioContext === 'undefined') return blob;
+    const decodeCtx = new AudioCtx();
+    const decoded = await decodeCtx.decodeAudioData(await blob.arrayBuffer());
+    decodeCtx.close?.();
+    const rate = 16000;
+    const offline = new OfflineAudioContext(1, Math.max(1, Math.ceil(decoded.duration * rate)), rate);
+    const src = offline.createBufferSource();
+    src.buffer = decoded;
+    src.connect(offline.destination);
+    src.start();
+    const pcm = (await offline.startRendering()).getChannelData(0);
+
+    const buf = new ArrayBuffer(44 + pcm.length * 2);
+    const v = new DataView(buf);
+    const str = (o, t) => { for (let i = 0; i < t.length; i += 1) v.setUint8(o + i, t.charCodeAt(i)); };
+    str(0, 'RIFF'); v.setUint32(4, 36 + pcm.length * 2, true); str(8, 'WAVE');
+    str(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    str(36, 'data'); v.setUint32(40, pcm.length * 2, true);
+    for (let i = 0; i < pcm.length; i += 1) {
+      const x = Math.max(-1, Math.min(1, pcm[i]));
+      v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true);
+    }
+    return new Blob([buf], { type: 'audio/wav' });
+  } catch (_e) {
+    return blob;
+  }
+}
+
 export function createVoiceEngine() {
   let activeRecognition = null;
   let silenceTimerId = null;
@@ -61,6 +97,19 @@ export function createVoiceEngine() {
       }
       activeRecognition = null;
     }
+  }
+
+  /** Ends listening but keeps what was said (stopListening discards it). */
+  function finishListening() {
+    clearSilenceTimer();
+    if (activeRecognition) {
+      try {
+        activeRecognition.stop();
+      } catch (_err) {
+        // already stopped
+      }
+    }
+    if (activeRecorder?.state === 'recording') activeRecorder.stop();
   }
 
   function stopSpeaking() {
@@ -105,30 +154,66 @@ export function createVoiceEngine() {
     onSilence,
     onError,
     onEnd,
+    // Callers pause mid-sentence ("near Wipro Gate… before the toll plaza"): keep listening
+    // and only finish after this much quiet. Short answers (yes/no) pass a smaller value.
+    pauseMs = 2500,
   }) {
     const Ctor = getSpeechRecognitionCtor();
     if (!Ctor) {
       onError?.('unsupported');
       return null;
     }
-
     stopListening();
 
     let fellBackToEn = false;
     let receivedFinal = false;
+    let delivered = false;
+    const parts = []; // final pieces, joined into one sentence
+    let altFirst = [];
+    let lastConfidence = 1;
+    let pauseTimerId = null;
+
+    const clearPause = () => {
+      if (pauseTimerId !== null) window.clearTimeout(pauseTimerId);
+      pauseTimerId = null;
+    };
+
+    // Hands the whole sentence over once. Returns true if there was something to deliver.
+    const deliver = () => {
+      clearPause();
+      if (delivered || !parts.length) return false;
+      delivered = true;
+      receivedFinal = true;
+      const transcript = parts.join(' ').replace(/\s+/g, ' ').trim();
+      const prefix = parts.slice(0, -1).join(' ');
+      const alternatives = altFirst.length > 1
+        ? altFirst.map((a) => `${prefix} ${a}`.replace(/\s+/g, ' ').trim())
+        : [transcript];
+      onFinal?.({ transcript, confidence: lastConfidence, alternatives });
+      return true;
+    };
 
     function launch(useLang) {
       const recognition = new Ctor();
       activeRecognition = recognition;
       recognition.lang = useLang;
       recognition.interimResults = true;
-      recognition.continuous = false;
+      recognition.continuous = true;
       recognition.maxAlternatives = 5;
 
+      const finishNow = () => {
+        if (deliver() && activeRecognition === recognition) {
+          try { recognition.stop(); } catch (_e) { /* already stopped */ }
+        }
+      };
+      const armPause = () => {
+        clearPause();
+        pauseTimerId = window.setTimeout(finishNow, pauseMs);
+      };
       const armSilenceTimer = () => {
         clearSilenceTimer();
         silenceTimerId = window.setTimeout(() => {
-          onSilence?.();
+          if (!parts.length) onSilence?.();
         }, SILENCE_TIMEOUT_MS);
       };
 
@@ -136,34 +221,31 @@ export function createVoiceEngine() {
 
       recognition.onspeechstart = () => {
         armSilenceTimer();
+        clearPause();
       };
 
       recognition.onresult = (event) => {
-        armSilenceTimer();
+        clearSilenceTimer();
         let interim = '';
         for (let i = event.resultIndex; i < event.results.length; i += 1) {
           const result = event.results[i];
           const alt = result[0];
           if (!alt) continue;
           if (result.isFinal) {
-            receivedFinal = true;
-            clearSilenceTimer();
-            const alternatives = [];
+            const text = alt.transcript.trim();
+            if (text) parts.push(text);
+            if (typeof alt.confidence === 'number' && alt.confidence > 0) lastConfidence = alt.confidence;
+            altFirst = [];
             for (let k = 0; k < result.length; k += 1) {
-              if (result[k]?.transcript) alternatives.push(result[k].transcript.trim());
+              if (result[k]?.transcript) altFirst.push(result[k].transcript.trim());
             }
-            onFinal?.({
-              transcript: alt.transcript.trim(),
-              confidence: typeof alt.confidence === 'number' ? alt.confidence : 1,
-              alternatives,
-            });
           } else {
             interim += alt.transcript;
           }
         }
-        if (interim.trim()) {
-          onInterim?.(interim.trim());
-        }
+        const shown = `${parts.join(' ')} ${interim}`.replace(/\s+/g, ' ').trim();
+        if (shown) onInterim?.(shown);
+        armPause();
       };
 
       recognition.onerror = (event) => {
@@ -177,7 +259,7 @@ export function createVoiceEngine() {
           return;
         }
         if (event.error === 'no-speech') {
-          onSilence?.();
+          if (!parts.length) onSilence?.();
           return;
         }
         onError?.(event.error || 'recognition-error');
@@ -185,6 +267,9 @@ export function createVoiceEngine() {
 
       recognition.onend = () => {
         clearSilenceTimer();
+        // The browser can end a session on its own (network, ~60 s limit): keep what was heard.
+        deliver();
+        clearPause();
         if (activeRecognition === recognition) {
           activeRecognition = null;
         }
@@ -199,8 +284,8 @@ export function createVoiceEngine() {
   }
 
   /**
-   * Server STT path (Sarvam / Whisper): records one utterance with MediaRecorder,
-   * auto-stops after ~1.4s of silence (or 12s max), uploads to /api/transcribe,
+   * Server STT path (Whisper / Bhashini, picked by language on the server): records one utterance with MediaRecorder,
+   * auto-stops after ~2.5s of silence (or 30s max), uploads to /api/transcribe,
    * and reports through the same onFinal/onError callbacks as Web Speech.
    */
   let activeRecorder = null;
@@ -247,7 +332,7 @@ export function createVoiceEngine() {
             lastLoud = now;
           }
           const silentFor = now - lastLoud;
-          if ((heardSpeech && silentFor > 1400) || now - started > 12000 || (!heardSpeech && now - started > 7000)) {
+          if ((heardSpeech && silentFor > 2500) || now - started > 30000 || (!heardSpeech && now - started > 7000)) {
             if (recorder.state === 'recording') recorder.stop();
             return;
           }
@@ -269,7 +354,8 @@ export function createVoiceEngine() {
         }
         onInterim?.('Transcribing…');
         try {
-          const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+          const raw = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+          const blob = await toWav16k(raw); // Bhashini needs 16 kHz WAV; Whisper accepts it too
           const res = await fetch(`/api/transcribe?lang=${encodeURIComponent(lang)}`, {
             method: 'POST',
             headers: { 'Content-Type': blob.type.split(';')[0] || 'audio/webm' },
@@ -311,5 +397,6 @@ export function createVoiceEngine() {
     startListening,
     startServerListening,
     stopListening: stopAll,
+    finishListening,
   };
 }

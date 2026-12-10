@@ -85,11 +85,19 @@ export function roadEndLabels(road) {
   return labelRoadEnds(road?.points) || { endA: 'Start side', endB: 'End side' };
 }
 
+// City-road ends named after a local place: callers say the city or town the road leads to.
+// "Silk Board side" on Hosur Road is the Bengaluru (city-centre) end.
+const END_ALIASES = {
+  'silk board': ['bengaluru', 'bangalore', 'banglore', 'ಬೆಂಗಳೂರು', 'बेंगलुरु'],
+  'electronic city': ['hosur', 'e city', 'ecity'],
+};
+
 /** All lowercase written forms of the city in a label like "Bengaluru side". */
 export function cityWordsForLabel(label) {
   const city = String(label || '').replace(/\s+side$/i, '').trim();
   const entry = Object.entries(CITIES).find(([n]) => n.toLowerCase() === city.toLowerCase());
-  return entry ? entry[1].names : city ? [city.toLowerCase()] : [];
+  if (entry) return entry[1].names;
+  return city ? [city.toLowerCase(), ...(END_ALIASES[city.toLowerCase()] || [])] : [];
 }
 
 // "<city> side / towards <city>" in each language.

@@ -1,0 +1,24 @@
+{
+  "id": "delhi-ncr-dnd-ashram-noida",
+  "name": "DND Ashram–Noida",
+  "city": "Delhi NCR",
+  "aliases": [
+    "dnd",
+    "dnd flyway",
+    "noida",
+    "ashram"
+  ],
+  "source": "osm",
+  "verified": false,
+  "generatedAt": "2026-12-06T17:40:25.541Z",
+  "from": {
+    "lat": 28.571,
+    "lon": 77.258,
+    "label": "Ashram"
+  },
+  "to": {
+    "lat": 28.57,
+    "lon": 77.326,
+    "label": "Noida Sector 18"
+  }
+}

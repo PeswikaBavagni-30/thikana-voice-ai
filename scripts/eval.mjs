@@ -60,6 +60,7 @@ for (const c of cases) {
       answers: {},
       labels: dataset.road,
       insufficientEvidence: Boolean(r.insufficientEvidence),
+      pumpBrands: r.pumpBrands,
     });
     // "Settled" = an eligible pin exists AND the clarifier has no question left to ask.
     hit('confident', Boolean(top && !r.insufficientEvidence && !clar.needed));

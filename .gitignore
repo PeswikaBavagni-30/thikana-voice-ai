@@ -13,3 +13,16 @@ client/dist/
 *.log
 .DS_Store
 Thumbs.db
+
+# Real-audio eval recordings are people's voices: keep them local
+eval/audio/
+
+# Cached map tiles (Phase 8)
+data/tiles/
+
+# Playwright output
+test-results/
+playwright-report/
+
+# Phone mic pairing code (local)
+data/phone-mic.json

@@ -6,20 +6,28 @@
 export function buildDriverDirections({ parsed, candidate, road }) {
   if (!candidate) return '';
 
-  const roadName = road?.name || 'the highway';
-  const dirPhrase =
-    parsed?.direction && parsed.direction !== 'highway'
-      ? parsed.direction
-      : candidate.direction === 'reverse'
-        ? road?.endA || 'reverse'
-        : road?.endB || 'forward';
+  // A candidate on another corridor (e.g. Hosur Road while the map shows the flyover) carries
+  // its own road name and direction: never describe it with the loaded road's end labels.
+  const otherRoad = candidate.roadName && candidate.roadName !== road?.name;
+  const roadName = candidate.roadName || road?.name || 'the highway';
+  const dirPhrase = otherRoad
+    ? candidate.directionLabel || 'the reported direction'
+    : candidate.directionLabel ||
+      (parsed?.direction && parsed.direction !== 'highway'
+        ? parsed.direction
+        : candidate.direction === 'reverse'
+          ? road?.endA || 'reverse'
+          : road?.endB || 'forward');
 
   const sideText = candidate.side ? `on the ${candidate.side} side` : '';
   const rel = candidate.locationContext?.relation;
   const radiusNote = candidate.radiusMeters ? ` (±${candidate.radiusMeters}m search area)` : '';
 
   let actionPhrase;
-  if (rel === 'after') {
+  if (candidate.anchorOffset) {
+    const a = candidate.anchorOffset;
+    actionPhrase = `Proceed along ${roadName} on the carriageway heading ${dirPhrase}; incident reported about ${a.offsetMeters} m ${a.relation} ${a.anchorName}${radiusNote}.`;
+  } else if (rel === 'after') {
     actionPhrase = `Proceed along ${roadName} (${dirPhrase}) past ${candidate.name} ${sideText}; incident reported ahead of this landmark${radiusNote}.`;
   } else if (rel === 'before') {
     actionPhrase = `Proceed along ${roadName} (${dirPhrase}) approaching ${candidate.name} ${sideText}; incident reported before reaching this landmark${radiusNote}.`;
@@ -90,23 +98,30 @@ export function mountBottomBar(container, callbacks) {
         <div id="driver-directions-banner" class="directions"></div>
 
         <div class="assign">
-          <div class="assign-title">🚑 Send to ambulance</div>
-          <div class="row">
-            <select id="unit-select" class="select grow" aria-label="Ambulance unit"></select>
-            <button id="assign-btn" type="button" class="btn btn-danger">Assign</button>
-          </div>
+          <div id="amb-reco" class="reco" hidden></div>
+          <details class="manual-assign">
+            <summary>Choose any unit manually</summary>
+            <div class="row" style="margin-top:8px">
+              <select id="unit-select" class="select grow" aria-label="Ambulance unit"></select>
+              <button id="assign-btn" type="button" class="btn btn-danger">Assign</button>
+            </div>
+          </details>
           <div id="job-box" hidden>
             <div class="job-line" style="margin-top:10px">
               <span id="job-label"></span>
               <button id="cancel-job-btn" type="button" class="btn btn-sm btn-ghost">Cancel</button>
             </div>
             <div id="job-timeline" class="timeline"></div>
+            <div class="job-eta-row">
+              <span id="job-eta" class="job-eta"></span>
+              <button id="sim-drive-btn" type="button" class="btn btn-sm btn-ghost" title="For indoor demos without GPS: drives the ambulance along the road">▶ Simulate drive</button>
+            </div>
           </div>
           <div id="assign-feedback" class="feedback" style="margin-top:6px"></div>
         </div>
 
         <div id="share-row" class="links">
-          <a id="open-driver-link" class="btn btn-sm" target="_blank" rel="noopener">Driver view</a>
+          <a id="open-driver-link" class="btn btn-sm" target="_blank" rel="noopener" hidden>Open driver app ↗</a>
           <a id="maps-nav-link" class="btn btn-sm" target="_blank" rel="noopener">Google Maps</a>
           <a id="whatsapp-link" class="btn btn-sm" target="_blank" rel="noopener">WhatsApp</a>
           <button id="copy-link-btn" type="button" class="btn btn-sm">Copy link</button>
@@ -150,8 +165,21 @@ export function mountBottomBar(container, callbacks) {
   const jobLabel = $('#job-label');
   const jobTimeline = $('#job-timeline');
   const cancelJobBtn = $('#cancel-job-btn');
+  const jobEta = $('#job-eta');
+  const simDriveBtn = $('#sim-drive-btn');
 
   let currentShareUrl = '';
+  let lastDirections = '';
+  let mapsUrl = '';
+  /** One driver page: once a unit is assigned, every share points at the driver app for that unit. */
+  function syncShare() {
+    const driverUrl = currentJob ? `${window.location.origin}/driver?unit=${encodeURIComponent(currentJob.unitId)}` : '';
+    openDriverLink.hidden = !driverUrl;
+    if (driverUrl) openDriverLink.href = driverUrl;
+    currentShareUrl = driverUrl || mapsUrl;
+    whatsappLink.href = `https://wa.me/?text=${encodeURIComponent(`${lastDirections}
+${currentShareUrl}`)}`;
+  }
   let currentJob = null;
   let isLocked = false;
 
@@ -217,7 +245,7 @@ export function mountBottomBar(container, callbacks) {
 
   function updateState({ hasCandidates, locked, directionsText, shareUrl = '', candidate = null }) {
     isLocked = Boolean(locked);
-    currentShareUrl = shareUrl;
+    lastDirections = directionsText || '';
     confirmBtn.disabled = !hasCandidates || locked;
     notRightBtn.disabled = !hasCandidates || locked;
     container.querySelector('.dispatch-actions').hidden = Boolean(locked);
@@ -227,10 +255,8 @@ export function mountBottomBar(container, callbacks) {
       handoffMetaEl.innerHTML = '';
       return;
     }
-    if (shareUrl) {
-      whatsappLink.href = `https://wa.me/?text=${encodeURIComponent(`${directionsText}\n${shareUrl}`)}`;
-      openDriverLink.href = shareUrl;
-    }
+    if (candidate && typeof candidate.lat === 'number') mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${candidate.lat},${candidate.lon}`;
+    syncShare();
     directionsEl.textContent = directionsText || '';
     directionsEl.hidden = !directionsText;
     if (candidate && typeof candidate.lat === 'number' && typeof candidate.lon === 'number') {
@@ -245,7 +271,7 @@ export function mountBottomBar(container, callbacks) {
   function setUnits(units = []) {
     const prev = unitSelect.value;
     unitSelect.innerHTML = units
-      .map((u) => `<option value="${escHtml(u.id)}" ${u.available ? '' : 'disabled'}>${escHtml(u.label)} · ${u.available ? 'free' : 'busy'}</option>`)
+      .map((u) => `<option value="${escHtml(u.id)}" ${u.available ? '' : 'disabled'}>${escHtml(u.label)} · ${u.available ? 'free' : escHtml(String(u.status || 'busy').replace('_', ' '))}</option>`)
       .join('');
     const firstFree = units.find((u) => u.available);
     if (prev && units.some((u) => u.id === prev && u.available)) unitSelect.value = prev;
@@ -255,6 +281,7 @@ export function mountBottomBar(container, callbacks) {
 
   function setJob(job) {
     currentJob = job;
+    syncShare();
     jobBox.hidden = !job;
     if (!job) {
       assignBtn.disabled = false;
@@ -266,6 +293,9 @@ export function mountBottomBar(container, callbacks) {
     const word = { assigned: 'waiting for driver', accepted: 'driver on the way', arrived: 'arrived at location', cancelled: 'cancelled' }[job.status] || job.status;
     jobLabel.innerHTML = `${escHtml(job.unitLabel)} · <span style="color:var(--ink-2)">${escHtml(word)}</span>`;
     jobTimeline.innerHTML = job.status === 'cancelled' ? '' : jobTimelineHtml(job.status);
+    // The demo drive starts only after the driver accepts (as a real crew would).
+    simDriveBtn.hidden = job.status !== 'accepted';
+    setEta(active ? job : null);
   }
 
   assignBtn.addEventListener('click', async () => {
@@ -279,6 +309,23 @@ export function mountBottomBar(container, callbacks) {
       assignFeedback.textContent = res.error;
       assignBtn.disabled = false;
     }
+  });
+
+  /** Shows "ETA 4 min · 3.2 km" for the active job (updated live from unit:location). */
+  function setEta(info) {
+    const eta = info?.etaSeconds;
+    if (eta == null) { jobEta.textContent = info ? 'ETA: waiting for ambulance location' : ''; return; }
+    const min = eta < 60 ? `${Math.max(1, Math.round(eta))} s` : `${Math.round(eta / 60)} min`;
+    const dist = Number.isFinite(info.distanceMeters)
+      ? ` · ${info.distanceMeters < 1000 ? `${Math.round(info.distanceMeters)} m` : `${(info.distanceMeters / 1000).toFixed(1)} km`}` : '';
+    jobEta.textContent = `ETA ${min}${dist}`;
+  }
+
+  simDriveBtn.addEventListener('click', async () => {
+    if (!currentJob) return;
+    simDriveBtn.disabled = true;
+    await callbacks.onSimulateDrive?.(currentJob.id);
+    setTimeout(() => { simDriveBtn.disabled = false; }, 3000);
   });
 
   cancelJobBtn.addEventListener('click', async () => {
@@ -306,5 +353,5 @@ export function mountBottomBar(container, callbacks) {
     }
   });
 
-  return { startTimer, stopTimer, resetTimer, updateState, setUnits, setJob, setConfirmedAfter };
+  return { startTimer, stopTimer, resetTimer, updateState, setUnits, setJob, setConfirmedAfter, setEta, recoEl: $('#amb-reco'), currentJobId: () => currentJob?.id || null };
 }

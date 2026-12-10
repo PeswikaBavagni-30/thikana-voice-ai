@@ -1,0 +1,2518 @@
+[
+ {
+  "id": "node/249054695",
+  "type": "petrol_pump",
+  "name": "Indian Oil",
+  "lat": 28.489238,
+  "lon": 77.090988,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/250871658",
+  "type": "bus_stop",
+  "name": "MDI",
+  "lat": 28.474065,
+  "lon": 77.057218,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "way/350547699",
+  "type": "petrol_pump",
+  "name": "Bharat Petroleum",
+  "lat": 28.465506,
+  "lon": 77.055681,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/266535263",
+  "type": "hospital",
+  "name": "Max Hospital",
+  "lat": 28.462841,
+  "lon": 77.075931,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/266585960",
+  "type": "junction",
+  "name": "Shyam Chowk",
+  "lat": 28.49571,
+  "lon": 77.086067,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/266593729",
+  "type": "bus_stop",
+  "name": "MDI",
+  "lat": 28.474237,
+  "lon": 77.05705,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/266730144",
+  "type": "junction",
+  "name": "IFFCO Chowk",
+  "lat": 28.47919,
+  "lon": 77.070488,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/267125891",
+  "type": "junction",
+  "name": "Entry 4",
+  "lat": 28.493359,
+  "lon": 77.084469,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/268905722",
+  "type": "junction",
+  "name": "Exit 16",
+  "lat": 28.465417,
+  "lon": 77.054701,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/271373907",
+  "type": "junction",
+  "name": "Unnamed Junction",
+  "lat": 28.54322,
+  "lon": 77.118629,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/273281839",
+  "type": "bus_stop",
+  "name": "IFFCO Chowk",
+  "lat": 28.478278,
+  "lon": 77.069092,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/273456822",
+  "type": "junction",
+  "name": "Entry 6",
+  "lat": 28.464753,
+  "lon": 77.054374,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/277420964",
+  "type": "petrol_pump",
+  "name": "Unnamed Petrol Pump",
+  "lat": 28.526225,
+  "lon": 77.100783,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/277420968",
+  "type": "petrol_pump",
+  "name": "Indian Oil",
+  "lat": 28.533693,
+  "lon": 77.10702,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/277793688",
+  "type": "bus_stop",
+  "name": "Sukhrali",
+  "lat": 28.476388,
+  "lon": 77.062916,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/278163583",
+  "type": "junction",
+  "name": "Unnamed Junction",
+  "lat": 28.573204,
+  "lon": 77.138385,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/332066852",
+  "type": "landmark",
+  "name": "Sushant Lok Police Station",
+  "lat": 28.462993,
+  "lon": 77.072817,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/332066861",
+  "type": "landmark",
+  "name": "Sector 18 Police Station",
+  "lat": 28.486364,
+  "lon": 77.066095,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/345576017",
+  "type": "junction",
+  "name": "Palam",
+  "lat": 28.567835,
+  "lon": 77.134073,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/413315327",
+  "type": "petrol_pump",
+  "name": "Bharat Petroleum",
+  "lat": 28.522936,
+  "lon": 77.099676,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/413315328",
+  "type": "petrol_pump",
+  "name": "Indian Oil",
+  "lat": 28.524895,
+  "lon": 77.100967,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/416361397",
+  "type": "petrol_pump",
+  "name": "Unnamed Petrol Pump",
+  "lat": 28.463932,
+  "lon": 77.072615,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/441177831",
+  "type": "junction",
+  "name": "Dhaula Kuan Flyover",
+  "lat": 28.594456,
+  "lon": 77.166451,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/535297601",
+  "type": "junction",
+  "name": "Atlas Chowk",
+  "lat": 28.491124,
+  "lon": 77.080985,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/535297603",
+  "type": "junction",
+  "name": "Bharti Infratel Chowk",
+  "lat": 28.492357,
+  "lon": 77.082122,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/554257763",
+  "type": "landmark",
+  "name": "Delhi Aerocity",
+  "lat": 28.548779,
+  "lon": 77.120795,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/728300538",
+  "type": "petrol_pump",
+  "name": "HP",
+  "lat": 28.520944,
+  "lon": 77.08227,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/927873513",
+  "type": "landmark",
+  "name": "Dhaula Kuan",
+  "lat": 28.591872,
+  "lon": 77.161716,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/949747376",
+  "type": "junction",
+  "name": "Exit 21",
+  "lat": 28.539289,
+  "lon": 77.116578,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/1371226158",
+  "type": "hospital",
+  "name": "Sitaram Bhartia",
+  "lat": 28.467508,
+  "lon": 77.082474,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/1373657269",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 28.461675,
+  "lon": 77.078748,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "node/1384029750",
+  "type": "school",
+  "name": "American Montessori",
+  "lat": 28.485053,
+  "lon": 77.080977,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/1384029764",
+  "type": "landmark",
+  "name": "Arya Samaj Mandir",
+  "lat": 28.48326,
+  "lon": 77.078701,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/1384029860",
+  "type": "landmark",
+  "name": "Jain Bhawan",
+  "lat": 28.483513,
+  "lon": 77.078637,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/1389061407",
+  "type": "petrol_pump",
+  "name": "Unnamed Petrol Pump",
+  "lat": 28.47224,
+  "lon": 77.071975,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/1646599506",
+  "type": "bus_stop",
+  "name": "Millennium City Centre Gurugram Metro Station",
+  "lat": 28.459725,
+  "lon": 77.073878,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/1740891891",
+  "type": "landmark",
+  "name": "Gurudwara Moti Bagh Sahib",
+  "lat": 28.586024,
+  "lon": 77.171231,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/1988848864",
+  "type": "landmark",
+  "name": "Belvedere Towers",
+  "lat": 28.491702,
+  "lon": 77.088132,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/1988848882",
+  "type": "landmark",
+  "name": "DLF Phase 2",
+  "lat": 28.48756,
+  "lon": 77.092991,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/2008570191",
+  "type": "junction",
+  "name": "Unnamed Junction",
+  "lat": 28.526283,
+  "lon": 77.101482,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/2511126268",
+  "type": "petrol_pump",
+  "name": "HP",
+  "lat": 28.540384,
+  "lon": 77.116556,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/2533456421",
+  "type": "landmark",
+  "name": "Moulsari Avenue Station",
+  "lat": 28.500778,
+  "lon": 77.094631,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/2533456422",
+  "type": "landmark",
+  "name": "Phase 3 Station",
+  "lat": 28.493568,
+  "lon": 77.093661,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/2677421751",
+  "type": "landmark",
+  "name": "Subroto Park Police Station",
+  "lat": 28.594214,
+  "lon": 77.165119,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/2774809992",
+  "type": "junction",
+  "name": "Unnamed Junction",
+  "lat": 28.480899,
+  "lon": 77.072081,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/2832938301",
+  "type": "landmark",
+  "name": "Shankar Vihar",
+  "lat": 28.560846,
+  "lon": 77.140281,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/2833058753",
+  "type": "landmark",
+  "name": "Terminal 1 IGI Airport",
+  "lat": 28.564835,
+  "lon": 77.122657,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/3704734414",
+  "type": "petrol_pump",
+  "name": "IGL",
+  "lat": 28.572138,
+  "lon": 77.137474,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/4212600961",
+  "type": "bus_stop",
+  "name": "Kapashera Border",
+  "lat": 28.521432,
+  "lon": 77.081926,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4252843373",
+  "type": "temple",
+  "name": "Shri Shiv Shakthi Mandir",
+  "lat": 28.493138,
+  "lon": 77.0934,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/4692006383",
+  "type": "petrol_pump",
+  "name": "Indraprastha Gas Limited",
+  "lat": 28.538545,
+  "lon": 77.13264,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/4776237925",
+  "type": "bus_stop",
+  "name": "Dhaula Kuan",
+  "lat": 28.592725,
+  "lon": 77.163811,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4776237927",
+  "type": "bus_stop",
+  "name": "Dhaula Kuan",
+  "lat": 28.592547,
+  "lon": 77.163484,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4823534021",
+  "type": "bus_stop",
+  "name": "Samalkha",
+  "lat": 28.534537,
+  "lon": 77.090324,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4823534421",
+  "type": "bus_stop",
+  "name": "Samalkha",
+  "lat": 28.534256,
+  "lon": 77.090289,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4823534422",
+  "type": "bus_stop",
+  "name": "Samalkha",
+  "lat": 28.533502,
+  "lon": 77.089788,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4823534423",
+  "type": "bus_stop",
+  "name": "Samalkha Crossing",
+  "lat": 28.537991,
+  "lon": 77.093315,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4823534424",
+  "type": "bus_stop",
+  "name": "Samalkha Crossing",
+  "lat": 28.53748,
+  "lon": 77.092209,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4823534821",
+  "type": "bus_stop",
+  "name": "Samalkha Village",
+  "lat": 28.533557,
+  "lon": 77.089695,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4823534823",
+  "type": "bus_stop",
+  "name": "Mahipalpur",
+  "lat": 28.546763,
+  "lon": 77.124781,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5160946741",
+  "type": "bus_stop",
+  "name": "Atma Ram Sanatan Dharma College",
+  "lat": 28.590333,
+  "lon": 77.168443,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5160963963",
+  "type": "bus_stop",
+  "name": "Basant Gaon",
+  "lat": 28.575434,
+  "lon": 77.158944,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5161027736",
+  "type": "bus_stop",
+  "name": "Satya Niketan",
+  "lat": 28.587819,
+  "lon": 77.17073,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5162517336",
+  "type": "bus_stop",
+  "name": "Arjun Path",
+  "lat": 28.575291,
+  "lon": 77.147332,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5162517337",
+  "type": "bus_stop",
+  "name": "Arjun Path",
+  "lat": 28.574756,
+  "lon": 77.147292,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5162517338",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 28.57422,
+  "lon": 77.141753,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5162517339",
+  "type": "bus_stop",
+  "name": "Kendriya Vidyalaya",
+  "lat": 28.574623,
+  "lon": 77.140931,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5162548183",
+  "type": "bus_stop",
+  "name": "Jharera Village",
+  "lat": 28.579419,
+  "lon": 77.145062,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5162604857",
+  "type": "bus_stop",
+  "name": "Shankar Vihar",
+  "lat": 28.56628,
+  "lon": 77.134478,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5162604858",
+  "type": "bus_stop",
+  "name": "Shankar Vihar",
+  "lat": 28.566491,
+  "lon": 77.133935,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5162608561",
+  "type": "bus_stop",
+  "name": "Palam Mode",
+  "lat": 28.567927,
+  "lon": 77.130109,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5162608562",
+  "type": "bus_stop",
+  "name": "Airport",
+  "lat": 28.56956,
+  "lon": 77.123574,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5167333724",
+  "type": "bus_stop",
+  "name": "Satya Niketan",
+  "lat": 28.587724,
+  "lon": 77.170345,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5167370246",
+  "type": "bus_stop",
+  "name": "Moti Bagh Gurudwara Nanakpura",
+  "lat": 28.584667,
+  "lon": 77.172811,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5167370247",
+  "type": "bus_stop",
+  "name": "Moti Bagh Gurudwara Nanakpura",
+  "lat": 28.584889,
+  "lon": 77.172128,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5167426921",
+  "type": "bus_stop",
+  "name": "Arjun Path",
+  "lat": 28.574075,
+  "lon": 77.151822,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5167426926",
+  "type": "bus_stop",
+  "name": "Arjun Path",
+  "lat": 28.574385,
+  "lon": 77.151835,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5168723511",
+  "type": "bus_stop",
+  "name": "Airport",
+  "lat": 28.569312,
+  "lon": 77.123464,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5168723512",
+  "type": "bus_stop",
+  "name": "Palam More/CGDA",
+  "lat": 28.568261,
+  "lon": 77.12991,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5426405564",
+  "type": "petrol_pump",
+  "name": "Indian Oil",
+  "lat": 28.584367,
+  "lon": 77.172142,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/5426405945",
+  "type": "petrol_pump",
+  "name": "Indian Oil",
+  "lat": 28.587331,
+  "lon": 77.17144,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/5463095835",
+  "type": "bus_stop",
+  "name": "Dhaula Kuan",
+  "lat": 28.590711,
+  "lon": 77.168172,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5463095836",
+  "type": "bus_stop",
+  "name": "Atma Ram Sanatan Dharma College",
+  "lat": 28.590549,
+  "lon": 77.168297,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5464573101",
+  "type": "bus_stop",
+  "name": "Dhaula Kuan",
+  "lat": 28.590359,
+  "lon": 77.168485,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/5592115723",
+  "type": "petrol_pump",
+  "name": "Indian Oil",
+  "lat": 28.572241,
+  "lon": 77.137759,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/5600439310",
+  "type": "bus_stop",
+  "name": "Jharera Village",
+  "lat": 28.579752,
+  "lon": 77.144805,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5604863094",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 28.54649,
+  "lon": 77.124844,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5604863095",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 28.534791,
+  "lon": 77.108651,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5604863096",
+  "type": "bus_stop",
+  "name": "Kapashera Village",
+  "lat": 28.523469,
+  "lon": 77.083324,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5604863763",
+  "type": "bus_stop",
+  "name": "Kapashera Crossing",
+  "lat": 28.531238,
+  "lon": 77.088038,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5604863765",
+  "type": "bus_stop",
+  "name": "Rangpuri",
+  "lat": 28.54393,
+  "lon": 77.117843,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5604865250",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 28.541567,
+  "lon": 77.129419,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5604865251",
+  "type": "petrol_pump",
+  "name": "Indian Oil",
+  "lat": 28.545093,
+  "lon": 77.122099,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/5604865253",
+  "type": "petrol_pump",
+  "name": "Bharat Petroleum",
+  "lat": 28.522227,
+  "lon": 77.081992,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/5604865254",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 28.545007,
+  "lon": 77.128082,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5604866823",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 28.529204,
+  "lon": 77.086765,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5605096892",
+  "type": "bus_stop",
+  "name": "Kapashera Border",
+  "lat": 28.523474,
+  "lon": 77.083036,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/5605096900",
+  "type": "bus_stop",
+  "name": "Kapashera Border",
+  "lat": 28.522985,
+  "lon": 77.082836,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/5695691750",
+  "type": "bus_stop",
+  "name": "Rajasthan Rifles Centre",
+  "lat": 28.595636,
+  "lon": 77.15114,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5738751504",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 28.542802,
+  "lon": 77.117893,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5738752190",
+  "type": "bus_stop",
+  "name": "Maharana Pratap Chowk",
+  "lat": 28.587809,
+  "lon": 77.150456,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5738752548",
+  "type": "petrol_pump",
+  "name": "HP",
+  "lat": 28.544889,
+  "lon": 77.121717,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/5738752550",
+  "type": "bus_stop",
+  "name": "Subroto Park",
+  "lat": 28.584023,
+  "lon": 77.145909,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5738752551",
+  "type": "bus_stop",
+  "name": "RR Hospital",
+  "lat": 28.590091,
+  "lon": 77.156814,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5738752624",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 28.544294,
+  "lon": 77.128222,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5738752628",
+  "type": "bus_stop",
+  "name": "Subroto Park",
+  "lat": 28.583092,
+  "lon": 77.145961,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5738752629",
+  "type": "bus_stop",
+  "name": "RR Hospital",
+  "lat": 28.590187,
+  "lon": 77.155722,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5768476015",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 28.521408,
+  "lon": 77.098478,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5768476016",
+  "type": "bus_stop",
+  "name": "DLF Cyber City",
+  "lat": 28.497922,
+  "lon": 77.088693,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5768476017",
+  "type": "bus_stop",
+  "name": "M Block, DLF City Phase 2",
+  "lat": 28.490918,
+  "lon": 77.082038,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5768476018",
+  "type": "bus_stop",
+  "name": "IFFCO Chowk",
+  "lat": 28.479049,
+  "lon": 77.070827,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5818160628",
+  "type": "bus_stop",
+  "name": "Srinagesh Garden",
+  "lat": 28.596517,
+  "lon": 77.14053,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5818160993",
+  "type": "bus_stop",
+  "name": "Moti Bagh Gurudwara Nanakpura",
+  "lat": 28.583686,
+  "lon": 77.172883,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5830038204",
+  "type": "junction",
+  "name": "Unnamed Junction",
+  "lat": 28.492641,
+  "lon": 77.083271,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/5848634709",
+  "type": "bus_stop",
+  "name": "Dhaula Kuan",
+  "lat": 28.599002,
+  "lon": 77.162656,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5848637935",
+  "type": "bus_stop",
+  "name": "Defence Officers Mess (Dhaula Kuan)",
+  "lat": 28.599499,
+  "lon": 77.162566,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5848637986",
+  "type": "bus_stop",
+  "name": "Dhaula Kuan",
+  "lat": 28.599588,
+  "lon": 77.162436,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5848638007",
+  "type": "bus_stop",
+  "name": "Satya Niketan",
+  "lat": 28.585147,
+  "lon": 77.172468,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/6005139388",
+  "type": "bus_stop",
+  "name": "Shuttle bus to Terminal 3",
+  "lat": 28.564527,
+  "lon": 77.12095,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/6093120976",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 28.547914,
+  "lon": 77.120847,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/6258175364",
+  "type": "bus_stop",
+  "name": "Dhaula Kuan",
+  "lat": 28.599298,
+  "lon": 77.162851,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/6466354705",
+  "type": "bus_stop",
+  "name": "Rajasthan Rifles Centre",
+  "lat": 28.59618,
+  "lon": 77.150369,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/6467719941",
+  "type": "bus_stop",
+  "name": "Dhaula Kuan",
+  "lat": 28.590445,
+  "lon": 77.168907,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/6467828986",
+  "type": "junction",
+  "name": "Unnamed Junction",
+  "lat": 28.473221,
+  "lon": 77.063234,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/6467828992",
+  "type": "junction",
+  "name": "Unnamed Junction",
+  "lat": 28.483226,
+  "lon": 77.074268,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/6467829006",
+  "type": "junction",
+  "name": "Unnamed Junction",
+  "lat": 28.484913,
+  "lon": 77.076137,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/6932055862",
+  "type": "bus_stop",
+  "name": "Rajasthan Rifles Lines",
+  "lat": 28.603891,
+  "lon": 77.15508,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/6994210829",
+  "type": "hospital",
+  "name": "Kailash Nursing Home, Gurgaon",
+  "lat": 28.490399,
+  "lon": 77.093915,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6994228914",
+  "type": "hospital",
+  "name": "Uma Sanjeevani Health Centre And Hospital",
+  "lat": 28.481487,
+  "lon": 77.08632,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6994248249",
+  "type": "hospital",
+  "name": "Privat Hospital",
+  "lat": 28.479795,
+  "lon": 77.074691,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6994253587",
+  "type": "hospital",
+  "name": "Surgi Center Clinic",
+  "lat": 28.4833,
+  "lon": 77.088333,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6994329594",
+  "type": "hospital",
+  "name": "Sidhesh Hospital, Gurgaon",
+  "lat": 28.475244,
+  "lon": 77.082425,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6997230529",
+  "type": "hospital",
+  "name": "Sangwan Hospital, Gurgaon",
+  "lat": 28.474994,
+  "lon": 77.056113,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6997463000",
+  "type": "hospital",
+  "name": "Umkal Hospital",
+  "lat": 28.471529,
+  "lon": 77.07331,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6997568727",
+  "type": "hospital",
+  "name": "Thukral Hospital",
+  "lat": 28.481435,
+  "lon": 77.065396,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7009225899",
+  "type": "hospital",
+  "name": "Lord Krishna Hospital",
+  "lat": 28.478507,
+  "lon": 77.085429,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7010125933",
+  "type": "hospital",
+  "name": "Shri Ram Memorial Hospital",
+  "lat": 28.493635,
+  "lon": 77.099508,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7018301881",
+  "type": "landmark",
+  "name": "M G Road",
+  "lat": 28.479554,
+  "lon": 77.079893,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/7018301882",
+  "type": "landmark",
+  "name": "IFFCO Chowk",
+  "lat": 28.472328,
+  "lon": 77.072422,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/7018316590",
+  "type": "landmark",
+  "name": "Millennium City Centre Gurugram",
+  "lat": 28.459343,
+  "lon": 77.072657,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/7041199924",
+  "type": "junction",
+  "name": "Unnamed Junction",
+  "lat": 28.471098,
+  "lon": 77.060553,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/7131331963",
+  "type": "bus_stop",
+  "name": "Sukhrali, Sector 17C",
+  "lat": 28.475017,
+  "lon": 77.059422,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7131394590",
+  "type": "bus_stop",
+  "name": "IFFCO Chowk",
+  "lat": 28.478013,
+  "lon": 77.07048,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7131394591",
+  "type": "bus_stop",
+  "name": "Gurugram Metropolitan City Bus Limited (GMCBL)",
+  "lat": 28.480701,
+  "lon": 77.086585,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7131394592",
+  "type": "bus_stop",
+  "name": "M G Road Metro Station",
+  "lat": 28.479609,
+  "lon": 77.079289,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7138493147",
+  "type": "hospital",
+  "name": "Dr B R Sur Homoeopathic Medical college and Hospital",
+  "lat": 28.586272,
+  "lon": 77.168426,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7138493159",
+  "type": "hospital",
+  "name": "SPUHC Samalka",
+  "lat": 28.532051,
+  "lon": 77.093108,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7138493164",
+  "type": "hospital",
+  "name": "DGD Kapashera",
+  "lat": 28.52518,
+  "lon": 77.083542,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7138493186",
+  "type": "hospital",
+  "name": "DGD Rajokari",
+  "lat": 28.513104,
+  "lon": 77.106859,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7138493189",
+  "type": "hospital",
+  "name": "Rural Community Health Care Centre",
+  "lat": 28.546334,
+  "lon": 77.125932,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7138493220",
+  "type": "hospital",
+  "name": "DGD Mahipalpur",
+  "lat": 28.546079,
+  "lon": 77.129323,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7138493233",
+  "type": "hospital",
+  "name": "CGHS Dispensery Moti Bagh",
+  "lat": 28.581725,
+  "lon": 77.168648,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7138493260",
+  "type": "hospital",
+  "name": "DGD Basant Goan",
+  "lat": 28.572834,
+  "lon": 77.156541,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7141186261",
+  "type": "bus_stop",
+  "name": "IFFCO Chowk",
+  "lat": 28.477486,
+  "lon": 77.070068,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7141186262",
+  "type": "bus_stop",
+  "name": "M G Road Metro Station",
+  "lat": 28.479458,
+  "lon": 77.080465,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7622826272",
+  "type": "hospital",
+  "name": "Asha Multispeciality Clinic",
+  "lat": 28.494535,
+  "lon": 77.095508,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7622826287",
+  "type": "hospital",
+  "name": "Darpan Skin & Mind Clinic",
+  "lat": 28.492937,
+  "lon": 77.094504,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7622826292",
+  "type": "hospital",
+  "name": "Krishna Family Clinic",
+  "lat": 28.486493,
+  "lon": 77.096754,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7622826327",
+  "type": "hospital",
+  "name": "Relief Physiotherapy Clinic",
+  "lat": 28.491629,
+  "lon": 77.094809,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7622826331",
+  "type": "hospital",
+  "name": "Upkar Clinic",
+  "lat": 28.488006,
+  "lon": 77.098135,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7622826364",
+  "type": "hospital",
+  "name": "R.N Clinic",
+  "lat": 28.493661,
+  "lon": 77.099487,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/8932926096",
+  "type": "petrol_pump",
+  "name": "HP",
+  "lat": 28.540796,
+  "lon": 77.116793,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/8987305603",
+  "type": "hospital",
+  "name": "Dr. Kutbuddin Akbary",
+  "lat": 28.461478,
+  "lon": 77.074721,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/9681610048",
+  "type": "landmark",
+  "name": "Sector 18 Police Station",
+  "lat": 28.487675,
+  "lon": 77.066046,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/9703790498",
+  "type": "hospital",
+  "name": "Doc. Deepa",
+  "lat": 28.488144,
+  "lon": 77.072795,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/9706919851",
+  "type": "bus_stop",
+  "name": "Udyog Vihar",
+  "lat": 28.491735,
+  "lon": 77.081972,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9714358894",
+  "type": "bus_stop",
+  "name": "DLF Cyber City",
+  "lat": 28.498443,
+  "lon": 77.088321,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9964055895",
+  "type": "school",
+  "name": "S B Public School",
+  "lat": 28.473313,
+  "lon": 77.087548,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/10681154094",
+  "type": "school",
+  "name": "Government Primary School",
+  "lat": 28.479273,
+  "lon": 77.084202,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/10781607598",
+  "type": "landmark",
+  "name": "Police Station, DLF Phase 2",
+  "lat": 28.487335,
+  "lon": 77.091064,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/10857919910",
+  "type": "bus_stop",
+  "name": "Sardar Patel Marg",
+  "lat": 28.597259,
+  "lon": 77.171481,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/10857919913",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 28.590947,
+  "lon": 77.159125,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/10916618084",
+  "type": "landmark",
+  "name": "Police Station Sushant Lok",
+  "lat": 28.460703,
+  "lon": 77.080971,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/11313878861",
+  "type": "petrol_pump",
+  "name": "Indian Oil",
+  "lat": 28.466452,
+  "lon": 77.054945,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/11610976828",
+  "type": "bus_stop",
+  "name": "Gymkhana Club Sector 29/Sector 30",
+  "lat": 28.465841,
+  "lon": 77.061934,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11610978734",
+  "type": "bus_stop",
+  "name": "Gurugram Metropolitan City Bus Limited (GMCBL)",
+  "lat": 28.462266,
+  "lon": 77.066483,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11610980159",
+  "type": "bus_stop",
+  "name": "Gurugram Metropolitan City Bus Limited (GMCBL)",
+  "lat": 28.473111,
+  "lon": 77.056145,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11630886968",
+  "type": "bus_stop",
+  "name": "Gurugram Metropolitan City Bus Limited (GMCBL)",
+  "lat": 28.472766,
+  "lon": 77.055653,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11630899415",
+  "type": "bus_stop",
+  "name": "Gurugram Metropolitan City Bus Limited (GMCBL)",
+  "lat": 28.462678,
+  "lon": 77.06544,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11630910271",
+  "type": "bus_stop",
+  "name": "Sector 29/Sector 30",
+  "lat": 28.464073,
+  "lon": 77.06357,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11630914567",
+  "type": "bus_stop",
+  "name": "Millennium City Centre Gurugram Metro Station",
+  "lat": 28.45854,
+  "lon": 77.070684,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11633737883",
+  "type": "bus_stop",
+  "name": "Millennium City Centre Gurugram Metro Station",
+  "lat": 28.458859,
+  "lon": 77.070989,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11634027193",
+  "type": "bus_stop",
+  "name": "Gurugram Metropolitan City Bus Limited (GMCBL)",
+  "lat": 28.500285,
+  "lon": 77.089979,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11688160111",
+  "type": "school",
+  "name": "Deshraj public school",
+  "lat": 28.5117,
+  "lon": 77.107604,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/11688160114",
+  "type": "temple",
+  "name": "Sheetla Maa Mandir",
+  "lat": 28.512808,
+  "lon": 77.108145,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/11688160189",
+  "type": "temple",
+  "name": "Shiv Mandir",
+  "lat": 28.518072,
+  "lon": 77.106706,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/11688160199",
+  "type": "school",
+  "name": "DSEU Rajokari Campus",
+  "lat": 28.518146,
+  "lon": 77.107869,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/11688160204",
+  "type": "temple",
+  "name": "Vishwakarma Mandir",
+  "lat": 28.516189,
+  "lon": 77.110579,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/11750669467",
+  "type": "bus_stop",
+  "name": "St. Martin's School",
+  "lat": 28.596516,
+  "lon": 77.145952,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11752588501",
+  "type": "bus_stop",
+  "name": "Golf Club",
+  "lat": 28.594013,
+  "lon": 77.155904,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11752588502",
+  "type": "bus_stop",
+  "name": "Golf Club",
+  "lat": 28.593684,
+  "lon": 77.156092,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11758162011",
+  "type": "bus_stop",
+  "name": "Srinagesh Garden",
+  "lat": 28.596663,
+  "lon": 77.140786,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11813654139",
+  "type": "hospital",
+  "name": "Medi Derma Laser Clinic",
+  "lat": 28.587871,
+  "lon": 77.168874,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/11868133252",
+  "type": "hospital",
+  "name": "Airport Health Organization",
+  "lat": 28.544506,
+  "lon": 77.115956,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/11873300860",
+  "type": "landmark",
+  "name": "Hazrat Sayyed Gayasuddin Chishta Rahemtullah Alleh",
+  "lat": 28.597577,
+  "lon": 77.140617,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/12022496645",
+  "type": "bus_stop",
+  "name": "Police Colony Mehram Magar",
+  "lat": 28.56281,
+  "lon": 77.126866,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/12091673854",
+  "type": "hospital",
+  "name": "Maxim Healthcare",
+  "lat": 28.460779,
+  "lon": 77.079261,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/12091677405",
+  "type": "hospital",
+  "name": "Doctor Robin Sharma",
+  "lat": 28.460455,
+  "lon": 77.079365,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/12096625517",
+  "type": "school",
+  "name": "मोतीलाल नेहरू कॉलेज",
+  "lat": 28.577274,
+  "lon": 77.160964,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/12165922864",
+  "type": "junction",
+  "name": "Mata Chowk",
+  "lat": 28.539749,
+  "lon": 77.131616,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/12236483133",
+  "type": "bus_stop",
+  "name": "Bus Pickup and Drop-off Point",
+  "lat": 28.564452,
+  "lon": 77.12096,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/12404324812",
+  "type": "temple",
+  "name": "Sarhaul Village Mata",
+  "lat": 28.488479,
+  "lon": 77.071797,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/12609739301",
+  "type": "hospital",
+  "name": "Narayana multispeciaity hospital",
+  "lat": 28.498157,
+  "lon": 77.10171,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/12678192778",
+  "type": "landmark",
+  "name": "Integrated Facilitation Booth",
+  "lat": 28.589202,
+  "lon": 77.169127,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/12758767358",
+  "type": "bus_stop",
+  "name": "Army Public School",
+  "lat": 28.60153,
+  "lon": 77.168471,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/12758767359",
+  "type": "bus_stop",
+  "name": "Army Public School",
+  "lat": 28.602404,
+  "lon": 77.168685,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/12791885107",
+  "type": "bus_stop",
+  "name": "DLF Downtown/Ambience Mall",
+  "lat": 28.503342,
+  "lon": 77.09391,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/12791890532",
+  "type": "bus_stop",
+  "name": "Moulsari Avenue Metro Station",
+  "lat": 28.501029,
+  "lon": 77.094007,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13093721243",
+  "type": "school",
+  "name": "Aryabhatta College",
+  "lat": 28.57877,
+  "lon": 77.161799,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/13131402843",
+  "type": "hospital",
+  "name": "Medical Room",
+  "lat": 28.583431,
+  "lon": 77.153864,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/13244313993",
+  "type": "bus_stop",
+  "name": "Domestic Airport",
+  "lat": 28.566697,
+  "lon": 77.123895,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13289640468",
+  "type": "landmark",
+  "name": "Cyber City",
+  "lat": 28.49807,
+  "lon": 77.089257,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/13294710269",
+  "type": "bus_stop",
+  "name": "Shuttle Bus for Terminal 1",
+  "lat": 28.549035,
+  "lon": 77.119432,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13294717804",
+  "type": "bus_stop",
+  "name": "Police Colony Mehram Magar",
+  "lat": 28.562784,
+  "lon": 77.126441,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13727112409",
+  "type": "bus_stop",
+  "name": "Centaur Hotel/New Customs House",
+  "lat": 28.54913,
+  "lon": 77.105046,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "way/23197218",
+  "type": "school",
+  "name": "Management Development Institute",
+  "lat": 28.472094,
+  "lon": 77.058584,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/127245642",
+  "type": "hospital",
+  "name": "World Laparoscopy Hospital",
+  "lat": 28.49456,
+  "lon": 77.091675,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/166639862",
+  "type": "school",
+  "name": "K.R. Mangalam World School",
+  "lat": 28.460083,
+  "lon": 77.066078,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/190342552",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 28.535188,
+  "lon": 77.112643,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/225192154",
+  "type": "hospital",
+  "name": "Unnamed Hospital",
+  "lat": 28.475062,
+  "lon": 77.064322,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/259944153",
+  "type": "school",
+  "name": "Army Public School",
+  "lat": 28.60039,
+  "lon": 77.169187,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/260076417",
+  "type": "school",
+  "name": "Kendriya Vidyalaya No. 2",
+  "lat": 28.575716,
+  "lon": 77.139656,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/260083330",
+  "type": "school",
+  "name": "Loreto Convent School",
+  "lat": 28.583241,
+  "lon": 77.138396,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/260083462",
+  "type": "landmark",
+  "name": "Saint Paul's Church",
+  "lat": 28.583496,
+  "lon": 77.136508,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/260083527",
+  "type": "school",
+  "name": "Mount Saint Mary's School",
+  "lat": 28.582473,
+  "lon": 77.136005,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/265771338",
+  "type": "school",
+  "name": "Moti Lal Nehru College",
+  "lat": 28.57739,
+  "lon": 77.160864,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/265771344",
+  "type": "school",
+  "name": "Ram Lal Anand College",
+  "lat": 28.578627,
+  "lon": 77.161209,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/265771349",
+  "type": "school",
+  "name": "Rao Tula Ram Polytechnic",
+  "lat": 28.576462,
+  "lon": 77.159727,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/266156911",
+  "type": "school",
+  "name": "Kunskapsskolan",
+  "lat": 28.478183,
+  "lon": 77.087722,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/266156916",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 28.476757,
+  "lon": 77.087232,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/266510300",
+  "type": "hospital",
+  "name": "Unnamed Hospital",
+  "lat": 28.468493,
+  "lon": 77.084441,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/266522866",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 28.467253,
+  "lon": 77.079499,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/266522868",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 28.463785,
+  "lon": 77.07951,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/266522869",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 28.466708,
+  "lon": 77.079402,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/266522870",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 28.463058,
+  "lon": 77.079383,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/266577909",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 28.485393,
+  "lon": 77.087909,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/266577914",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 28.483898,
+  "lon": 77.08998,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/266577917",
+  "type": "school",
+  "name": "Gurgaon Valley School",
+  "lat": 28.484927,
+  "lon": 77.089337,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/266579093",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 28.488527,
+  "lon": 77.086691,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/266602155",
+  "type": "school",
+  "name": "Sherwood Convent",
+  "lat": 28.482917,
+  "lon": 77.07621,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/266636533",
+  "type": "school",
+  "name": "Shriram School",
+  "lat": 28.466334,
+  "lon": 77.085377,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/269803710",
+  "type": "hospital",
+  "name": "Mayom Hospital",
+  "lat": 28.457977,
+  "lon": 77.063622,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/308510856",
+  "type": "hospital",
+  "name": "Max Hospital",
+  "lat": 28.461336,
+  "lon": 77.074705,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/313547224",
+  "type": "temple",
+  "name": "Hanuman Mandir",
+  "lat": 28.552856,
+  "lon": 77.129847,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/348187033",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 28.586995,
+  "lon": 77.168713,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/350023901",
+  "type": "petrol_pump",
+  "name": "Dhaula Kuan Service Station",
+  "lat": 28.590143,
+  "lon": 77.157561,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/350086129",
+  "type": "petrol_pump",
+  "name": "Hindustan Petroleum",
+  "lat": 28.47669,
+  "lon": 77.066465,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/350555007",
+  "type": "school",
+  "name": "Army Public School",
+  "lat": 28.562081,
+  "lon": 77.14249,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/414109910",
+  "type": "school",
+  "name": "Modern School",
+  "lat": 28.49136,
+  "lon": 77.099509,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/415212104",
+  "type": "hospital",
+  "name": "AB Hospitals",
+  "lat": 28.468526,
+  "lon": 77.051876,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/424884415",
+  "type": "school",
+  "name": "Atma Ram Sanatan Dharma College",
+  "lat": 28.591011,
+  "lon": 77.166774,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/453862915",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 28.492449,
+  "lon": 77.098271,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/453862916",
+  "type": "hospital",
+  "name": "RBS Hospital",
+  "lat": 28.492901,
+  "lon": 77.097376,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/456875787",
+  "type": "temple",
+  "name": "Shirdi Sai Baba Temple",
+  "lat": 28.494327,
+  "lon": 77.103985,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/482828008",
+  "type": "school",
+  "name": "RK Convent",
+  "lat": 28.491236,
+  "lon": 77.094442,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/488841723",
+  "type": "landmark",
+  "name": "Shahi Masjid",
+  "lat": 28.59002,
+  "lon": 77.163014,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/531671391",
+  "type": "school",
+  "name": "Sri Venkateswara College",
+  "lat": 28.588722,
+  "lon": 77.167055,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/531891636",
+  "type": "hospital",
+  "name": "Unnamed Hospital",
+  "lat": 28.583198,
+  "lon": 77.150528,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/531893759",
+  "type": "school",
+  "name": "The Air Force School",
+  "lat": 28.585049,
+  "lon": 77.154372,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/531909670",
+  "type": "hospital",
+  "name": "Army Research and Referral Hospital",
+  "lat": 28.583566,
+  "lon": 77.157076,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/648000212",
+  "type": "petrol_pump",
+  "name": "Hindustan Petroleum",
+  "lat": 28.593192,
+  "lon": 77.164848,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/662484598",
+  "type": "landmark",
+  "name": "Durgabai Deshmukh South Campus",
+  "lat": 28.589369,
+  "lon": 77.169393,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "way/758379947",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 28.546193,
+  "lon": 77.129419,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1076871973",
+  "type": "school",
+  "name": "Springdales School",
+  "lat": 28.585659,
+  "lon": 77.165223,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1153428133",
+  "type": "hospital",
+  "name": "Unnamed Hospital",
+  "lat": 28.479748,
+  "lon": 77.07495,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/1257188607",
+  "type": "school",
+  "name": "Sarvodya Kanya Vidyalaya Rajokari",
+  "lat": 28.518249,
+  "lon": 77.10883,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1257188608",
+  "type": "school",
+  "name": "Government Boys Senior Secondary School Rajokari",
+  "lat": 28.51823,
+  "lon": 77.109544,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1257188609",
+  "type": "school",
+  "name": "Rajkiya Pratibha Baal Vidyalaya",
+  "lat": 28.517373,
+  "lon": 77.109271,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1317321243",
+  "type": "school",
+  "name": "Saint Martin’s Diocesan School",
+  "lat": 28.595983,
+  "lon": 77.14606,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1317321244",
+  "type": "landmark",
+  "name": "Saint Martin's Church",
+  "lat": 28.595874,
+  "lon": 77.146179,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1318424633",
+  "type": "temple",
+  "name": "Delhi Cantt Hanuman Mandir",
+  "lat": 28.596296,
+  "lon": 77.139725,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1326191685",
+  "type": "landmark",
+  "name": "Shantinath Digambar Jain Mandir",
+  "lat": 28.573179,
+  "lon": 77.120783,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1385084092",
+  "type": "temple",
+  "name": "Sheetal Mata Mandir",
+  "lat": 28.583397,
+  "lon": 77.17284,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1428321044",
+  "type": "temple",
+  "name": "Hanuman Mandir",
+  "lat": 28.573398,
+  "lon": 77.120549,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "relation/5229329",
+  "type": "landmark",
+  "name": "Sector 29 Police Station",
+  "lat": 28.4629,
+  "lon": 77.07309,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "relation/19171271",
+  "type": "school",
+  "name": "Air Force Golden Jubilee Institute",
+  "lat": 28.580494,
+  "lon": 77.14811,
+  "dataSource": "osm",
+  "osmTag": "school"
+ }
+]

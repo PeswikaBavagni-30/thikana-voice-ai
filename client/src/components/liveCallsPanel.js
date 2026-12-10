@@ -24,20 +24,24 @@ const STATUS = {
   dropped:              ['badge',        'Dropped',        ''],
 };
 
-function clueSummary(parsed) {
-  if (!parsed) return 'Listening…';
+function clueSummary(parsed, route) {
+  // The road line below already shows a named place when there is a corridor.
+  const placeShown = route?.corridor && ['named', 'both'].includes(route.mode);
+  if (placeShown && !parsed?.landmarks?.length && !parsed?.direction) return '';
+  if (!parsed) return route?.placeQuery ? `Named place: “${route.placeQuery}”` : 'Listening…';
   const parts = [];
   for (const lm of parsed.landmarks || []) {
     const ord = lm.ordinal ? `#${lm.ordinal} ` : '';
     parts.push(`${ord}${lm.type.replace('_', ' ')}${lm.relation ? ` (${lm.relation})` : ''}`);
   }
   if (parsed.direction) parts.push(`→ ${parsed.direction}`);
+  if (!parts.length && route?.placeQuery) return `Named place: “${route.placeQuery}”`;
   return parts.length ? parts.join(' · ') : 'No landmark yet';
 }
 
 const shortId = (id) => String(id || '').slice(-6);
 
-export function mountLiveCallsPanel(container, { onLoadCall, onCallConfirmed } = {}) {
+export function mountLiveCallsPanel(container, { onLoadCall, onCallConfirmed, realtime } = {}) {
   container.innerHTML = `
     <div class="panel-head">
       <h2 class="panel-title"><span class="live-dot"></span>Incoming calls</h2>
@@ -57,7 +61,7 @@ export function mountLiveCallsPanel(container, { onLoadCall, onCallConfirmed } =
     <div class="empty">
       <div class="empty-icon">📞</div>
       <strong>Waiting for calls</strong>
-      Simulated phone calls appear here.<br/>Run <code>npm run simulate-call</code>
+      Phone and caller-app calls appear here.<br/>Use <b>Caller QR</b> or run <code>npm run simulate-call</code>
     </div>`;
 
   function render() {
@@ -85,7 +89,7 @@ export function mountLiveCallsPanel(container, { onLoadCall, onCallConfirmed } =
                   <input type="radio" name="cand-${esc(c.id)}" value="${esc(cand.id)}" data-call-id="${esc(c.id)}" ${selectedId === cand.id ? 'checked' : ''} />
                   <div>
                     <div class="pick-name">${idx + 1}. ${esc(cand.name)} <span class="score">${Math.round((cand.matchScore ?? cand.confidence ?? 0) * 100)}</span></div>
-                    <div class="pick-sub">${esc(cand.type.replace('_', ' '))} · ${cand.distanceToRoad ?? '?'}m from road · ±${cand.radiusMeters ?? '?'}m</div>
+                    <div class="pick-sub">${esc(cand.type.replace('_', ' '))} · ${cand.distanceToRoad != null ? `${cand.distanceToRoad}m from road · ` : ''}±${cand.radiusMeters ?? '?'}m</div>
                   </div>
                 </label>`).join('')}
             </div>`
@@ -97,16 +101,22 @@ export function mountLiveCallsPanel(container, { onLoadCall, onCallConfirmed } =
               <span class="call-from">${esc(c.from)}</span>
               <span class="call-id">#${esc(shortId(c.id))}</span>
               <span class="badge">${esc(String(c.lang || '').slice(0, 2).toUpperCase())}</span>
+              <span class="badge" title="${c.channel === 'web' ? 'Caller app' : 'Phone call'}">${c.channel === 'web' ? '📱 App' : '☎ Phone'}</span>
               ${c.urgent ? '<span class="badge badge-urgent">URGENT</span>' : ''}
               <span class="badge ${cls}" style="margin-left:auto">${label}</span>
             </div>
             <div class="call-quote">“${esc(last)}”</div>
-            <div class="call-sub">${esc(clueSummary(c.parsed))}</div>
+            ${c.partial && c.status === 'active' ? `<div class="call-live" aria-live="polite"><span class="live-dot"></span>${esc(c.partial)}</div>` : ''}
+            ${c.phoneLocation ? `<div class="call-sub">📍 Caller GPS shared (±${esc(c.phoneLocation.accuracy ?? '?')} m): used to rank candidates</div>` : ''}
+            ${clueSummary(c.parsed, c.route) ? `<div class="call-sub">${esc(clueSummary(c.parsed, c.route))}</div>` : ''}
+            ${c.route?.corridor ? `<div class="call-sub">🛣 ${esc(c.route.corridor.name)}${c.route.mode === 'named' || c.route.mode === 'both' ? ` · place: “${esc(c.route.placeQuery)}”` : ''}</div>` : ''}
             ${c.clarification?.question && c.step === 'clarify' ? `<div class="call-ask">Asking: ${esc(c.clarification.question)}</div>` : ''}
             ${c.status === 'dispatcher_confirmed' && c.confirmed
               ? `<div class="call-note ok">✓ ${esc(c.confirmed.name)} · ±${c.confirmed.radiusMeters ?? '?'}m</div>` : ''}
-            ${c.insufficientEvidence ? '<div class="call-note warn">No roadside landmark matched yet.</div>' : ''}
+            ${c.insufficientEvidence && !c.candidates?.length ? '<div class="call-note warn">No roadside landmark matched yet.</div>' : ''}
             ${c.status === 'needs_dispatcher' ? '<div class="call-note warn">Automatic questions stopped. Speak to the caller.</div>' : ''}
+            ${!c.route?.corridor && c.status !== 'dispatcher_confirmed' && (c.route?.placeQuery || c.status === 'needs_dispatcher') && !(c.candidates || []).some((x) => x.corridorId || x.relevanceClass !== 'geocoded')
+              ? `<div class="call-note">Not on any loaded road. <a href="/admin?from=${encodeURIComponent(c.route?.placeQuery || '')}" target="_blank" rel="noopener">➕ Add this road</a></div>` : ''}
             ${picker}
             ${isExpanded ? `<div class="transcript">${c.transcript.map((t) => `<div><b>${esc(t.who)}:</b> ${esc(t.text)}</div>`).join('')}</div>` : ''}
             ${callError ? `<div class="call-note err" role="alert">${esc(callError)}</div>` : ''}
@@ -186,7 +196,7 @@ export function mountLiveCallsPanel(container, { onLoadCall, onCallConfirmed } =
       const res = await fetch('/api/live-calls');
       const data = await res.json();
       latest = data.calls || [];
-      const sig = JSON.stringify(latest.map((c) => [c.id, c.updatedAt, c.status, c.transcript?.length, c.confirmedAt]));
+      const sig = JSON.stringify(latest.map((c) => [c.id, c.updatedAt, c.status, c.transcript?.length, c.confirmedAt, c.partial]));
       if (sig !== lastSig) {
         lastSig = sig;
         render();
@@ -198,5 +208,10 @@ export function mountLiveCallsPanel(container, { onLoadCall, onCallConfirmed } =
 
   render();
   poll();
-  window.setInterval(poll, 2000);
+  // Push from the server; poll every 15 s only as a fallback.
+  let pollTimer = null;
+  const pollSoon = () => { clearTimeout(pollTimer); pollTimer = setTimeout(poll, 120); };
+  realtime?.on('call:update', pollSoon);
+  realtime?.on('connect', poll);
+  window.setInterval(poll, realtime ? 15000 : 2000);
 }

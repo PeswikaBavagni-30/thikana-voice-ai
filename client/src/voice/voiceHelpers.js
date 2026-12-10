@@ -163,7 +163,26 @@ export function matchClarificationSpeech(text, clarification) {
   const cleaned = (text || '').trim();
   const lower = cleaned.toLowerCase();
 
-  if (clarification?.id === 'direction') {
+  // "I don't know" is a valid answer to every question: the gap is recorded, never guessed.
+  if (/(i\s*)?(don'?t|do not|dont)\s+know|not\s+sure|no\s+idea|teliyadu|telidu|pata\s*nahi|maloom\s*nahi|malum\s*nahi|gottilla|theriyadhu|theriyathu|ariyilla|తెలియదు|पता नहीं|मालूम नहीं|ಗೊತ್ತಿಲ್ಲ|தெரியாது|അറിയില്ല|জানি না|ખબર નથી|ਪਤਾ ਨਹੀਂ/i.test(lower)) {
+    return "I don't know";
+  }
+
+  if (clarification?.id === 'incident_relation') {
+    if (/before|mundu|munde|mundhu|pehle|munche|munnadi|முன்|ಮುಂಚೆ|ముందు|पहले/i.test(lower)) return 'Just before it';
+    if (/after|tarvata|taravata|taruvata|baad|nantara|pinnadi|piragu|பின்|ನಂತರ|తర్వాత|बाद/i.test(lower)) return 'Just after it';
+    if (/right at|exact|there|akkade|akkada|wahin|wahi|alle|ange|அங்கே|ಅಲ್ಲೇ|అక్కడే|वहीं/i.test(lower)) return 'Right at it';
+  }
+  if (clarification?.id === 'caller_side') {
+    if (/opposite|other side|across|avatali|saamne|doosri|aache|ethir|எதிர்|ಆಚೆ|అవతలి|सामने/i.test(lower)) return 'The opposite side';
+    if (/my side|same|this side|ivatali|ee vaipu|isi taraf|meeda|ఇవతలి|इसी/i.test(lower)) return 'My side of the road';
+  }
+  if (clarification?.id === 'same_place') {
+    if (/different|other|another|elsewhere|far|across|opposite|dusri|doosri|alag|vere|bere|veru|vera|వేరే|दूसरी|ಬೇರೆ|வேற/i.test(lower)) return 'A different place';
+    if (/where i am|same|here|yahi|yahin|ikkade|ikkada|illi|inge|ide|ఇక్కడే|यहीं|ಇಲ್ಲೇ|இங்கே/i.test(lower)) return 'Where I am';
+  }
+
+  if (clarification?.id === 'direction' || clarification?.id === 'travel_direction') {
     // Options are the loaded road's end labels, e.g. ["Hyderabad side", "Bengaluru side"].
     for (const option of clarification.options || []) {
       if (cityWordsForLabel(option).some((w) => lower.includes(w.toLowerCase()))) {

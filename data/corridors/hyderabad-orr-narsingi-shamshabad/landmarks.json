@@ -1,0 +1,439 @@
+[
+ {
+  "id": "node/701133156",
+  "type": "junction",
+  "name": "Shamshabad",
+  "lat": 17.25554,
+  "lon": 78.375835,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/2180951748",
+  "type": "junction",
+  "name": "Narsingi",
+  "lat": 17.392042,
+  "lon": 78.351769,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/2180951764",
+  "type": "junction",
+  "name": "Rajendra Nagar (North)",
+  "lat": 17.326048,
+  "lon": 78.374201,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/2180952017",
+  "type": "junction",
+  "name": "Narsingi",
+  "lat": 17.398258,
+  "lon": 78.351355,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/2188391651",
+  "type": "junction",
+  "name": "APPA",
+  "lat": 17.353079,
+  "lon": 78.358334,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/2188391722",
+  "type": "junction",
+  "name": "APPA",
+  "lat": 17.3456,
+  "lon": 78.362125,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/2478095042",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 17.26188,
+  "lon": 78.387965,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/2531994405",
+  "type": "landmark",
+  "name": "Umdanagar",
+  "lat": 17.263407,
+  "lon": 78.393171,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/4310418162",
+  "type": "junction",
+  "name": "Rajendra Nagar (South)",
+  "lat": 17.30462,
+  "lon": 78.378155,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/4578677492",
+  "type": "bus_stop",
+  "name": "Shamshabad bus stop",
+  "lat": 17.262554,
+  "lon": 78.387676,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/6537086759",
+  "type": "hospital",
+  "name": "Trident Hospital",
+  "lat": 17.259954,
+  "lon": 78.384027,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6548867226",
+  "type": "hospital",
+  "name": "LIMS HOSPITAL",
+  "lat": 17.260259,
+  "lon": 78.384627,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6656722815",
+  "type": "hospital",
+  "name": "Urban Primary Health Centre Narsingi",
+  "lat": 17.387116,
+  "lon": 78.354903,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7244124225",
+  "type": "landmark",
+  "name": "Masjid-E-Himayath sagar",
+  "lat": 17.340057,
+  "lon": 78.362237,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/7244124239",
+  "type": "temple",
+  "name": "Gandi maisamma temple",
+  "lat": 17.341313,
+  "lon": 78.373068,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/7246595590",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 17.351119,
+  "lon": 78.358138,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7246595591",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 17.350817,
+  "lon": 78.358041,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7246595628",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 17.339336,
+  "lon": 78.361961,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7246595630",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 17.338732,
+  "lon": 78.363793,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7246595631",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 17.339944,
+  "lon": 78.36871,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7246595632",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 17.341405,
+  "lon": 78.372771,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7345777447",
+  "type": "temple",
+  "name": "Hanuman Temple",
+  "lat": 17.313398,
+  "lon": 78.372245,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/9660169717",
+  "type": "bus_stop",
+  "name": "Narsingi Bus Stop",
+  "lat": 17.385412,
+  "lon": 78.354505,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11178907692",
+  "type": "junction",
+  "name": "Narsingi",
+  "lat": 17.39852,
+  "lon": 78.347719,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/11179144197",
+  "type": "junction",
+  "name": "Shamshabad",
+  "lat": 17.24793,
+  "lon": 78.379403,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/11230869887",
+  "type": "junction",
+  "name": "Kokapet Circle",
+  "lat": 17.386574,
+  "lon": 78.347419,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/11230869888",
+  "type": "junction",
+  "name": "Narsingi Circle",
+  "lat": 17.385664,
+  "lon": 78.35412,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/11230925517",
+  "type": "junction",
+  "name": "TSPA Circle",
+  "lat": 17.350316,
+  "lon": 78.361906,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/11601232210",
+  "type": "bus_stop",
+  "name": "AP/TS RTC Bus Stop",
+  "lat": 17.237977,
+  "lon": 78.42857,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13108193490",
+  "type": "temple",
+  "name": "Venu Gopala Swamy Temple",
+  "lat": 17.370726,
+  "lon": 78.347668,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/13675868701",
+  "type": "bus_stop",
+  "name": "Shamshabad Bus stand",
+  "lat": 17.282036,
+  "lon": 78.383774,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/14348784201",
+  "type": "school",
+  "name": "Little Footprints School",
+  "lat": 17.394748,
+  "lon": 78.365324,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/28808906",
+  "type": "school",
+  "name": "Telangana State Police Academy",
+  "lat": 17.355528,
+  "lon": 78.361695,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/356480697",
+  "type": "temple",
+  "name": "Ammavari Temple",
+  "lat": 17.34362,
+  "lon": 78.377521,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/356512841",
+  "type": "school",
+  "name": "Holy Mary College",
+  "lat": 17.383502,
+  "lon": 78.367086,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/515013276",
+  "type": "temple",
+  "name": "Ganesh Mndapam",
+  "lat": 17.340208,
+  "lon": 78.378571,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/670633707",
+  "type": "temple",
+  "name": "temple",
+  "lat": 17.341526,
+  "lon": 78.361074,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/695655536",
+  "type": "hospital",
+  "name": "Vijaya Lakshmi Hospital",
+  "lat": 17.265011,
+  "lon": 78.388931,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/776411864",
+  "type": "landmark",
+  "name": "rock church",
+  "lat": 17.341707,
+  "lon": 78.36173,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/776658792",
+  "type": "school",
+  "name": "Lords Institute of Engineering & Technology",
+  "lat": 17.341857,
+  "lon": 78.368024,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/788002269",
+  "type": "school",
+  "name": "Noble School",
+  "lat": 17.330086,
+  "lon": 78.38139,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/790167904",
+  "type": "landmark",
+  "name": "New Jerusalem Church",
+  "lat": 17.338757,
+  "lon": 78.372864,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/790167906",
+  "type": "temple",
+  "name": "Hanuman Temple Sannidanam",
+  "lat": 17.338573,
+  "lon": 78.372821,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/874573425",
+  "type": "hospital",
+  "name": "Indira Hospital",
+  "lat": 17.2653,
+  "lon": 78.39125,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/1133861034",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 17.392168,
+  "lon": 78.342071,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1233641190",
+  "type": "petrol_pump",
+  "name": "HP",
+  "lat": 17.387462,
+  "lon": 78.341561,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/1233766291",
+  "type": "petrol_pump",
+  "name": "Bharat Petroleum",
+  "lat": 17.391258,
+  "lon": 78.352791,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "relation/5321005",
+  "type": "hospital",
+  "name": "Shadan Hospital",
+  "lat": 17.352109,
+  "lon": 78.373614,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ }
+]
