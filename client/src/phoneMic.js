@@ -58,8 +58,15 @@ export function renderPhoneMic(root) {
   const sendFinal = (text) => {
     $('#pm-heard').textContent = text;
     $('#pm-opts').innerHTML = '';
+    const wasAwaiting = awaiting;
     awaiting = null;
     send(text, true);
+    if (!wasAwaiting && /^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara)\b/i.test(text)) {
+      const greet = 'Namaste! Welcome to Thikana Emergency Helpline. How can I help you?';
+      $('#pm-prompt').hidden = false;
+      $('#pm-prompt').textContent = greet;
+      voice.speak(greet, { lang, onEnd: () => { if (canSpeak) listen(); } });
+    }
   };
 
   const setListening = (on) => {
