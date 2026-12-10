@@ -780,8 +780,16 @@ async function bootstrapApp() {
     state.clarification = null;
     state.callerConfirmed = false;
     // Conversation: ask only what is needed, then read the location back, then show pins.
-    state.convo = { channel, stage: null, lang: channel === 'phone' ? lang || 'en-IN' : state.lang };
-    state.pinsHidden = true;
+    if (window.__thikanaPhoneConfirmed) {
+      // The phone flow already asked its questions and the caller said yes: no second round.
+      window.__thikanaPhoneConfirmed = false;
+      state.convo = null;
+      state.pinsHidden = false;
+      state.callerConfirmed = true;
+    } else {
+      state.convo = { channel, stage: null, lang: channel === 'phone' ? lang || 'en-IN' : state.lang };
+      state.pinsHidden = true;
+    }
     convoLog('caller', text);
     await resolveCurrentParsed(false);
   }
@@ -1315,7 +1323,8 @@ async function bootstrapApp() {
               .join('. ');
             const fullText = fromLog || (window.__thikanaPhoneLines || []).join('. ');
             if (fullText) controlsPanel.setTranscriptText(fullText);
-            const btn = document.querySelector('#locate-btn') || document.querySelector('button.btn-primary');
+            window.__thikanaPhoneConfirmed = true; // caller already confirmed on the phone: show the pin
+            const btn = document.querySelector('#find-location-btn') || document.querySelector('#locate-btn') || document.querySelector('button.btn-primary');
             btn?.click();
           }, 10000);
         }
