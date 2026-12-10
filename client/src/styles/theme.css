@@ -960,3 +960,15 @@ body, .console-grid { background: var(--bg); }
 /* ══ Live drive chip on the dispatcher map ══ */
 .drive-chip { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 800; background: #052e16; color: #86efac; border: 1px solid #22c55e; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 13.5px; box-shadow: 0 6px 18px rgba(0,0,0,.4); pointer-events: none; }
 .drive-chip[hidden] { display: none; }
+
+/* ══ Dispatcher voice command bar (Wispr Flow) ══ */
+.cmd-bar { flex: 1; max-width: 640px; margin: 0 16px; position: relative; display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; padding: 0 10px; height: 38px; }
+.cmd-bar:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(59,130,246,.2); }
+.cmd-ic { font-size: 15px; }
+#cmd-input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--ink); font: inherit; font-size: 13.5px; }
+#cmd-input::placeholder { color: var(--ink-3); }
+.cmd-out { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 3000; font-size: 12.5px; padding: 6px 10px; border-radius: 8px; pointer-events: none; }
+.cmd-out:empty { display: none; }
+.cmd-out.is-ok { background: #052e16; color: #86efac; border: 1px solid #166534; }
+.cmd-out.is-warn { background: #2a1f05; color: #fcd34d; border: 1px solid #854d0e; }
+.cmd-out.is-busy { background: var(--panel-2); color: var(--ink-2); border: 1px solid var(--line-2); }

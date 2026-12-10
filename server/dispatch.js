@@ -141,12 +141,18 @@ function verifiedConsoleDestination(d, dataset) {
   // Coordinates always come from the server; the label may be the caller's own words
   // ("Electronic City Toll Plaza") instead of the raw map label.
   const label = String(d.label || '').replace(/[<>]/g, '').trim().slice(0, 120);
+  // The dispatcher may nudge the pin along the road ("200 m towards Silk Board"): accept
+  // that spot only when it stays within 1.5 km of the known landmark.
+  const lat = Number(d.lat);
+  const lon = Number(d.lon);
+  const nudged = d.nudged && Number.isFinite(lat) && Number.isFinite(lon)
+    && Math.hypot((lat - known.lat) * 111320, (lon - known.lon) * 111320 * Math.cos((known.lat * Math.PI) / 180)) <= 1500;
   return cleanDestination({
     id: known.id,
     name: label || known.name,
     type: known.type,
-    lat: known.lat,
-    lon: known.lon,
+    lat: nudged ? lat : known.lat,
+    lon: nudged ? lon : known.lon,
     radiusMeters: Number.isFinite(radius) ? Math.min(Math.max(radius, 0), 5000) : null,
     dataSource: known.dataSource || (known.custom ? 'custom' : 'osm'),
   });

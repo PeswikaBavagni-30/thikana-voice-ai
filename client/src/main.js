@@ -28,6 +28,7 @@ import {
   matchClarificationSpeech,
 } from './voice/voiceHelpers.js';
 import { renderLanding } from './landing.js';
+import { parseCommands } from './voice/commands.js';
 import {
   GREETING,
   buildDriverLink,
@@ -114,6 +115,11 @@ async function bootstrapApp() {
           </div>
         </details>
       </nav>
+      <form id="cmd-bar" class="cmd-bar" autocomplete="off" title="Dispatcher voice commands: click here (or Ctrl+K), hold your Wispr Flow key and speak">
+        <span class="cmd-ic">🎙️</span>
+        <input id="cmd-input" placeholder="Speak a command with Wispr Flow… e.g. “confirm location and assign ambulance A”" aria-label="Dispatcher command" />
+        <span id="cmd-out" class="cmd-out" role="status"></span>
+      </form>
       <div class="topbar-right">
         <span id="header-urgent-badge" class="urgent-flag" hidden>URGENT CALL</span>
         <span id="rt-pill" class="sys-pill" title="Live updates"><span class="dot"></span>System online</span>
@@ -210,6 +216,7 @@ async function bootstrapApp() {
   let ambulancePanel = null;
   let recoIncident = null;
   let recoKey = null;
+  let lastReco = null;
   let statusPanel;
 
   function showFriendlyError(message) {
@@ -403,6 +410,7 @@ async function bootstrapApp() {
       if (key !== recoKey) return; // pin changed meanwhile
       if (!res.ok) { ambulancePanel.setError(body.error || `Could not rank ambulances (HTTP ${res.status}).`); return; }
       recoIncident = body.incident;
+      lastReco = body;
       ambulancePanel.setResult(body);
       if (state.currentJobId) ambulancePanel.setAssigned(true);
       const best = (body.candidates || []).find((c) => c.id === body.recommended);
@@ -1294,6 +1302,106 @@ async function bootstrapApp() {
   ambulancePanel = mountAmbulancePanel(bottomBar.recoEl, {
     onAssign: (unitId) => bottomBarAssign(unitId),
     onFocus: (c) => { if (c) mapView.setRecommendation(c, recoIncident); },
+  });
+
+  /* ---------------- Dispatcher voice commands (Wispr Flow) ---------------- */
+  const cmdInput = root.querySelector('#cmd-input');
+  const cmdOut = root.querySelector('#cmd-out');
+  const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
+  const say = (html, kind = 'ok') => { cmdOut.className = `cmd-out is-${kind}`; cmdOut.innerHTML = html; };
+  const pinNow = () => state.candidates[state.selectedIndex] || state.candidates[0] || null;
+
+  /** Moves the pin along the road towards one of its ends ("200 m towards Silk Board"). */
+  function movePin(meters, towards) {
+    const cand = pinNow();
+    const road = state.dataset?.road;
+    if (!cand || !road?.points?.length) return 'No pin or road to move along.';
+    const words = towards.toLowerCase().split(/\s+/).filter((w) => w.length > 2);
+    const hits = (label) => words.some((w) => String(label || '').toLowerCase().includes(w));
+    const toB = hits(road.endB) ? true : hits(road.endA) ? false : null;
+    if (toB == null) return `“${towards}” is not an end of ${road.name || 'this road'} (${road.endA} / ${road.endB}).`;
+    const pts = road.points;
+    const R = 6371000; const rad = (d) => (d * Math.PI) / 180;
+    const dist = (a, b) => 2 * R * Math.asin(Math.sqrt(Math.sin(rad(b[0] - a[0]) / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1] - a[1]) / 2) ** 2));
+    let i = 0; let best = Infinity;
+    pts.forEach((p, k) => { const d = dist(p, [cand.lat, cand.lon]); if (d < best) { best = d; i = k; } });
+    if (best > 5000) return 'The pin is too far from this road to use its direction.';
+    // Direction of the road near the pin, towards the chosen end; the pin moves that way.
+    const j = Math.max(0, Math.min(pts.length - 1, i + (toB ? 5 : -5)));
+    const from = pts[toB ? Math.min(i, j) : Math.max(i, j)];
+    const to = pts[toB ? Math.max(i, j) : Math.min(i, j)];
+    const dy = (to[0] - from[0]) * 111320;
+    const dx = (to[1] - from[1]) * 111320 * Math.cos(rad(cand.lat));
+    const n = Math.hypot(dx, dy);
+    if (!n) return 'Could not tell the road direction here.';
+    const pos = [cand.lat + ((dy / n) * meters) / 111320, cand.lon + ((dx / n) * meters) / (111320 * Math.cos(rad(cand.lat)))];
+    const moved = { ...cand, lat: +pos[0].toFixed(6), lon: +pos[1].toFixed(6), nudged: true, osmName: cand.osmName || cand.name, name: `${meters} m towards ${(toB ? road.endB : road.endA).replace(/\s+side$/i, '')} from ${cand.name}` };
+    state.candidates = state.candidates.map((c) => (c === cand ? moved : c));
+    recoKey = null;
+    syncUI();
+    mapView.focus?.(moved.lat, moved.lon);
+    return null;
+  }
+
+  async function runCommand(text) {
+    const cmds = parseCommands(text);
+    if (!cmds.length) return;
+    const done = [];
+    for (const c of cmds) {
+      if (c.type === 'confirm') {
+        const btn = root.querySelector('#confirm-location-btn');
+        if (state.locked) { done.push('✓ already confirmed'); continue; }
+        if (!btn || btn.disabled) { say('No location to confirm yet.', 'warn'); return; }
+        btn.click(); done.push('✓ location confirmed'); await wait(600);
+      } else if (c.type === 'notRight') {
+        root.querySelector('#not-right-btn')?.click(); done.push('✓ asking the caller for another landmark');
+      } else if (c.type === 'assign') {
+        if (!state.locked) { say('Confirm the location first, then assign.', 'warn'); return; }
+        for (let k = 0; k < 20 && !lastReco; k += 1) await wait(300);
+        const list = lastReco?.candidates || [];
+        const unit = c.unit
+          ? list.find((u) => new RegExp(`\\b${c.unit}$`, 'i').test(u.label) || u.id.toUpperCase().endsWith(c.unit))
+          : list.find((u) => u.id === lastReco?.recommended);
+        if (!unit) { say(c.unit ? `Ambulance ${c.unit} is not available for this call.` : 'No ambulance available.', 'warn'); return; }
+        const r = await bottomBarAssign(unit.id);
+        if (r?.error) { say(r.error, 'warn'); return; }
+        done.push(`✓ ${unit.label} assigned`);
+      } else if (c.type === 'movePin') {
+        const err = movePin(c.meters, c.towards);
+        if (err) { say(err, 'warn'); return; }
+        done.push(`✓ pin moved ${c.meters} m towards ${c.towards}`);
+      } else if (c.type === 'zoom') {
+        const p = pinNow(); if (p) mapView.focus?.(p.lat, p.lon); done.push('✓ zoomed to the pin');
+      } else if (c.type === 'cancelJob') {
+        const b = root.querySelector('#cancel-job-btn');
+        if (b && !b.hidden) { b.click(); done.push('✓ job cancelled'); } else { say('No active job to cancel.', 'warn'); return; }
+      } else if (c.type === 'newCall') {
+        root.querySelector('#clear-transcript-btn')?.click(); done.push('✓ ready for a new call');
+      } else if (c.type === 'find') {
+        root.querySelector('#find-location-btn')?.click(); done.push('✓ finding the location');
+      } else {
+        say(`Didn't understand “${c.text}”. Try: confirm location · assign ambulance A · move pin 200 m towards Silk Board · new call`, 'warn');
+        return;
+      }
+    }
+    say(done.join(' · '));
+  }
+  root.querySelector('#cmd-bar').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = cmdInput.value.trim();
+    if (!text) return;
+    cmdInput.value = '';
+    say(`“${text.replace(/[<>&]/g, '')}”…`, 'busy');
+    await runCommand(text);
+  });
+  // Wispr Flow types the words and usually no Enter: run the command once the text settles.
+  let cmdTimer = null;
+  cmdInput.addEventListener('input', () => {
+    clearTimeout(cmdTimer);
+    cmdTimer = setTimeout(() => { if (cmdInput.value.trim().split(/\s+/).length >= 2) root.querySelector('#cmd-bar').requestSubmit(); }, 1200);
+  });
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdInput.focus(); }
   });
 
   const themeSel = root.querySelector('#theme-select');
