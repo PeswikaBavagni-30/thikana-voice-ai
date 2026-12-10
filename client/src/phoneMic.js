@@ -232,20 +232,9 @@ export function renderPhoneMic(root) {
     socket.on('connect', () => setState(`Connected · code ${code}`, 'ok'));
     socket.on('connect_error', () => setState('Not paired or no connection. Scan the QR on the dispatcher screen.', 'bad'));
     socket.on('disconnect', () => setState('Connection lost… reconnecting', 'warn'));
-    socket.on('mic:say', (m) => {
-      awaiting = m.kind === 'question' || m.kind === 'yesno' ? m : null;
-      $('#pm-prompt').hidden = false;
-      $('#pm-prompt').textContent = m.text;
-      $('#pm-prompt').className = `pm-prompt pm-${m.kind}`;
-      const opts = m.kind === 'yesno' ? ['Yes', 'No'] : m.options || [];
-      $('#pm-opts').innerHTML = opts.map((o) => `<button type="button" class="pm-opt" data-v="${esc(o)}">${esc(o)}</button>`).join('');
-      $('#pm-opts').querySelectorAll('.pm-opt').forEach((b) => b.addEventListener('click', () => {
-        voice.stopListening();
-        setListening(false);
-        sendFinal(b.getAttribute('data-v'));
-      }));
-      voice.stopListening();
-      setListening(false);
+    socket.on('mic:say', () => {
+      // Handled by the phone's own 8-step conversational flow; ignore server-pushed interruptions.
+    });
       setState(awaiting ? 'Thikana is asking you…' : 'Thikana', 'ok');
       voice.speak(m.text, { lang: m.lang || lang, onEnd: () => { if (awaiting) listen(); } });
     });
