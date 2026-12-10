@@ -960,7 +960,14 @@ async function bootstrapApp() {
     }
     if (stage === 'clarify' && state.clarification) {
       const c = state.clarification;
-      const value = matchClarificationSpeech(answer, c);
+      let value = matchClarificationSpeech(answer, c);
+      if (c.id === 'same_place' && !c.options?.includes(value)) {
+        if (/కనిపిస్తున్న|వేరే|దూరంలో|different|see|far|opposite|अलग|दूसरी|देख|பார்க்க|வேறு|ಬೇರೆ|ಕಾಣಿಸುತ್ತ/i.test(answer)) value = 'A different place';
+        else if (/ఇక్కడే|ఉన్న చోట|same|where i am|here|यहीं|जहाँ मैं|இங்கே|ಇಲ್ಲೇ/i.test(answer)) value = 'Where I am';
+      } else if (c.id === 'caller_side' && !c.options?.includes(value)) {
+        if (/అవతలి|ఎదురుగా|opposite|other side|across|दूसरी तरफ|सामने|எதிர்|ಎದುರು/i.test(answer)) value = 'The opposite side';
+        else if (/ఇవతలి|నా వైపు|same side|my side|this side|इसी तरफ|मेरी तरफ|என் பக்கம்|ನನ್ನ ಕಡೆ/i.test(answer)) value = 'My side of the road';
+      }
       const opts = c.options || [];
       if (opts.length && !opts.includes(value) && !['nearby_landmark', 'more_landmark', 'extra_landmark'].includes(c.id) && !(c.id === 'incident_relation' && value)) {
         convoSay(`Sorry, please say one of: ${opts.join(', ')}.`, 'question', opts);
