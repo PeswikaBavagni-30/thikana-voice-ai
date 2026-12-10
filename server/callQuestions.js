@@ -145,7 +145,11 @@ export function questionText(id, lang = 'en-IN', vars = {}) {
  * The next call-level question, or null when nothing important is missing.
  * @param {{ text, parsed, candidates, callerPlace, road, answers, history }} input
  */
-export function nextCallQuestion({ text = '', parsed = {}, candidates = [], callerPlace = null, road = null, answers = {}, history = [], lang = 'en-IN', placeQuery = null }) {
+export function nextCallQuestion() {
+  return null;
+}
+
+function _unusedNextCallQuestion({ text = '', parsed = {}, candidates = [], callerPlace = null, road = null, answers = {}, history = [], lang = 'en-IN', placeQuery = null }) {
   if (!candidates.length) return null; // no place at all: the landmark questions (clarify.js) handle it
   if (history.length >= MAX_QUESTIONS) return null;
   const asked = new Set([...(answers.askedIds || []), ...history.map((h) => h?.questionId)].filter(Boolean));
