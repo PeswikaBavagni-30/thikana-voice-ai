@@ -831,6 +831,7 @@ async function bootstrapApp() {
   }
 
   function convoSay(text, kind = 'info', options = [], channel = state.convo?.channel, lang = state.convo?.lang) {
+    return;
     if (!text) return;
     convoLog('thikana', text);
     controlsPanel.setVoiceStatus(`Thikana: ${text}`, kind === 'done' ? '' : 'listening');
