@@ -785,7 +785,7 @@ async function bootstrapApp() {
   let lastFind = { text: '', at: 0 };
   async function findLocation(text, lang, channel = 'laptop') {
     if (!String(text || '').trim()) {
-      const fromLog = [...document.querySelectorAll('#phone-convo-log > div')]
+      const fromLog = [...document.querySelectorAll('#phone-convo-log > div:not([data-old])')]
         .map((d) => d.textContent || '')
         .filter((s) => s.startsWith('Caller:'))
         .map((s) => s.replace(/^Caller:\s*/, '').trim())
@@ -1465,6 +1465,19 @@ async function bootstrapApp() {
         log.appendChild(row);
         log.scrollTop = log.scrollHeight;
       };
+      if (t === '__FIX__') {
+        // Caller said the read-back was wrong: keep only the injury line (the 2nd), drop every line that named the old place.
+        const rows = [...document.querySelectorAll('#phone-convo-log > div')].filter((d) => (d.textContent || '').startsWith('Caller:'));
+        let kept = 0;
+        for (const r of rows) {
+          const said = (r.textContent || '').replace(/^Caller:\s*/, '');
+          if (kept < 2 && !/^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara|హలో|హాయ్|నమస్కారం|నమస్తే|हेलो|हाय|नमस्ते)\s*[.!?]*\s*$/i.test(said)) { kept += 1; if (kept === 2) continue; }
+          r.dataset.old = '1';
+          r.style.opacity = '0.45';
+          r.title = 'Corrected by the caller: not used for the location';
+        }
+        return;
+      }
       if (String(t || '').startsWith('__EXTRAS__:')) {
         try { window.__thikanaRoadExtras = JSON.parse(t.slice(11)); } catch (_e) { /* ignore */ }
         return;
@@ -1475,7 +1488,7 @@ async function bootstrapApp() {
         appendConvo('Thikana', aiText);
         if (/arrange help immediately|వెంటనే సహాయం|तुरंत मदद|ತಕ್ಷಣ ಸಹಾಯ|உடனடியாக உதவி/i.test(aiText)) {
           setTimeout(() => {
-            const fromLog = [...document.querySelectorAll('#phone-convo-log > div')]
+            const fromLog = [...document.querySelectorAll('#phone-convo-log > div:not([data-old])')]
               .map((d) => d.textContent || '')
               .filter((s) => s.startsWith('Caller:'))
               .map((s) => s.replace(/^Caller:\s*/, '').trim())

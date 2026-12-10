@@ -123,13 +123,36 @@ export function renderPhoneMic(root) {
     'en-IN': 'Understood. Are you currently at the accident location, or are you calling from somewhere nearby?',
   };
 
+  // {place} = where the caller said they are; without it, "where you are".
   const SIDE_LINE = {
-    'te-IN': 'ధన్యవాదాలు. నిర్ధారించుకోవడానికి, ప్రమాదం మీ ఆఫీస్‌కు ఎదురుగా ఉన్న రోడ్డుపై జరిగిందా, లేక అదే వైపున జరిగిందా?',
-    'hi-IN': 'धन्यवाद। बस पुष्टि करने के लिए, क्या दुर्घटना आपके ऑफिस के सामने वाली सड़क पर हुई है, या उसी तरफ?',
-    'kn-IN': 'ಧನ್ಯವಾದಗಳು. ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು, ಅಪಘಾತವು ನಿಮ್ಮ ಕಚೇರಿಯ ಎದುರು ರಸ್ತೆಯಲ್ಲಿ ನಡೆದಿದೆಯೇ, ಅಥವಾ ಅದೇ ಬದಿಯಲ್ಲೇ?',
-    'ta-IN': 'நன்றி. உறுதிப்படுத்த, விபத்து உங்கள் அலுவலகத்திற்கு எதிர்ப்புற சாலையில் நடந்ததா, அல்லது அதே பக்கத்திலா?',
-    'en-IN': 'Thank you. Just to confirm, is the accident on the road opposite your office, or on the same side?',
+    'te-IN': 'ధన్యవాదాలు. నిర్ధారించుకోవడానికి, ప్రమాదం {place}కి ఎదురుగా ఉన్న రోడ్డు వైపు జరిగిందా, లేక అదే వైపున జరిగిందా?',
+    'hi-IN': 'धन्यवाद। बस पुष्टि करने के लिए, क्या दुर्घटना {place} के सामने वाली सड़क की तरफ हुई है, या उसी तरफ?',
+    'kn-IN': 'ಧನ್ಯವಾದಗಳು. ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು, ಅಪಘಾತವು {place} ಎದುರಿನ ರಸ್ತೆ ಬದಿಯಲ್ಲಿ ನಡೆದಿದೆಯೇ, ಅಥವಾ ಅದೇ ಬದಿಯಲ್ಲೇ?',
+    'ta-IN': 'நன்றி. உறுதிப்படுத்த, விபத்து {place} எதிர்ப்புற சாலைப் பக்கத்தில் நடந்ததா, அல்லது அதே பக்கத்திலா?',
+    'en-IN': 'Thank you. Just to confirm, is the accident on the opposite side of the road from {place}, or on the same side?',
   };
+  const HERE = { 'te-IN': 'మీరు ఉన్న చోటు', 'hi-IN': 'आप जहाँ हैं', 'kn-IN': 'ನೀವು ಇರುವ ಸ್ಥಳ', 'ta-IN': 'நீங்கள் இருக்கும் இடம்', 'en-IN': 'where you are' };
+  const sideLine = async () => {
+    let place = null;
+    try {
+      const r = await fetch('/api/resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: callerNotes.join('. '), lang }) }).then((x) => (x.ok ? x.json() : null));
+      place = r?.callerPlace?.query || r?.callerPlace?.name || null;
+    } catch (_e) { /* generic line */ }
+    if (place) place = place.replace(/\b\p{L}/gu, (c) => c.toUpperCase());
+    return (SIDE_LINE[lang] || SIDE_LINE['en-IN']).replace('{place}', place || HERE[lang] || HERE['en-IN']);
+  };
+
+  // Read-back answered "no": ask for the right location, then read back again (at most twice).
+  const NO_RE = /^\s*(no|nope|wrong|not correct|incorrect|kaadu|kadu|ledu|ledhu|thappu|nahi|nahin|galat|illa|illai|alla|తప్పు|కాదు|లేదు|नहीं|गलत|ಇಲ್ಲ|ತಪ್ಪು|இல்லை|தவறு)\b/i;
+  const FIX_LINE = {
+    'te-IN': 'క్షమించండి. సరైన లొకేషన్ మళ్ళీ చెప్పండి: ప్రమాదం ఎక్కడ, దగ్గరలో ఏ ల్యాండ్‌మార్క్ ఉంది?',
+    'hi-IN': 'माफ़ कीजिए। सही लोकेशन फिर से बताइए: दुर्घटना कहाँ हुई है, पास में कौन सा लैंडमार्क है?',
+    'kn-IN': 'ಕ್ಷಮಿಸಿ. ಸರಿಯಾದ ಸ್ಥಳವನ್ನು ಮತ್ತೆ ಹೇಳಿ: ಅಪಘಾತ ಎಲ್ಲಿ, ಹತ್ತಿರ ಯಾವ ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ ಇದೆ?',
+    'ta-IN': 'மன்னிக்கவும். சரியான இடத்தை மீண்டும் சொல்லுங்கள்: விபத்து எங்கே, அருகில் என்ன அடையாளம் உள்ளது?',
+    'en-IN': 'Sorry. Please tell me the correct location again: where is the accident, and what landmark is near it?',
+  };
+  let fixing = false;
+  let fixes = 0;
 
   const DIRECTION_LINE = {
     'te-IN': 'అర్థమైంది. ప్రమాదం జరిగిన చోట వాహనాలు ఏ దిశలో వెళ్తున్నాయో చెప్పగలరా?',
@@ -171,6 +194,22 @@ export function renderPhoneMic(root) {
     'en-IN': 'Thank you, we will arrange help immediately. Please stay on the line.',
   };
 
+  const readBack = async () => {
+    askedConfirm = true;
+      const notes = callerNotes.filter((n) => !/^\s*(no|nope|nothing|none|ledu|ledhu|nahi|nahin|illa|illai)\s*[.!]*\s*$/i.test(n));
+      let clean = await cleanReadback(notes, lang);
+      const extra = extrasPhrase(extraAnswers, lang);
+      if (clean && extra) {
+        const m = clean.match(/\s*[^.?!।]*[?？]\s*$/);
+        clean = m ? `${clean.slice(0, m.index)}${extra}${clean.slice(m.index)}` : `${clean}${extra}`;
+      }
+      const confirmQ = clean || `${CONFIRM_PREFIX[lang] || CONFIRM_PREFIX['en-IN']}${notes.slice(0, 2).join(' ')}${CONFIRM_SUFFIX[lang] || CONFIRM_SUFFIX['en-IN']}`;
+      $('#pm-prompt').hidden = false;
+      $('#pm-prompt').textContent = confirmQ;
+      send(`__AI__:${confirmQ}`, true);
+      voice.speak(confirmQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
+  };
+
   const sendFinal = async (text) => {
     const detected = detectCallerLang(text);
     if (detected && detected !== lang) {
@@ -184,6 +223,9 @@ export function renderPhoneMic(root) {
     awaiting = null;
     // The caller's words must reach the dispatcher BEFORE Thikana's reply, or the log runs a step ahead.
     await send(text, true);
+    const isGreeting = /^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara|హలో|హాయ్|నమస్కారం|నమస్తే|हेलो|हाय|नमस्ते)\s*[.!?]*\s*$/i.test(text);
+    // A panicking caller may skip "hello" and go straight to the accident: start the script there.
+    if (!wasAwaiting && !greeted && !isGreeting) greeted = true;
     if (!wasAwaiting && /^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara|హలో|హాయ్|నమస్కారం|నమస్తే|हेलो|हाय|नमस्ते)\s*[.!?]*\s*$/i.test(text)) {
       greeted = true;
       const greet = 'Namaste emergency line';
@@ -211,7 +253,7 @@ export function renderPhoneMic(root) {
     } else if (!wasAwaiting && greeted && assessed && askedLocation && !askedSide) {
       askedSide = true;
       callerNotes.push(text);
-      const sideQ = SIDE_LINE[lang] || SIDE_LINE['en-IN'];
+      const sideQ = await sideLine();
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = sideQ;
       send(`__AI__:${sideQ}`, true);
@@ -250,21 +292,28 @@ export function renderPhoneMic(root) {
       $('#pm-prompt').textContent = lmQ;
       send(`__AI__:${lmQ}`, true);
       voice.speak(lmQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
-    } else if (!wasAwaiting && greeted && assessed && askedLocation && askedSide && askedDirection && askedLandmark && !askedConfirm) {
-      askedConfirm = true;
-      callerNotes.push(text);
-      const notes = callerNotes.filter((n) => !/^\s*(no|nope|nothing|none|ledu|ledhu|nahi|nahin|illa|illai)\s*[.!]*\s*$/i.test(n));
-      let clean = await cleanReadback(notes, lang);
-      const extra = extrasPhrase(extraAnswers, lang);
-      if (clean && extra) {
-        const m = clean.match(/\s*[^.?!।]*[?？]\s*$/);
-        clean = m ? `${clean.slice(0, m.index)}${extra}${clean.slice(m.index)}` : `${clean}${extra}`;
-      }
-      const confirmQ = clean || `${CONFIRM_PREFIX[lang] || CONFIRM_PREFIX['en-IN']}${notes.slice(0, 2).join(' ')}${CONFIRM_SUFFIX[lang] || CONFIRM_SUFFIX['en-IN']}`;
+    } else if (!wasAwaiting && askedConfirm && !confirmedDone && !fixing && fixes < 2 && NO_RE.test(text)) {
+      fixing = true;
+      fixes += 1;
+      send('__FIX__', true);
+      const fixQ = FIX_LINE[lang] || FIX_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
-      $('#pm-prompt').textContent = confirmQ;
-      send(`__AI__:${confirmQ}`, true);
-      voice.speak(confirmQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
+      $('#pm-prompt').textContent = fixQ;
+      send(`__AI__:${fixQ}`, true);
+      voice.speak(fixQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
+    } else if (!wasAwaiting && fixing) {
+      fixing = false;
+      // The correction replaces every place detail; the first line named the old place too, so keep only the injury line.
+      const injury = callerNotes[1];
+      callerNotes.length = 0;
+      callerNotes.push(text);
+      if (injury) callerNotes.push(injury);
+      for (const k of Object.keys(extraAnswers)) delete extraAnswers[k];
+      send('__EXTRAS__:{}', true);
+      await readBack();
+    } else if (!wasAwaiting && greeted && assessed && askedLocation && askedSide && askedDirection && askedLandmark && !askedConfirm) {
+      callerNotes.push(text);
+      await readBack();
     } else if (!wasAwaiting && askedConfirm && !confirmedDone) {
       confirmedDone = true;
       const helpMsg = HELP_LINE[lang] || HELP_LINE['en-IN'];
