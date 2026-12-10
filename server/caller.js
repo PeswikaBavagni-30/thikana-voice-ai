@@ -113,6 +113,13 @@ export function registerCallerRoutes(app, dataset) {
             call.step = 'done';
             call.status = 'pending_dispatcher';
           }
+          updateCall(call.id, {
+            conversationHistory: call.conversationHistory,
+            lang: call.lang,
+            status: call.status,
+            step: call.step,
+            extracted: llm.extracted || null,
+          });
           return res.json({
             prompt: llm.reply,
             end: Boolean(llm.confirmed),
