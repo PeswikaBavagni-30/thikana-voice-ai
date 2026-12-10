@@ -968,12 +968,7 @@ async function bootstrapApp() {
         if (/అవతలి|ఎదురుగా|opposite|other side|across|दूसरी तरफ|सामने|எதிர்|ಎದುರು/i.test(answer)) value = 'The opposite side';
         else if (/ఇవతలి|నా వైపు|same side|my side|this side|इसी तरफ|मेरी तरफ|என் பக்கம்|ನನ್ನ ಕಡೆ/i.test(answer)) value = 'My side of the road';
       }
-      const opts = c.options || [];
-      if (opts.length && !opts.includes(value) && !['nearby_landmark', 'more_landmark', 'extra_landmark'].includes(c.id) && !(c.id === 'incident_relation' && value)) {
-        convoSay(`Sorry, please say one of: ${opts.join(', ')}.`, 'question', opts);
-        return;
-      }
-      await answerClarification(c.id, value, false);
+      await answerClarification(c.id, value || answer, false);
       return;
     }
     if (stage === 'final') {
