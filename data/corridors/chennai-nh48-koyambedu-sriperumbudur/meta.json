@@ -1,0 +1,23 @@
+{
+  "id": "chennai-nh48-koyambedu-sriperumbudur",
+  "name": "NH48 Koyambedu–Sriperumbudur",
+  "city": "Chennai",
+  "aliases": [
+    "poonamallee",
+    "bengaluru highway chennai",
+    "sriperumbudur"
+  ],
+  "source": "osm",
+  "verified": false,
+  "generatedAt": "2026-12-06T17:36:25.551Z",
+  "from": {
+    "lat": 13.07,
+    "lon": 80.195,
+    "label": "Koyambedu"
+  },
+  "to": {
+    "lat": 12.968,
+    "lon": 79.942,
+    "label": "Sriperumbudur"
+  }
+}

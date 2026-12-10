@@ -1,0 +1,34 @@
+# Render Blueprint for Thikana (free plan). Render → New → Blueprint → pick this repo.
+# Secrets marked sync: false are typed into the Render dashboard, never stored in Git.
+services:
+  - type: web
+    name: thikana
+    runtime: docker
+    plan: free
+    region: singapore          # closest Render region to India
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: false          # deploy only when you press "Manual Deploy"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AUTH_ENABLED
+        value: "true"
+      - key: GEOCODER
+        value: auto
+      - key: AUTH_SECRET
+        generateValue: true    # Render creates a long random secret once
+      - key: DISPATCHER_PIN    # 6+ digits, your own
+        sync: false
+      - key: DRIVER_PIN
+        sync: false
+      - key: ADMIN_PIN
+        sync: false
+      - key: DATABASE_URL      # Neon connection string (…?sslmode=require)
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: MAPTILER_KEY
+        sync: false
+      - key: PHONE_MIC_CODE    # fixed phone-mic code, e.g. 47BBVU (Render's disk resets on deploy)
+        sync: false

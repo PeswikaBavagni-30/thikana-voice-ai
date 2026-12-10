@@ -1,0 +1,24 @@
+{
+  "id": "mumbai-mumbai-pune-expressway-kalamboli-",
+  "name": "Mumbai–Pune Expressway (Kalamboli–Khalapur)",
+  "city": "Mumbai",
+  "aliases": [
+    "expressway",
+    "mumbai pune expressway",
+    "khalapur",
+    "kalamboli"
+  ],
+  "source": "osm",
+  "verified": false,
+  "generatedAt": "2026-12-06T17:38:12.881Z",
+  "from": {
+    "lat": 19.031,
+    "lon": 73.1,
+    "label": "Kalamboli"
+  },
+  "to": {
+    "lat": 18.83,
+    "lon": 73.28,
+    "label": "Khalapur"
+  }
+}

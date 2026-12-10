@@ -1,0 +1,24 @@
+{
+  "id": "bengaluru-mysuru-road",
+  "name": "Mysuru Road",
+  "city": "Bengaluru",
+  "aliases": [
+    "mysore road",
+    "mysuru road",
+    "kengeri",
+    "nayandahalli"
+  ],
+  "source": "osm",
+  "verified": true,
+  "generatedAt": "2026-12-06T17:33:45.319Z",
+  "from": {
+    "lat": 12.946,
+    "lon": 77.525,
+    "label": "Nayandahalli"
+  },
+  "to": {
+    "lat": 12.908,
+    "lon": 77.482,
+    "label": "Kengeri"
+  }
+}

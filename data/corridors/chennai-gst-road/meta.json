@@ -1,0 +1,25 @@
+{
+  "id": "chennai-gst-road",
+  "name": "GST Road",
+  "city": "Chennai",
+  "aliases": [
+    "gst road",
+    "grand southern trunk",
+    "tambaram",
+    "guindy",
+    "pallavaram"
+  ],
+  "source": "osm",
+  "verified": false,
+  "generatedAt": "2026-12-06T17:35:28.823Z",
+  "from": {
+    "lat": 13.007,
+    "lon": 80.213,
+    "label": "Guindy"
+  },
+  "to": {
+    "lat": 12.925,
+    "lon": 80.117,
+    "label": "Tambaram"
+  }
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "sample-petrol_pump-01",
+    "type": "petrol_pump",
+    "name": "SAMPLE IndianOil Petrol Pump (1st Bunk)",
+    "lat": 17.212034,
+    "lon": 78.387051
+  },
+  {
+    "id": "sample-school-02",
+    "type": "school",
+    "name": "SAMPLE Zilla Parishad High School",
+    "lat": 17.21685,
+    "lon": 78.387535
+  },
+  {
+    "id": "sample-temple-03",
+    "type": "temple",
+    "name": "SAMPLE Sri Hanuman Temple Arch",
+    "lat": 17.221667,
+    "lon": 78.392766
+  },
+  {
+    "id": "sample-petrol_pump-04",
+    "type": "petrol_pump",
+    "name": "SAMPLE Bharat Petroleum Highway Bunk",
+    "lat": 17.226484,
+    "lon": 78.392709
+  },
+  {
+    "id": "sample-school-05",
+    "type": "school",
+    "name": "SAMPLE Government Primary School",
+    "lat": 17.2313,
+    "lon": 78.396921
+  },
+  {
+    "id": "sample-temple-06",
+    "type": "temple",
+    "name": "SAMPLE Pochamma Talli Gudi",
+    "lat": 17.235367,
+    "lon": 78.396176
+  },
+  {
+    "id": "sample-petrol_pump-07",
+    "type": "petrol_pump",
+    "name": "SAMPLE HPCL Petrol Pump (2nd Bunk)",
+    "lat": 17.240184,
+    "lon": 78.400455
+  },
+  {
+    "id": "sample-school-08",
+    "type": "school",
+    "name": "SAMPLE Kendriya Vidyalaya Highway Campus",
+    "lat": 17.245,
+    "lon": 78.400137
+  },
+  {
+    "id": "sample-temple-09",
+    "type": "temple",
+    "name": "SAMPLE Shiva Mandir Junction",
+    "lat": 17.249816,
+    "lon": 78.404411
+  },
+  {
+    "id": "sample-petrol_pump-10",
+    "type": "petrol_pump",
+    "name": "SAMPLE Reliance Fuel Station",
+    "lat": 17.254633,
+    "lon": 78.403266
+  },
+  {
+    "id": "sample-school-11",
+    "type": "school",
+    "name": "SAMPLE Mandal Parishad Upper Primary School",
+    "lat": 17.2587,
+    "lon": 78.4063
+  },
+  {
+    "id": "sample-temple-12",
+    "type": "temple",
+    "name": "SAMPLE Venkateswara Swamy Temple",
+    "lat": 17.263516,
+    "lon": 78.404312
+  },
+  {
+    "id": "sample-petrol_pump-13",
+    "type": "petrol_pump",
+    "name": "SAMPLE Nayara Energy Diesel Bunk",
+    "lat": 17.268333,
+    "lon": 78.407301
+  },
+  {
+    "id": "sample-school-14",
+    "type": "school",
+    "name": "SAMPLE Saraswati Vidya Mandir School",
+    "lat": 17.27315,
+    "lon": 78.4057
+  },
+  {
+    "id": "sample-temple-15",
+    "type": "temple",
+    "name": "SAMPLE Durga Mata Temple",
+    "lat": 17.277966,
+    "lon": 78.40873
+  },
+  {
+    "id": "sample-petrol_pump-16",
+    "type": "petrol_pump",
+    "name": "SAMPLE IndianOil Kisan Seva Kendra",
+    "lat": 17.282034,
+    "lon": 78.406416
+  },
+  {
+    "id": "sample-school-17",
+    "type": "school",
+    "name": "SAMPLE St. Marys High School",
+    "lat": 17.28685,
+    "lon": 78.408388
+  },
+  {
+    "id": "sample-temple-18",
+    "type": "temple",
+    "name": "SAMPLE Sai Baba Mandir",
+    "lat": 17.291667,
+    "lon": 78.405477
+  },
+  {
+    "id": "sample-petrol_pump-19",
+    "type": "petrol_pump",
+    "name": "SAMPLE BPCL Highway Express Pump",
+    "lat": 17.296484,
+    "lon": 78.407718
+  },
+  {
+    "id": "sample-school-20",
+    "type": "school",
+    "name": "SAMPLE Telangana Model School",
+    "lat": 17.3013,
+    "lon": 78.405549
+  },
+  {
+    "id": "sample-temple-21",
+    "type": "temple",
+    "name": "SAMPLE Ganesh Gudi Corner",
+    "lat": 17.305367,
+    "lon": 78.408209
+  },
+  {
+    "id": "sample-petrol_pump-22",
+    "type": "petrol_pump",
+    "name": "SAMPLE HP Petrol Bunk Crossroad",
+    "lat": 17.310184,
+    "lon": 78.405735
+  },
+  {
+    "id": "sample-school-23",
+    "type": "school",
+    "name": "SAMPLE Sri Sai Public School",
+    "lat": 17.315,
+    "lon": 78.407761
+  },
+  {
+    "id": "sample-temple-24",
+    "type": "temple",
+    "name": "SAMPLE Mallikarjuna Swamy Temple",
+    "lat": 17.319816,
+    "lon": 78.405115
+  },
+  {
+    "id": "sample-petrol_pump-25",
+    "type": "petrol_pump",
+    "name": "SAMPLE Shell Highway Fuel Stop",
+    "lat": 17.324633,
+    "lon": 78.407827
+  },
+  {
+    "id": "sample-school-26",
+    "type": "school",
+    "name": "SAMPLE Vivekananda Junior College & School",
+    "lat": 17.3287,
+    "lon": 78.406319
+  },
+  {
+    "id": "sample-temple-27",
+    "type": "temple",
+    "name": "SAMPLE Anjaneya Swamy Gudi",
+    "lat": 17.333516,
+    "lon": 78.409814
+  },
+  {
+    "id": "sample-petrol_pump-28",
+    "type": "petrol_pump",
+    "name": "SAMPLE IndianOil Bypass Bunk",
+    "lat": 17.338333,
+    "lon": 78.40834
+  },
+  {
+    "id": "sample-school-29",
+    "type": "school",
+    "name": "SAMPLE Navodaya Vidyalaya Gate School",
+    "lat": 17.34315,
+    "lon": 78.411484
+  },
+  {
+    "id": "sample-temple-30",
+    "type": "temple",
+    "name": "SAMPLE Ramalayam Village Temple",
+    "lat": 17.347966,
+    "lon": 78.410049
+  }
+]

@@ -1,0 +1,5112 @@
+[
+ {
+  "id": "node/256039818",
+  "type": "bus_stop",
+  "name": "Guindy",
+  "lat": 13.008075,
+  "lon": 80.20939,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/257532624",
+  "type": "petrol_pump",
+  "name": "Bharat Petroleum",
+  "lat": 12.994324,
+  "lon": 80.187077,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/278746634",
+  "type": "bus_stop",
+  "name": "Nanganallur Bus Terminus",
+  "lat": 12.977807,
+  "lon": 80.181248,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "node/278747097",
+  "type": "bus_stop",
+  "name": "Chidambaram Stores",
+  "lat": 12.983066,
+  "lon": 80.188846,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/279150540",
+  "type": "bus_stop",
+  "name": "பரங்கிமலை ரயில் நிலையம்",
+  "lat": 12.994639,
+  "lon": 80.200193,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/280498846",
+  "type": "temple",
+  "name": "Ardhanarishvarar Temple",
+  "lat": 12.984956,
+  "lon": 80.188071,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/280499221",
+  "type": "temple",
+  "name": "Varasiddhi Vinayakar Temple",
+  "lat": 12.979198,
+  "lon": 80.181104,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/280499839",
+  "type": "temple",
+  "name": "Viswaroopa Anjaneya Temple",
+  "lat": 12.986234,
+  "lon": 80.194329,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/300134382",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 12.988501,
+  "lon": 80.197819,
+  "dataSource": "osm",
+  "nameIsFallback": true
+ },
+ {
+  "id": "node/300299526",
+  "type": "temple",
+  "name": "Vinayaka Temple",
+  "lat": 12.989388,
+  "lon": 80.20171,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/300314880",
+  "type": "temple",
+  "name": "Sri Utthara Guruvayoorapan Temple",
+  "lat": 12.983085,
+  "lon": 80.193208,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/300316947",
+  "type": "bus_stop",
+  "name": "Guindy Station",
+  "lat": 13.008133,
+  "lon": 80.213311,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/300468066",
+  "type": "landmark",
+  "name": "S-8 Adambakkam Police Station",
+  "lat": 12.989396,
+  "lon": 80.201968,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/304920824",
+  "type": "bus_stop",
+  "name": "Aalandur Metro",
+  "lat": 13.003665,
+  "lon": 80.200704,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/304920825",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 13.0025,
+  "lon": 80.200786,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/308313775",
+  "type": "bus_stop",
+  "name": "Ekkattuthangal",
+  "lat": 13.019102,
+  "lon": 80.206361,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/308811614",
+  "type": "hospital",
+  "name": "Hindu Mission Health Services, Kanchipuram",
+  "lat": 12.978768,
+  "lon": 80.184647,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/308917111",
+  "type": "bus_stop",
+  "name": "Pazhavanthangal Station",
+  "lat": 12.988008,
+  "lon": 80.185608,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/309812160",
+  "type": "bus_stop",
+  "name": "Guindy",
+  "lat": 13.007678,
+  "lon": 80.209926,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/310830860",
+  "type": "petrol_pump",
+  "name": "Shanthi Petrol Station",
+  "lat": 12.993549,
+  "lon": 80.185087,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/310878136",
+  "type": "temple",
+  "name": "Sri Lakshmi Hayavadhana Perumal Temple",
+  "lat": 12.984457,
+  "lon": 80.192041,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/310878214",
+  "type": "temple",
+  "name": "Sri Varasidhi Vinayagar Temple",
+  "lat": 12.983647,
+  "lon": 80.191985,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/310909754",
+  "type": "hospital",
+  "name": "Hariharan Hospital",
+  "lat": 12.984715,
+  "lon": 80.190591,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/310910945",
+  "type": "hospital",
+  "name": "BM Hospital",
+  "lat": 12.988762,
+  "lon": 80.190412,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/312015795",
+  "type": "school",
+  "name": "Mowbray's Matriculation Higher Secondary School",
+  "lat": 12.985101,
+  "lon": 80.189458,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/313442701",
+  "type": "bus_stop",
+  "name": "Vetrivel Theatre",
+  "lat": 12.979639,
+  "lon": 80.182978,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/339282419",
+  "type": "landmark",
+  "name": "B1 Saint Thomas Mount PS",
+  "lat": 12.999121,
+  "lon": 80.200262,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/340088810",
+  "type": "bus_stop",
+  "name": "Tambaram MTC Terminus",
+  "lat": 12.925339,
+  "lon": 80.116745,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "node/340088821",
+  "type": "bus_stop",
+  "name": "Tambaram East MTC Terminus",
+  "lat": 12.923598,
+  "lon": 80.117091,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "node/347339850",
+  "type": "temple",
+  "name": "Kali Temple",
+  "lat": 12.944781,
+  "lon": 80.126428,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/347340980",
+  "type": "temple",
+  "name": "Rama Anjaneya Koil",
+  "lat": 12.941117,
+  "lon": 80.131149,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/353719171",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 12.995154,
+  "lon": 80.187376,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/364997861",
+  "type": "school",
+  "name": "Central Institute of Petrochemicals Engineering and Technology",
+  "lat": 13.014131,
+  "lon": 80.205218,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/365544723",
+  "type": "petrol_pump",
+  "name": "BP",
+  "lat": 13.011626,
+  "lon": 80.218518,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/365983863",
+  "type": "petrol_pump",
+  "name": "Unnamed Petrol Pump",
+  "lat": 13.012022,
+  "lon": 80.219765,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/366083028",
+  "type": "bus_stop",
+  "name": "Guindy",
+  "lat": 13.008868,
+  "lon": 80.211209,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/366739410",
+  "type": "petrol_pump",
+  "name": "HP",
+  "lat": 13.015886,
+  "lon": 80.204865,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/366770404",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 12.998747,
+  "lon": 80.20439,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/367795605",
+  "type": "hospital",
+  "name": "St. Thomas Hospital",
+  "lat": 13.012273,
+  "lon": 80.196428,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/368158463",
+  "type": "petrol_pump",
+  "name": "BP",
+  "lat": 13.01278,
+  "lon": 80.222277,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/368158965",
+  "type": "petrol_pump",
+  "name": "BP",
+  "lat": 13.011274,
+  "lon": 80.222923,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/369632221",
+  "type": "landmark",
+  "name": "Infant Jesus Shrine",
+  "lat": 13.015156,
+  "lon": 80.211311,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/370481197",
+  "type": "landmark",
+  "name": "Office, Police Commissioner",
+  "lat": 13.010086,
+  "lon": 80.199093,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/370495399",
+  "type": "landmark",
+  "name": "Juma Masjid",
+  "lat": 13.009019,
+  "lon": 80.195865,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/32896904",
+  "type": "hospital",
+  "name": "Cantonment General Hospital",
+  "lat": 13.009576,
+  "lon": 80.195014,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/391823865",
+  "type": "bus_stop",
+  "name": "Kathipara",
+  "lat": 13.007357,
+  "lon": 80.201803,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/391823888",
+  "type": "bus_stop",
+  "name": "Butt Road",
+  "lat": 13.007339,
+  "lon": 80.196962,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/391835404",
+  "type": "junction",
+  "name": "Kathipara Junction",
+  "lat": 13.00769,
+  "lon": 80.203839,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/391871202",
+  "type": "temple",
+  "name": "Karpaga Vinayakar Koil",
+  "lat": 12.99687,
+  "lon": 80.19946,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/391871203",
+  "type": "temple",
+  "name": "Vembuli Amman Koil",
+  "lat": 13.005737,
+  "lon": 80.206168,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/401769770",
+  "type": "bus_stop",
+  "name": "NGO Colony Bus Terminus",
+  "lat": 12.994789,
+  "lon": 80.206816,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "node/401769773",
+  "type": "bus_stop",
+  "name": "NGO Colony",
+  "lat": 12.994706,
+  "lon": 80.206537,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/432468191",
+  "type": "school",
+  "name": "DCOE Office",
+  "lat": 12.948973,
+  "lon": 80.13975,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/432468195",
+  "type": "school",
+  "name": "Lecture Hall Complex",
+  "lat": 12.948156,
+  "lon": 80.139789,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/432468196",
+  "type": "school",
+  "name": "Department of Aeronautical Engineering",
+  "lat": 12.948617,
+  "lon": 80.140799,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/432468200",
+  "type": "school",
+  "name": "Mechatronics",
+  "lat": 12.949113,
+  "lon": 80.140979,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/432468201",
+  "type": "school",
+  "name": "Department of Production Technology",
+  "lat": 12.949294,
+  "lon": 80.141098,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/432468205",
+  "type": "school",
+  "name": "Department of Automobile Engineering",
+  "lat": 12.947881,
+  "lon": 80.14034,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/432468246",
+  "type": "school",
+  "name": "RLHC (Rajam Lecture Hall Complex)",
+  "lat": 12.948469,
+  "lon": 80.139853,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/442131985",
+  "type": "bus_stop",
+  "name": "Tambaram Railway Station",
+  "lat": 12.925416,
+  "lon": 80.116935,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/442132009",
+  "type": "bus_stop",
+  "name": "Tambaram Bus Stand",
+  "lat": 12.927719,
+  "lon": 80.118742,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "node/559841147",
+  "type": "petrol_pump",
+  "name": "petrol bunk",
+  "lat": 12.943746,
+  "lon": 80.13472,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/559841148",
+  "type": "petrol_pump",
+  "name": "Indian Oil",
+  "lat": 12.944154,
+  "lon": 80.135239,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/560177036",
+  "type": "temple",
+  "name": "gengaiammal temple",
+  "lat": 12.94652,
+  "lon": 80.137885,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/560212201",
+  "type": "bus_stop",
+  "name": "Nehru nagar",
+  "lat": 12.942637,
+  "lon": 80.140312,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/560231368",
+  "type": "school",
+  "name": "NSN School",
+  "lat": 12.942625,
+  "lon": 80.14164,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/582775114",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 12.951713,
+  "lon": 80.141353,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/591555028",
+  "type": "hospital",
+  "name": "skandan nursing home",
+  "lat": 12.944794,
+  "lon": 80.14056,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/595654418",
+  "type": "school",
+  "name": "Government Boys Higher Secondary School",
+  "lat": 12.953827,
+  "lon": 80.13683,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/595655153",
+  "type": "school",
+  "name": "Lakshmi Ammal School",
+  "lat": 12.951987,
+  "lon": 80.134533,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/598059387",
+  "type": "school",
+  "name": "Government Girls Higher Secondary School",
+  "lat": 12.952398,
+  "lon": 80.13449,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/824249792",
+  "type": "junction",
+  "name": "OTA Junction",
+  "lat": 12.998413,
+  "lon": 80.192204,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/978180615",
+  "type": "petrol_pump",
+  "name": "Bharat Petroleum",
+  "lat": 13.00735,
+  "lon": 80.200283,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/1116020305",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 12.936219,
+  "lon": 80.126879,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/1129195836",
+  "type": "hospital",
+  "name": "Unnamed Hospital",
+  "lat": 12.94457,
+  "lon": 80.121069,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/1243945106",
+  "type": "temple",
+  "name": "Lakshmi Narasimhar Temple",
+  "lat": 12.988904,
+  "lon": 80.195101,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/1243945107",
+  "type": "temple",
+  "name": "Sri Raja Rajeshwari Temple",
+  "lat": 12.989365,
+  "lon": 80.191713,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/1243945108",
+  "type": "temple",
+  "name": "Devi Karumari Amman Temple",
+  "lat": 12.988841,
+  "lon": 80.195264,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/1281038211",
+  "type": "temple",
+  "name": "Karpaga vinayagar koil",
+  "lat": 13.001645,
+  "lon": 80.202759,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/1453803549",
+  "type": "petrol_pump",
+  "name": "Bharat Fuel Bunk",
+  "lat": 12.925815,
+  "lon": 80.110693,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/1703352021",
+  "type": "bus_stop",
+  "name": "Trisulam Airport",
+  "lat": 12.975509,
+  "lon": 80.157792,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/1703352022",
+  "type": "bus_stop",
+  "name": "Trisulam Airport",
+  "lat": 12.980197,
+  "lon": 80.162968,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/1920364154",
+  "type": "bus_stop",
+  "name": "Roja Medicals",
+  "lat": 12.980675,
+  "lon": 80.188072,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/1926709450",
+  "type": "school",
+  "name": "Jawaharlal Nehru Government Boys School",
+  "lat": 12.986228,
+  "lon": 80.185511,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/2091847090",
+  "type": "landmark",
+  "name": "Vasanth & Co",
+  "lat": 12.928767,
+  "lon": 80.113946,
+  "dataSource": "osm",
+  "osmTag": "marketplace"
+ },
+ {
+  "id": "node/2120763195",
+  "type": "hospital",
+  "name": "SP Hospital",
+  "lat": 12.993364,
+  "lon": 80.200913,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/2126461371",
+  "type": "hospital",
+  "name": "Rotary Central Margaret Sidney Hospital",
+  "lat": 12.983796,
+  "lon": 80.193211,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/2137260915",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 13.008573,
+  "lon": 80.197793,
+  "dataSource": "osm",
+  "nameIsFallback": true
+ },
+ {
+  "id": "node/2145395505",
+  "type": "temple",
+  "name": "Vembuli Amman Kovil",
+  "lat": 12.987596,
+  "lon": 80.185312,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/2145403987",
+  "type": "temple",
+  "name": "Kubera Vinayagar Temple",
+  "lat": 12.97842,
+  "lon": 80.185551,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/2145405955",
+  "type": "hospital",
+  "name": "Sri Chakra Hospital",
+  "lat": 12.978652,
+  "lon": 80.185028,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/2145422466",
+  "type": "bus_stop",
+  "name": "Pazhavanthangal",
+  "lat": 12.98785,
+  "lon": 80.185285,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/2145429148",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 12.98285,
+  "lon": 80.188496,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/2151931377",
+  "type": "bus_stop",
+  "name": "Nanganallur Market",
+  "lat": 12.985834,
+  "lon": 80.188495,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/2157590801",
+  "type": "bus_stop",
+  "name": "Five Furlong Road",
+  "lat": 12.997438,
+  "lon": 80.216264,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/2158620128",
+  "type": "bus_stop",
+  "name": "Velachery Check Post",
+  "lat": 12.997405,
+  "lon": 80.216542,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/2241055785",
+  "type": "bus_stop",
+  "name": "Guindy",
+  "lat": 13.009257,
+  "lon": 80.211347,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/2241062497",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 13.012945,
+  "lon": 80.223884,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/2253361647",
+  "type": "hospital",
+  "name": "Dr. Janardhanan Multispeciality Dental Clinic",
+  "lat": 12.984259,
+  "lon": 80.188608,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/2258358306",
+  "type": "temple",
+  "name": "Panachiamman Alayam",
+  "lat": 12.984807,
+  "lon": 80.18844,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/2376817233",
+  "type": "bus_stop",
+  "name": "KumaranKundram",
+  "lat": 12.941899,
+  "lon": 80.142916,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/2623039928",
+  "type": "temple",
+  "name": "Pandurangan Koil",
+  "lat": 13.005489,
+  "lon": 80.196143,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/2878263802",
+  "type": "petrol_pump",
+  "name": "HP",
+  "lat": 12.994958,
+  "lon": 80.187945,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/3016140168",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 12.922517,
+  "lon": 80.132894,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/3016141192",
+  "type": "bus_stop",
+  "name": "Convent Bus Stop",
+  "lat": 12.922785,
+  "lon": 80.133058,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/3016141193",
+  "type": "bus_stop",
+  "name": "Selayur",
+  "lat": 12.922885,
+  "lon": 80.131175,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/3016141194",
+  "type": "bus_stop",
+  "name": "Christ King Covent",
+  "lat": 12.922672,
+  "lon": 80.131227,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/3016144952",
+  "type": "bus_stop",
+  "name": "East Tambaram",
+  "lat": 12.923213,
+  "lon": 80.120574,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/3157617785",
+  "type": "hospital",
+  "name": "Dr Mohan's Diabetes Hospital",
+  "lat": 12.925574,
+  "lon": 80.128133,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/3187977875",
+  "type": "landmark",
+  "name": "Palavanthangal",
+  "lat": 12.990638,
+  "lon": 80.18794,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/3240600371",
+  "type": "temple",
+  "name": "Sathyanarayana Swamy Temple",
+  "lat": 12.989501,
+  "lon": 80.191562,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/3240614814",
+  "type": "landmark",
+  "name": "Sathya Sai Seva Samithi",
+  "lat": 12.985905,
+  "lon": 80.192376,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/3264712327",
+  "type": "landmark",
+  "name": "Guindy",
+  "lat": 13.008669,
+  "lon": 80.212606,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/3264712469",
+  "type": "bus_stop",
+  "name": "Guindy",
+  "lat": 13.007285,
+  "lon": 80.209766,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/3264719874",
+  "type": "bus_stop",
+  "name": "Kathipara",
+  "lat": 13.00738,
+  "lon": 80.201435,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/3264883462",
+  "type": "bus_stop",
+  "name": "Butt Road",
+  "lat": 13.00865,
+  "lon": 80.197567,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/3264888779",
+  "type": "bus_stop",
+  "name": "Guindy Bus Stand",
+  "lat": 13.009059,
+  "lon": 80.210793,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "node/3605047768",
+  "type": "bus_stop",
+  "name": "Independence Day Park",
+  "lat": 12.981632,
+  "lon": 80.185621,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/3729730986",
+  "type": "bus_stop",
+  "name": "Krishna Nagar",
+  "lat": 12.97274,
+  "lon": 80.138533,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/3729730987",
+  "type": "bus_stop",
+  "name": "Krishna Nagar",
+  "lat": 12.973026,
+  "lon": 80.138054,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/3736313474",
+  "type": "hospital",
+  "name": "Ramana Children's Hospital",
+  "lat": 12.951917,
+  "lon": 80.136095,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/3742401976",
+  "type": "bus_stop",
+  "name": "Muthamizh Nagar",
+  "lat": 12.97178,
+  "lon": 80.141539,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/3742401984",
+  "type": "bus_stop",
+  "name": "Muthamizh Nagar",
+  "lat": 12.971605,
+  "lon": 80.1418,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/3849313763",
+  "type": "landmark",
+  "name": "Jamia Masjid",
+  "lat": 12.968801,
+  "lon": 80.146697,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/3849316460",
+  "type": "landmark",
+  "name": "Green Mosque",
+  "lat": 12.971154,
+  "lon": 80.150347,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/3969967347",
+  "type": "bus_stop",
+  "name": "Pallavaram",
+  "lat": 12.968167,
+  "lon": 80.148534,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4158510190",
+  "type": "temple",
+  "name": "Siva Rama Anjaneya Murugan Koil",
+  "lat": 12.950893,
+  "lon": 80.145886,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/4158512489",
+  "type": "temple",
+  "name": "Pillayar Koil Bharathipuram",
+  "lat": 12.947843,
+  "lon": 80.147002,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/4161672789",
+  "type": "temple",
+  "name": "Pillayar Koil",
+  "lat": 12.952834,
+  "lon": 80.14215,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/4221545249",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 13.001675,
+  "lon": 80.196009,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4221572806",
+  "type": "bus_stop",
+  "name": "Maduvankarai",
+  "lat": 13.003603,
+  "lon": 80.211981,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4221752111",
+  "type": "landmark",
+  "name": "Saint Thomas Mount",
+  "lat": 12.994765,
+  "lon": 80.199371,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/4221779489",
+  "type": "bus_stop",
+  "name": "Olympia Tech Park",
+  "lat": 13.014091,
+  "lon": 80.204593,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4259653960",
+  "type": "temple",
+  "name": "Bhavani Amman Kovil",
+  "lat": 12.940883,
+  "lon": 80.142515,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/4259654145",
+  "type": "temple",
+  "name": "Vaikunda Parameshwari Amman Kovil",
+  "lat": 12.941706,
+  "lon": 80.142665,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/4259655980",
+  "type": "temple",
+  "name": "Kumaran Kundram Kovil",
+  "lat": 12.943942,
+  "lon": 80.14244,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/4310590233",
+  "type": "school",
+  "name": "St Mark's School",
+  "lat": 12.951081,
+  "lon": 80.14887,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/4411849791",
+  "type": "bus_stop",
+  "name": "Jaynthi Theatre",
+  "lat": 13.014377,
+  "lon": 80.193512,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4435694788",
+  "type": "landmark",
+  "name": "Pallavaram",
+  "lat": 12.967574,
+  "lon": 80.15205,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/4446984572",
+  "type": "landmark",
+  "name": "police station s11",
+  "lat": 12.925417,
+  "lon": 80.112898,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/4693046894",
+  "type": "temple",
+  "name": "Pilayar Kovil",
+  "lat": 12.937684,
+  "lon": 80.131611,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/4740298624",
+  "type": "hospital",
+  "name": "government child health center",
+  "lat": 12.924167,
+  "lon": 80.127445,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/4740298625",
+  "type": "hospital",
+  "name": "Christdas hospital",
+  "lat": 12.922971,
+  "lon": 80.12982,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/4885083053",
+  "type": "landmark",
+  "name": "Tirusulam",
+  "lat": 12.980461,
+  "lon": 80.165793,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/4885094689",
+  "type": "landmark",
+  "name": "Meenambakkam",
+  "lat": 12.984698,
+  "lon": 80.175093,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/4910251723",
+  "type": "bus_stop",
+  "name": "Gandhi park bus stop",
+  "lat": 12.92668,
+  "lon": 80.127613,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4910609721",
+  "type": "temple",
+  "name": "Rajeswari Temple",
+  "lat": 12.92616,
+  "lon": 80.127038,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/4911069621",
+  "type": "hospital",
+  "name": "Kolappa pillai sidda clinic",
+  "lat": 12.92568,
+  "lon": 80.126818,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/4911075821",
+  "type": "hospital",
+  "name": "Lakshya fertility hospital",
+  "lat": 12.926122,
+  "lon": 80.126519,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/4911122921",
+  "type": "hospital",
+  "name": "Dr. Yasodha clinic",
+  "lat": 12.92663,
+  "lon": 80.127861,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/4911144021",
+  "type": "hospital",
+  "name": "Dr chandrika palani clinic",
+  "lat": 12.927082,
+  "lon": 80.127388,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/5087492821",
+  "type": "school",
+  "name": "Sri Sankara Vidyalaya Matriculation Higher Secondary School",
+  "lat": 12.922872,
+  "lon": 80.132183,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/5087492831",
+  "type": "hospital",
+  "name": "Dr padma clinic",
+  "lat": 12.923675,
+  "lon": 80.127737,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/5087493136",
+  "type": "hospital",
+  "name": "Sugam homeopathic hospital",
+  "lat": 12.923099,
+  "lon": 80.130824,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/5226289023",
+  "type": "school",
+  "name": "Saviour Jesus Matriculation Higher Secondary School",
+  "lat": 12.942841,
+  "lon": 80.15027,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/5246576324",
+  "type": "school",
+  "name": "St. Valanar HR sec school",
+  "lat": 12.922985,
+  "lon": 80.116829,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/5246751821",
+  "type": "school",
+  "name": "Christ king metric hr sec school",
+  "lat": 12.922157,
+  "lon": 80.116364,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/5246751822",
+  "type": "landmark",
+  "name": "Bethany House of worship பெத்தானியா ஆராதனை வீடு",
+  "lat": 12.918294,
+  "lon": 80.115858,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/5246751823",
+  "type": "school",
+  "name": "St Mary's metric hr sec school",
+  "lat": 12.917028,
+  "lon": 80.115547,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/5246751824",
+  "type": "school",
+  "name": "CSI Middle school",
+  "lat": 12.916172,
+  "lon": 80.115607,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/5246751825",
+  "type": "landmark",
+  "name": "Church of Jesus the Saviour",
+  "lat": 12.916119,
+  "lon": 80.115592,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/5273733276",
+  "type": "landmark",
+  "name": "Chromepet",
+  "lat": 12.95219,
+  "lon": 80.141168,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/5286945822",
+  "type": "landmark",
+  "name": "Tambaram",
+  "lat": 12.925792,
+  "lon": 80.117919,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/5302938623",
+  "type": "temple",
+  "name": "Sai baba temple",
+  "lat": 12.92417,
+  "lon": 80.126711,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/5304399844",
+  "type": "landmark",
+  "name": "The Free(ing) Church",
+  "lat": 12.924583,
+  "lon": 80.114253,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/5308690568",
+  "type": "landmark",
+  "name": "Alandur",
+  "lat": 13.004256,
+  "lon": 80.201453,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/5311605323",
+  "type": "temple",
+  "name": "Vinayagar Temple",
+  "lat": 12.933931,
+  "lon": 80.129512,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/5311775880",
+  "type": "landmark",
+  "name": "Tambaram Sanatorium",
+  "lat": 12.936959,
+  "lon": 80.130703,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/5319202812",
+  "type": "landmark",
+  "name": "St. Thomas Mount Metro",
+  "lat": 12.995044,
+  "lon": 80.198375,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/5319207378",
+  "type": "landmark",
+  "name": "Ekkattuthangal",
+  "lat": 13.016922,
+  "lon": 80.205424,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/5355818030",
+  "type": "bus_stop",
+  "name": "Ekkattuthangal",
+  "lat": 13.018641,
+  "lon": 80.205923,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5486499215",
+  "type": "bus_stop",
+  "name": "Race Course (Guindy)",
+  "lat": 13.00809,
+  "lon": 80.21336,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5631301429",
+  "type": "bus_stop",
+  "name": "கிண்டி",
+  "lat": 13.008918,
+  "lon": 80.211192,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5964208543",
+  "type": "school",
+  "name": "Admin Block & Dean Office",
+  "lat": 12.948033,
+  "lon": 80.139634,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/5969629475",
+  "type": "temple",
+  "name": "Kalyana Ganapathy Temple",
+  "lat": 12.983754,
+  "lon": 80.194824,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/6031412486",
+  "type": "bus_stop",
+  "name": "அரசு போக்குவரத்து கழகம் விழுப்புரம்,காஞ்சிபுரம் மண்டலம்,தாம்பரம் பேரூந்து நிலையம்",
+  "lat": 12.925759,
+  "lon": 80.116578,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/6126631558",
+  "type": "landmark",
+  "name": "Little Mount Syro Malabar Church",
+  "lat": 13.011933,
+  "lon": 80.197396,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/6138546488",
+  "type": "hospital",
+  "name": "Dr.Agarwal's Eye Hospital Ltd, Tambaram",
+  "lat": 12.929761,
+  "lon": 80.120048,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6285857237",
+  "type": "landmark",
+  "name": "Nanganallur Road",
+  "lat": 12.99988,
+  "lon": 80.19401,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/6285857239",
+  "type": "landmark",
+  "name": "Meenambakkam",
+  "lat": 12.987673,
+  "lon": 80.176479,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/6285857241",
+  "type": "landmark",
+  "name": "Chennai International Airport",
+  "lat": 12.980809,
+  "lon": 80.164203,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/6285857246",
+  "type": "landmark",
+  "name": "சின்னமலை",
+  "lat": 13.014663,
+  "lon": 80.224167,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/6285857248",
+  "type": "landmark",
+  "name": "கிண்டி",
+  "lat": 13.009275,
+  "lon": 80.213085,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/6299266860",
+  "type": "petrol_pump",
+  "name": "Bharat Petroleum",
+  "lat": 12.96959,
+  "lon": 80.149916,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/6299266897",
+  "type": "petrol_pump",
+  "name": "HP",
+  "lat": 12.968462,
+  "lon": 80.149933,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/6329440330",
+  "type": "petrol_pump",
+  "name": "HP",
+  "lat": 12.965443,
+  "lon": 80.148421,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/6914764645",
+  "type": "hospital",
+  "name": "Dr. A. L. Annamalais Ent Care Centre",
+  "lat": 12.943962,
+  "lon": 80.138844,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6914767985",
+  "type": "hospital",
+  "name": "A G Chrompet Health And Maternity Centre",
+  "lat": 12.950441,
+  "lon": 80.143831,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6914894005",
+  "type": "hospital",
+  "name": "Mina Nursing Home",
+  "lat": 13.007459,
+  "lon": 80.206874,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6914896213",
+  "type": "hospital",
+  "name": "R.K. Nursing Home, Kanchipuram",
+  "lat": 12.945698,
+  "lon": 80.141624,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6915211726",
+  "type": "hospital",
+  "name": "Sriram Dental Clinic and Orthodontic Centre",
+  "lat": 12.985029,
+  "lon": 80.189106,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6915219120",
+  "type": "hospital",
+  "name": "LK Hospitals",
+  "lat": 12.970135,
+  "lon": 80.148008,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6915231638",
+  "type": "hospital",
+  "name": "Devibala Maternity",
+  "lat": 12.971439,
+  "lon": 80.137815,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6915413133",
+  "type": "hospital",
+  "name": "S K Nursing Home Pvt Ltd",
+  "lat": 12.928932,
+  "lon": 80.117086,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6915563707",
+  "type": "hospital",
+  "name": "Deepam Hospital",
+  "lat": 12.92941,
+  "lon": 80.117438,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6915842017",
+  "type": "hospital",
+  "name": "Dr Radha Rajendran Nursing Home Pvt Ltd",
+  "lat": 13.005745,
+  "lon": 80.204408,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6926055599",
+  "type": "hospital",
+  "name": "Christudas Orthopaedic Speciality Hospital",
+  "lat": 12.921414,
+  "lon": 80.127482,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6926055921",
+  "type": "hospital",
+  "name": "Gajanan Hospitals Pvt Ltd",
+  "lat": 12.92644,
+  "lon": 80.111771,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6926082101",
+  "type": "hospital",
+  "name": "I Care Eye Care Eye Institute",
+  "lat": 12.943659,
+  "lon": 80.143779,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6926173267",
+  "type": "hospital",
+  "name": "Cu Shah Sankara Netralaya",
+  "lat": 13.001269,
+  "lon": 80.200128,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6926437460",
+  "type": "hospital",
+  "name": "Guindy Dispensary",
+  "lat": 13.010217,
+  "lon": 80.221774,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6926494055",
+  "type": "hospital",
+  "name": "G. R. Hospital & Fertility Centre",
+  "lat": 12.995298,
+  "lon": 80.206896,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6926953024",
+  "type": "hospital",
+  "name": "K P Childrens Hospital And Neuro Centre",
+  "lat": 12.991118,
+  "lon": 80.198674,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6928330765",
+  "type": "hospital",
+  "name": "Sri Kumaran Hospital",
+  "lat": 12.927847,
+  "lon": 80.111862,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6928936149",
+  "type": "hospital",
+  "name": "Dr.Agarwal's Eye Hospital Ltd, Nanganallur",
+  "lat": 12.982784,
+  "lon": 80.189166,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6929229178",
+  "type": "hospital",
+  "name": "National Institute Of Siddha Department Of Ayush",
+  "lat": 12.939326,
+  "lon": 80.127977,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6929359056",
+  "type": "hospital",
+  "name": "B.M. Silver Jubilee Multi Speciality Hospital",
+  "lat": 12.964686,
+  "lon": 80.152229,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6929625889",
+  "type": "hospital",
+  "name": "Babu's Maternity Hospital",
+  "lat": 12.929492,
+  "lon": 80.119477,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6929625900",
+  "type": "hospital",
+  "name": "B.S. Hospital",
+  "lat": 12.934323,
+  "lon": 80.138437,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6931435323",
+  "type": "hospital",
+  "name": "Dr.Kumar'S Ortho Clinic",
+  "lat": 12.951261,
+  "lon": 80.138449,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6932999583",
+  "type": "hospital",
+  "name": "NN Hospital",
+  "lat": 12.930097,
+  "lon": 80.118847,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6933334832",
+  "type": "hospital",
+  "name": "Sarathy Nursing Home",
+  "lat": 12.992659,
+  "lon": 80.20008,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6933510835",
+  "type": "hospital",
+  "name": "Jyothsana Nursing Home",
+  "lat": 12.946116,
+  "lon": 80.139923,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6933510862",
+  "type": "hospital",
+  "name": "Jip Diabetic and Heart Care Centre",
+  "lat": 12.954833,
+  "lon": 80.141636,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6933514313",
+  "type": "hospital",
+  "name": "Jawahar Hospital, Kanchipuram",
+  "lat": 12.93355,
+  "lon": 80.123004,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6934061609",
+  "type": "hospital",
+  "name": "Srichakara Multispeciality Hospital",
+  "lat": 12.97853,
+  "lon": 80.185138,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6934139598",
+  "type": "hospital",
+  "name": "Arvind Sai Eye Hospital",
+  "lat": 12.973139,
+  "lon": 80.137125,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6934186203",
+  "type": "hospital",
+  "name": "Sri Venkateshwara`s C.M. Hospital",
+  "lat": 12.985791,
+  "lon": 80.185987,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6934271042",
+  "type": "hospital",
+  "name": "M.S.M. Skin and Hair Care Clinic",
+  "lat": 12.952144,
+  "lon": 80.143813,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6934325847",
+  "type": "hospital",
+  "name": "N.K Clinic",
+  "lat": 12.998194,
+  "lon": 80.207988,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6934340587",
+  "type": "hospital",
+  "name": "Nandambakkam Dispensary",
+  "lat": 13.015422,
+  "lon": 80.19324,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6934340781",
+  "type": "hospital",
+  "name": "Palani Balaji Fertility Centre",
+  "lat": 13.012212,
+  "lon": 80.223508,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6934340789",
+  "type": "hospital",
+  "name": "Pankajam Memorial Hospital",
+  "lat": 12.980147,
+  "lon": 80.183596,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6934768345",
+  "type": "hospital",
+  "name": "K. H. Nursing Home",
+  "lat": 12.9512,
+  "lon": 80.147549,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6936149808",
+  "type": "hospital",
+  "name": "Rrase Nursing Home",
+  "lat": 12.953421,
+  "lon": 80.14114,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6936339685",
+  "type": "hospital",
+  "name": "Sundar Health Centre",
+  "lat": 12.928422,
+  "lon": 80.118412,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6936684328",
+  "type": "hospital",
+  "name": "Ponmalligai Hospital Pvt Ltd",
+  "lat": 12.992512,
+  "lon": 80.206147,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6936695215",
+  "type": "hospital",
+  "name": "சுபிக்ஷா மருத்துவமனை",
+  "lat": 12.974099,
+  "lon": 80.138761,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6937550378",
+  "type": "hospital",
+  "name": "Surya Physiotherapy Clinic",
+  "lat": 12.951393,
+  "lon": 80.146377,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6937630622",
+  "type": "hospital",
+  "name": "Kasthuri Hospital, Chennai",
+  "lat": 12.92694,
+  "lon": 80.11465,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6950278739",
+  "type": "hospital",
+  "name": "S.G.S. Nursing Home",
+  "lat": 12.946072,
+  "lon": 80.146928,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7065876242",
+  "type": "temple",
+  "name": "Visa Temple",
+  "lat": 12.98839,
+  "lon": 80.186809,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/7090003132",
+  "type": "school",
+  "name": "St Brittos College",
+  "lat": 12.995627,
+  "lon": 80.204091,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/7169395980",
+  "type": "bus_stop",
+  "name": "Military Quarters",
+  "lat": 13.010756,
+  "lon": 80.195726,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7169419214",
+  "type": "bus_stop",
+  "name": "ST Thomas Hospital",
+  "lat": 13.010762,
+  "lon": 80.195942,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/7205568985",
+  "type": "bus_stop",
+  "name": "தாம்பரம் சானடோரியம் பேருந்து நிலையம்",
+  "lat": 12.937195,
+  "lon": 80.127285,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "node/7257289073",
+  "type": "hospital",
+  "name": "Sundar Health clinic",
+  "lat": 12.928407,
+  "lon": 80.118397,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7257289121",
+  "type": "hospital",
+  "name": "Vn Allergy & Asthma Research Centre",
+  "lat": 12.927523,
+  "lon": 80.112542,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7257421543",
+  "type": "hospital",
+  "name": "Acharya Clinic",
+  "lat": 12.985428,
+  "lon": 80.192207,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7257421563",
+  "type": "hospital",
+  "name": "Shree Eye & Maternity Hospital",
+  "lat": 12.952192,
+  "lon": 80.144225,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7257421573",
+  "type": "hospital",
+  "name": "Government Hospital, Tambaram",
+  "lat": 12.94505,
+  "lon": 80.13456,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7257421607",
+  "type": "hospital",
+  "name": "Agash Nursing Home",
+  "lat": 12.948823,
+  "lon": 80.137694,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7257421613",
+  "type": "hospital",
+  "name": "Government Hospital Alandur",
+  "lat": 13.004816,
+  "lon": 80.202543,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7277050428",
+  "type": "petrol_pump",
+  "name": "HP",
+  "lat": 12.940809,
+  "lon": 80.131767,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/7433365963",
+  "type": "bus_stop",
+  "name": "SPIC / Chellammal College",
+  "lat": 13.011873,
+  "lon": 80.221986,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/7821906812",
+  "type": "hospital",
+  "name": "Sanjeevi's Ayush Hospital",
+  "lat": 12.928513,
+  "lon": 80.113906,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906814",
+  "type": "hospital",
+  "name": "AG Multi Speciality Hospital",
+  "lat": 12.925218,
+  "lon": 80.112539,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906816",
+  "type": "hospital",
+  "name": "Sri Brinda Clinic",
+  "lat": 12.937008,
+  "lon": 80.139316,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906817",
+  "type": "hospital",
+  "name": "N S Hospital",
+  "lat": 12.927461,
+  "lon": 80.11434,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906819",
+  "type": "hospital",
+  "name": "Shaz Clinic",
+  "lat": 12.93059,
+  "lon": 80.13524,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906820",
+  "type": "hospital",
+  "name": "Dr. Sathish Kumar Institute Of Child Health and Hospital for Children",
+  "lat": 12.937277,
+  "lon": 80.139021,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906823",
+  "type": "hospital",
+  "name": "Skin Clinic",
+  "lat": 12.928811,
+  "lon": 80.130599,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906824",
+  "type": "hospital",
+  "name": "Mano ENT and Skull Base Surgery Clinic",
+  "lat": 12.923895,
+  "lon": 80.129092,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906825",
+  "type": "hospital",
+  "name": "Peeram Hospital Private Limited",
+  "lat": 12.934995,
+  "lon": 80.125735,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906827",
+  "type": "hospital",
+  "name": "Dr. Rangarajan Clinic",
+  "lat": 12.933458,
+  "lon": 80.13241,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906828",
+  "type": "hospital",
+  "name": "Prabhu Clinic",
+  "lat": 12.935986,
+  "lon": 80.124747,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906829",
+  "type": "hospital",
+  "name": "Nalam Clinic",
+  "lat": 12.925881,
+  "lon": 80.106596,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906831",
+  "type": "hospital",
+  "name": "Sri Satya Sai Homeo Clinic",
+  "lat": 12.932112,
+  "lon": 80.130093,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906832",
+  "type": "hospital",
+  "name": "Saaol Heart Centre",
+  "lat": 12.936123,
+  "lon": 80.123835,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906833",
+  "type": "hospital",
+  "name": "Dr. Seshagiri Clinic",
+  "lat": 12.926854,
+  "lon": 80.112839,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906834",
+  "type": "hospital",
+  "name": "PK Multi Speciality Hospital",
+  "lat": 12.929311,
+  "lon": 80.118892,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906835",
+  "type": "hospital",
+  "name": "Deepak Multi Speciality Clinic",
+  "lat": 12.934103,
+  "lon": 80.132357,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906836",
+  "type": "hospital",
+  "name": "Jyothi Siddha Ayurveda Hospital",
+  "lat": 12.93053,
+  "lon": 80.118585,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906838",
+  "type": "hospital",
+  "name": "Shri Adithya Ayurveda Clinic",
+  "lat": 12.923808,
+  "lon": 80.128158,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906840",
+  "type": "hospital",
+  "name": "Priyam Clinic",
+  "lat": 12.929149,
+  "lon": 80.128984,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906841",
+  "type": "hospital",
+  "name": "Amrita Homeopathy Speciality Clinic",
+  "lat": 12.925761,
+  "lon": 80.127166,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906844",
+  "type": "hospital",
+  "name": "Anbu Clinic",
+  "lat": 12.93178,
+  "lon": 80.117151,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906845",
+  "type": "hospital",
+  "name": "Dr. Ashok Tyagarajan Clinic",
+  "lat": 12.922687,
+  "lon": 80.128174,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906852",
+  "type": "hospital",
+  "name": "Sai Clinic",
+  "lat": 12.928331,
+  "lon": 80.129102,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906853",
+  "type": "hospital",
+  "name": "Sree Devi Hospital",
+  "lat": 12.929335,
+  "lon": 80.113189,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906854",
+  "type": "hospital",
+  "name": "Nalayani Endoscopic ENT Clinic",
+  "lat": 12.926009,
+  "lon": 80.111206,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906855",
+  "type": "hospital",
+  "name": "Jawahar Hospital",
+  "lat": 12.922789,
+  "lon": 80.128194,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906856",
+  "type": "hospital",
+  "name": "Amudha Physiotherapy and Sports Injury Clinic",
+  "lat": 12.931364,
+  "lon": 80.118011,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906857",
+  "type": "hospital",
+  "name": "Ramana Child Hospital",
+  "lat": 12.934018,
+  "lon": 80.123674,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906858",
+  "type": "hospital",
+  "name": "Arya Vaidya Shala",
+  "lat": 12.923928,
+  "lon": 80.128039,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906859",
+  "type": "hospital",
+  "name": "Dr. Mehta Hospital",
+  "lat": 12.932399,
+  "lon": 80.119517,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906860",
+  "type": "hospital",
+  "name": "Seshagiri Hospital",
+  "lat": 12.930127,
+  "lon": 80.119575,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906861",
+  "type": "hospital",
+  "name": "Udhayam Maternity and General Hospital",
+  "lat": 12.929254,
+  "lon": 80.117767,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906862",
+  "type": "hospital",
+  "name": "Children Care Centre",
+  "lat": 12.92613,
+  "lon": 80.105973,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906863",
+  "type": "hospital",
+  "name": "Madhu Hospital",
+  "lat": 12.925321,
+  "lon": 80.127037,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906864",
+  "type": "hospital",
+  "name": "Vithagan Health Care Hospital",
+  "lat": 12.923402,
+  "lon": 80.129269,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906865",
+  "type": "hospital",
+  "name": "Kathir Ortho, Neuro, Spine and Physiotherapy Clinic",
+  "lat": 12.929717,
+  "lon": 80.117829,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906866",
+  "type": "hospital",
+  "name": "Arul Hospital",
+  "lat": 12.925426,
+  "lon": 80.10622,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906867",
+  "type": "hospital",
+  "name": "Dr. Kayal Subburam Health Clinic",
+  "lat": 12.931575,
+  "lon": 80.14016,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906868",
+  "type": "hospital",
+  "name": "A.G Hospital",
+  "lat": 12.926483,
+  "lon": 80.111783,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906869",
+  "type": "hospital",
+  "name": "Apollo Hospital",
+  "lat": 12.924382,
+  "lon": 80.106122,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906871",
+  "type": "hospital",
+  "name": "Parvathy Ortho Hospital",
+  "lat": 12.926421,
+  "lon": 80.107822,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906872",
+  "type": "hospital",
+  "name": "Dharani Clinic",
+  "lat": 12.929903,
+  "lon": 80.117029,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906873",
+  "type": "hospital",
+  "name": "N.L Poly Clinic",
+  "lat": 12.926989,
+  "lon": 80.113745,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906875",
+  "type": "hospital",
+  "name": "Herbal Clinic",
+  "lat": 12.929753,
+  "lon": 80.139078,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906876",
+  "type": "hospital",
+  "name": "Rainbow Women and Children's Hospital",
+  "lat": 12.925562,
+  "lon": 80.114139,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906877",
+  "type": "hospital",
+  "name": "A K Clinic",
+  "lat": 12.934712,
+  "lon": 80.140066,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906879",
+  "type": "hospital",
+  "name": "Elmer Kidney Care",
+  "lat": 12.927288,
+  "lon": 80.112985,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906880",
+  "type": "hospital",
+  "name": "Dr. Pradeep Ortho Clinic",
+  "lat": 12.936992,
+  "lon": 80.142459,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906881",
+  "type": "hospital",
+  "name": "Clinic Get Well",
+  "lat": 12.929689,
+  "lon": 80.129759,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906882",
+  "type": "hospital",
+  "name": "Shivam Clinic",
+  "lat": 12.930255,
+  "lon": 80.139301,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906885",
+  "type": "hospital",
+  "name": "Dr. K. Srinivasan Clinic",
+  "lat": 12.925462,
+  "lon": 80.104704,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906887",
+  "type": "hospital",
+  "name": "Sri Jayam Hospital",
+  "lat": 12.927951,
+  "lon": 80.115223,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906889",
+  "type": "hospital",
+  "name": "Raindew Hospital",
+  "lat": 12.924969,
+  "lon": 80.112188,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906890",
+  "type": "hospital",
+  "name": "Lakshmi Nursing Home",
+  "lat": 12.935645,
+  "lon": 80.142515,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906891",
+  "type": "hospital",
+  "name": "Dr. R. Thiruthali Nathan Clinic",
+  "lat": 12.923857,
+  "lon": 80.128523,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906892",
+  "type": "hospital",
+  "name": "M.J. Hospital",
+  "lat": 12.922599,
+  "lon": 80.128063,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906893",
+  "type": "hospital",
+  "name": "Eye Clinic",
+  "lat": 12.927016,
+  "lon": 80.113696,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906894",
+  "type": "hospital",
+  "name": "Sudar Hospital",
+  "lat": 12.930282,
+  "lon": 80.117582,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906895",
+  "type": "hospital",
+  "name": "Sai Vijay Ayurvedic Herbal Health Care",
+  "lat": 12.923324,
+  "lon": 80.12704,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906896",
+  "type": "hospital",
+  "name": "Jordan Ayur Care Clinic",
+  "lat": 12.928648,
+  "lon": 80.131603,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906898",
+  "type": "hospital",
+  "name": "Usha Clinic",
+  "lat": 12.923089,
+  "lon": 80.130314,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906899",
+  "type": "hospital",
+  "name": "Hema Child Clinic",
+  "lat": 12.927402,
+  "lon": 80.112202,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906900",
+  "type": "hospital",
+  "name": "Jains Clinic",
+  "lat": 12.933608,
+  "lon": 80.132394,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906902",
+  "type": "hospital",
+  "name": "Venkateshwara Siddhartha Clinic",
+  "lat": 12.92269,
+  "lon": 80.129903,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906903",
+  "type": "hospital",
+  "name": "Manimegalai Hospital",
+  "lat": 12.937072,
+  "lon": 80.139447,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906905",
+  "type": "hospital",
+  "name": "K.K. Eye Health Care and Research Centre",
+  "lat": 12.930592,
+  "lon": 80.118488,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7821906906",
+  "type": "hospital",
+  "name": "Rajarajan Venkateshan Hospital",
+  "lat": 12.926108,
+  "lon": 80.106087,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906907",
+  "type": "hospital",
+  "name": "Dhanwanthralaya Ayurveda Speciality Hospital",
+  "lat": 12.930972,
+  "lon": 80.107112,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7821906908",
+  "type": "hospital",
+  "name": "Dhanwantralaya",
+  "lat": 12.926297,
+  "lon": 80.11211,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543394",
+  "type": "hospital",
+  "name": "Anbu Multi Speciality Clinic",
+  "lat": 12.956197,
+  "lon": 80.133815,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543396",
+  "type": "hospital",
+  "name": "Swathi Clinic",
+  "lat": 12.949755,
+  "lon": 80.142633,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543397",
+  "type": "hospital",
+  "name": "Dr. Kengadevi Nambiraj Clinic",
+  "lat": 12.947337,
+  "lon": 80.146782,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543399",
+  "type": "hospital",
+  "name": "Kavitha Ortho and Multi Speciality Hospital",
+  "lat": 12.950269,
+  "lon": 80.151332,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543402",
+  "type": "hospital",
+  "name": "Dr. Gomathi Hospital",
+  "lat": 12.955108,
+  "lon": 80.131944,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543404",
+  "type": "hospital",
+  "name": "Dr. Tamilarasan Clinic",
+  "lat": 12.957558,
+  "lon": 80.139466,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543406",
+  "type": "hospital",
+  "name": "Ray's Head, Neck Care Centre-ENT and Dental Clinic",
+  "lat": 12.954923,
+  "lon": 80.134044,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543408",
+  "type": "hospital",
+  "name": "The Perima Clinic",
+  "lat": 12.958677,
+  "lon": 80.143995,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543412",
+  "type": "hospital",
+  "name": "Dr. Sujatha Accupuncture Clinic",
+  "lat": 12.951173,
+  "lon": 80.146919,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543416",
+  "type": "hospital",
+  "name": "Sri Santhanakrishna Padmavati Health Care and Research Centre",
+  "lat": 12.946208,
+  "lon": 80.139977,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543417",
+  "type": "hospital",
+  "name": "Triveni Nursing Home",
+  "lat": 12.957374,
+  "lon": 80.145371,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543423",
+  "type": "hospital",
+  "name": "Sri Venkateshwara Hospital",
+  "lat": 12.954062,
+  "lon": 80.133984,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543426",
+  "type": "hospital",
+  "name": "Sri Ram Hospital",
+  "lat": 12.949906,
+  "lon": 80.134981,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543427",
+  "type": "hospital",
+  "name": "Premalatha Clinic",
+  "lat": 12.95833,
+  "lon": 80.136041,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543429",
+  "type": "hospital",
+  "name": "Kidney Hospital and Diagnostic Centre",
+  "lat": 12.952496,
+  "lon": 80.137893,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543432",
+  "type": "hospital",
+  "name": "TB Hospital",
+  "lat": 12.944817,
+  "lon": 80.130393,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543433",
+  "type": "hospital",
+  "name": "HCG Cancer Centre",
+  "lat": 12.957543,
+  "lon": 80.143138,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543434",
+  "type": "hospital",
+  "name": "Sayee Hospitals",
+  "lat": 12.952195,
+  "lon": 80.143207,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543436",
+  "type": "hospital",
+  "name": "Ganga Devi Clinic",
+  "lat": 12.948509,
+  "lon": 80.146944,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543439",
+  "type": "hospital",
+  "name": "Thanushika Hospital",
+  "lat": 12.950312,
+  "lon": 80.151321,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543447",
+  "type": "hospital",
+  "name": "Hima Bindhu Maternity Clinic",
+  "lat": 12.950593,
+  "lon": 80.144664,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543448",
+  "type": "hospital",
+  "name": "Puthur Kattu",
+  "lat": 12.947856,
+  "lon": 80.13705,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543450",
+  "type": "hospital",
+  "name": "Minks Homeo Clinic",
+  "lat": 12.954725,
+  "lon": 80.144755,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543459",
+  "type": "hospital",
+  "name": "Kokila Siddha Hospital",
+  "lat": 12.960669,
+  "lon": 80.139703,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543460",
+  "type": "hospital",
+  "name": "Shyam Child Care Clinic",
+  "lat": 12.952147,
+  "lon": 80.144327,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543461",
+  "type": "hospital",
+  "name": "Dr. S.K Naturals",
+  "lat": 12.952273,
+  "lon": 80.14328,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543463",
+  "type": "hospital",
+  "name": "Ambe Clinic",
+  "lat": 12.951954,
+  "lon": 80.145098,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543464",
+  "type": "hospital",
+  "name": "Suji Siddha Clinic",
+  "lat": 12.947995,
+  "lon": 80.136977,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543466",
+  "type": "hospital",
+  "name": "Smriti's Clinic",
+  "lat": 12.951829,
+  "lon": 80.138089,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543467",
+  "type": "hospital",
+  "name": "Chrompet Clinic",
+  "lat": 12.950312,
+  "lon": 80.138264,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543469",
+  "type": "hospital",
+  "name": "Thomas Health Care Centre",
+  "lat": 12.954493,
+  "lon": 80.14397,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543473",
+  "type": "hospital",
+  "name": "Jeyasri Physio Clinic",
+  "lat": 12.935775,
+  "lon": 80.144478,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543474",
+  "type": "hospital",
+  "name": "Dr. Vasunsara Devi Clinic",
+  "lat": 12.945638,
+  "lon": 80.147437,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543476",
+  "type": "hospital",
+  "name": "Care and Cure Physiotherapy Clinic",
+  "lat": 12.950441,
+  "lon": 80.145809,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543477",
+  "type": "hospital",
+  "name": "Sun Hospital",
+  "lat": 12.95372,
+  "lon": 80.143246,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543481",
+  "type": "hospital",
+  "name": "KGS Clinic",
+  "lat": 12.95183,
+  "lon": 80.145469,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543484",
+  "type": "hospital",
+  "name": "Apollo Hospitals",
+  "lat": 12.952056,
+  "lon": 80.137278,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543486",
+  "type": "hospital",
+  "name": "C.N. Clinic",
+  "lat": 12.947177,
+  "lon": 80.146762,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543489",
+  "type": "hospital",
+  "name": "Shailaja Hospital",
+  "lat": 12.9531,
+  "lon": 80.144066,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543490",
+  "type": "hospital",
+  "name": "Dhanwantari Hospital",
+  "lat": 12.945244,
+  "lon": 80.140022,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543491",
+  "type": "hospital",
+  "name": "Dr. Ashok Kumar Children's Hospital",
+  "lat": 12.954659,
+  "lon": 80.134998,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543492",
+  "type": "hospital",
+  "name": "Agasthiar Siddha Herbal Health Clinic",
+  "lat": 12.944771,
+  "lon": 80.148227,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543493",
+  "type": "hospital",
+  "name": "Shri Heart and Diabetes Care Clinic",
+  "lat": 12.952068,
+  "lon": 80.144766,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543497",
+  "type": "hospital",
+  "name": "Mahalakshmi Clinic",
+  "lat": 12.951353,
+  "lon": 80.138186,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543498",
+  "type": "hospital",
+  "name": "Venus Accupoint",
+  "lat": 12.942241,
+  "lon": 80.138102,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543500",
+  "type": "hospital",
+  "name": "Saraswathy Hospital",
+  "lat": 12.942545,
+  "lon": 80.140574,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543502",
+  "type": "hospital",
+  "name": "Al Elaj Accupressure and Health Centre",
+  "lat": 12.956961,
+  "lon": 80.142451,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543504",
+  "type": "hospital",
+  "name": "Thyrocare",
+  "lat": 12.94538,
+  "lon": 80.136083,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543510",
+  "type": "hospital",
+  "name": "Daisy Hospitals",
+  "lat": 12.957689,
+  "lon": 80.142903,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7822543511",
+  "type": "hospital",
+  "name": "Shri Sarvesh Fertility and Childcare Clinic",
+  "lat": 12.955595,
+  "lon": 80.133598,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7822543512",
+  "type": "hospital",
+  "name": "Gayatri ENT Clinic",
+  "lat": 12.942584,
+  "lon": 80.140286,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7823212556",
+  "type": "hospital",
+  "name": "Mother And Child Care Centre",
+  "lat": 12.973361,
+  "lon": 80.138742,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7823212557",
+  "type": "hospital",
+  "name": "Al Shifa Cupping Clinic",
+  "lat": 12.968612,
+  "lon": 80.145477,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7823212562",
+  "type": "hospital",
+  "name": "JIP Hospital",
+  "lat": 12.971987,
+  "lon": 80.140752,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7823212567",
+  "type": "hospital",
+  "name": "Dr. Habeb Child Care Hospital",
+  "lat": 12.966813,
+  "lon": 80.144778,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7823212573",
+  "type": "hospital",
+  "name": "Rathna Hospital",
+  "lat": 13.008748,
+  "lon": 80.193717,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7823212576",
+  "type": "hospital",
+  "name": "S.S. Hospital",
+  "lat": 13.003645,
+  "lon": 80.203084,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7823212579",
+  "type": "hospital",
+  "name": "Dhanraj Hospital",
+  "lat": 13.00178,
+  "lon": 80.203327,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7823212583",
+  "type": "hospital",
+  "name": "Women's Health Clinic",
+  "lat": 12.969984,
+  "lon": 80.146412,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7823212589",
+  "type": "hospital",
+  "name": "KS Women Wellness Centre and ENT Clinic",
+  "lat": 12.971755,
+  "lon": 80.142039,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7823212611",
+  "type": "hospital",
+  "name": "Dharani Clinic",
+  "lat": 12.973052,
+  "lon": 80.137301,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7823212616",
+  "type": "hospital",
+  "name": "Shadithya Hospital",
+  "lat": 12.971892,
+  "lon": 80.144538,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7823212622",
+  "type": "hospital",
+  "name": "Dr. Padam's Surgicare",
+  "lat": 12.970939,
+  "lon": 80.146476,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7823212623",
+  "type": "hospital",
+  "name": "Jaya Sri Hospital",
+  "lat": 13.002788,
+  "lon": 80.207025,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7823212631",
+  "type": "hospital",
+  "name": "Kaanthi Makapperu Hospital",
+  "lat": 13.003406,
+  "lon": 80.206363,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7823212632",
+  "type": "hospital",
+  "name": "Re Active Physiotherapy Clinic",
+  "lat": 12.971803,
+  "lon": 80.138837,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7823212633",
+  "type": "hospital",
+  "name": "Medforte Health Care",
+  "lat": 12.970047,
+  "lon": 80.149901,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/7823212634",
+  "type": "hospital",
+  "name": "KO's Skin and Hair Clinic",
+  "lat": 12.973154,
+  "lon": 80.138688,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/7823212640",
+  "type": "hospital",
+  "name": "Contonment Board General Hospital",
+  "lat": 12.97059,
+  "lon": 80.148318,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/8105683179",
+  "type": "hospital",
+  "name": "Military Hospital",
+  "lat": 13.011774,
+  "lon": 80.194171,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/8137632639",
+  "type": "temple",
+  "name": "Shri Raghavendra Swamy Mutt (Mrithike Brindavana)",
+  "lat": 12.985637,
+  "lon": 80.193471,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/9370267244",
+  "type": "bus_stop",
+  "name": "Five Furlong Road",
+  "lat": 12.997687,
+  "lon": 80.215958,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9370267245",
+  "type": "bus_stop",
+  "name": "Olympia Tech Park",
+  "lat": 13.014857,
+  "lon": 80.204585,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9391105251",
+  "type": "school",
+  "name": "Nadar Sangam Matric Hr Sec School",
+  "lat": 12.976144,
+  "lon": 80.138181,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/9400398338",
+  "type": "bus_stop",
+  "name": "East Tambaram Railway Station",
+  "lat": 12.923365,
+  "lon": 80.120642,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/9400398389",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 12.927388,
+  "lon": 80.118466,
+  "dataSource": "osm",
+  "nameIsFallback": true
+ },
+ {
+  "id": "node/9400398391",
+  "type": "bus_stop",
+  "name": "Tambaram Railway Station",
+  "lat": 12.929329,
+  "lon": 80.120692,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9402032628",
+  "type": "bus_stop",
+  "name": "Aadhi Nagar",
+  "lat": 12.922651,
+  "lon": 80.13296,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/9402032630",
+  "type": "bus_stop",
+  "name": "Convent",
+  "lat": 12.922714,
+  "lon": 80.13125,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/9404372922",
+  "type": "hospital",
+  "name": "Infirmary",
+  "lat": 12.92086,
+  "lon": 80.123167,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/9412787732",
+  "type": "bus_stop",
+  "name": "Kannigapuram",
+  "lat": 13.004851,
+  "lon": 80.220223,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/9439466837",
+  "type": "landmark",
+  "name": "Bishop Heber Chapel",
+  "lat": 12.918848,
+  "lon": 80.123883,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/9502013722",
+  "type": "hospital",
+  "name": "Government Mini Clinic",
+  "lat": 12.978062,
+  "lon": 80.18116,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/9514055810",
+  "type": "bus_stop",
+  "name": "Mahalakshmi Colony",
+  "lat": 12.997777,
+  "lon": 80.207325,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9514055811",
+  "type": "bus_stop",
+  "name": "Mahalakshmi Apartments",
+  "lat": 12.99802,
+  "lon": 80.207271,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9514055812",
+  "type": "bus_stop",
+  "name": "Aalandur Metro",
+  "lat": 13.004809,
+  "lon": 80.201548,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9514055813",
+  "type": "bus_stop",
+  "name": "Cement Road",
+  "lat": 12.995715,
+  "lon": 80.189233,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9514055814",
+  "type": "bus_stop",
+  "name": "Pillayar Koil",
+  "lat": 12.982792,
+  "lon": 80.19172,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9514055815",
+  "type": "bus_stop",
+  "name": "Chellammal College",
+  "lat": 13.01213,
+  "lon": 80.22025,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9524625506",
+  "type": "bus_stop",
+  "name": "Jai Gopal Garodia School",
+  "lat": 12.985345,
+  "lon": 80.185783,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9524652864",
+  "type": "bus_stop",
+  "name": "Independence Day Park",
+  "lat": 12.982318,
+  "lon": 80.185769,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9529333083",
+  "type": "bus_stop",
+  "name": "Meenambakkam Metro",
+  "lat": 12.987322,
+  "lon": 80.17618,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9554140669",
+  "type": "bus_stop",
+  "name": "Guindy Race Course",
+  "lat": 13.004686,
+  "lon": 80.22039,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9554140671",
+  "type": "bus_stop",
+  "name": "Nanganallur Metro Station",
+  "lat": 12.999271,
+  "lon": 80.193438,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9554156480",
+  "type": "bus_stop",
+  "name": "Halda",
+  "lat": 13.010455,
+  "lon": 80.222861,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9849133813",
+  "type": "bus_stop",
+  "name": "JK Mahal",
+  "lat": 12.97604,
+  "lon": 80.183287,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9920341482",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 13.019538,
+  "lon": 80.206493,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/9920341495",
+  "type": "bus_stop",
+  "name": "Guindy Railway Station",
+  "lat": 13.008047,
+  "lon": 80.213137,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/10593328485",
+  "type": "petrol_pump",
+  "name": "Kousalya Fuels",
+  "lat": 12.997151,
+  "lon": 80.216326,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/11158602743",
+  "type": "landmark",
+  "name": "Masjid ul mubarak",
+  "lat": 13.015029,
+  "lon": 80.208817,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/11782793599",
+  "type": "hospital",
+  "name": "Sugam Hospital",
+  "lat": 12.962215,
+  "lon": 80.159938,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/11906447554",
+  "type": "petrol_pump",
+  "name": "HP",
+  "lat": 12.971224,
+  "lon": 80.143029,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/11949359786",
+  "type": "bus_stop",
+  "name": "Church",
+  "lat": 12.991918,
+  "lon": 80.205813,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/12103741414",
+  "type": "temple",
+  "name": "Sri Gangaiamman Aalayam",
+  "lat": 12.936841,
+  "lon": 80.1431,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/12103741415",
+  "type": "temple",
+  "name": "Sri Devi Muthalamman Aalayam",
+  "lat": 12.936112,
+  "lon": 80.14305,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/364356223",
+  "type": "hospital",
+  "name": "Diha Clinic",
+  "lat": 12.980945,
+  "lon": 80.187114,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/13092337121",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 12.982533,
+  "lon": 80.166052,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/13742820653",
+  "type": "temple",
+  "name": "Krishnan kovil",
+  "lat": 12.938356,
+  "lon": 80.134495,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/13864207148",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 12.937277,
+  "lon": 80.138546,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/13898851358",
+  "type": "school",
+  "name": "Chitlapakkam School Ground",
+  "lat": 12.93747,
+  "lon": 80.135622,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/14007669958",
+  "type": "temple",
+  "name": "Sri Devi Eri kaththa Ellaiyamman aalayam",
+  "lat": 12.935657,
+  "lon": 80.130569,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/14053904708",
+  "type": "temple",
+  "name": "ஸ்ரீ சித்தி விநாயகர் ஆலயம்",
+  "lat": 12.972937,
+  "lon": 80.138413,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/14055342348",
+  "type": "hospital",
+  "name": "Gajaa Clinic",
+  "lat": 12.938134,
+  "lon": 80.133266,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/14056067072",
+  "type": "temple",
+  "name": "ஸ்ரீ மங்கள கணபதி ஆலயம்",
+  "lat": 12.97,
+  "lon": 80.147988,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/14056448056",
+  "type": "temple",
+  "name": "ஸ்ரீ தேவி ரேணுகா அம்மன் ஆலயம்",
+  "lat": 12.970055,
+  "lon": 80.146473,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/14057634446",
+  "type": "landmark",
+  "name": "Selaiyur Beat Post",
+  "lat": 12.933913,
+  "lon": 80.129568,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/14067509216",
+  "type": "bus_stop",
+  "name": "Christ Raja Girls HSS",
+  "lat": 12.922881,
+  "lon": 80.131774,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/14085585052",
+  "type": "temple",
+  "name": "Sri sivasakthi vinayagar murugar templr",
+  "lat": 12.92433,
+  "lon": 80.119367,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/14130867199",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 12.980685,
+  "lon": 80.164343,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/14185676083",
+  "type": "landmark",
+  "name": "Butt Road",
+  "lat": 13.008597,
+  "lon": 80.199104,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/14197430211",
+  "type": "landmark",
+  "name": "St. Thomas Mount MRTS",
+  "lat": 12.995257,
+  "lon": 80.19893,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/14299731501",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 12.980729,
+  "lon": 80.187186,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/14341666401",
+  "type": "temple",
+  "name": "Arulmigu Sri Muthumariyamman Temple",
+  "lat": 12.994419,
+  "lon": 80.212561,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/23092109",
+  "type": "junction",
+  "name": "MIT Flyover",
+  "lat": 12.947033,
+  "lon": 80.136893,
+  "dataSource": "osm",
+  "osmTag": "trunk"
+ },
+ {
+  "id": "way/23251115",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 12.94501,
+  "lon": 80.142973,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/26562014",
+  "type": "school",
+  "name": "Hangar 1",
+  "lat": 12.950168,
+  "lon": 80.1408,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/26562015",
+  "type": "school",
+  "name": "Hangar 2",
+  "lat": 12.949331,
+  "lon": 80.140222,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/28260605",
+  "type": "school",
+  "name": "Madras Christian College",
+  "lat": 12.918064,
+  "lon": 80.122046,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/28405012",
+  "type": "school",
+  "name": "The Hindu Colony Chellammal Vidyalaya Senior Secondary School",
+  "lat": 12.978568,
+  "lon": 80.183987,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/28534579",
+  "type": "school",
+  "name": "Marian Matriculation",
+  "lat": 13.004727,
+  "lon": 80.193745,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/28534585",
+  "type": "school",
+  "name": "St Johns Matriculation",
+  "lat": 13.003817,
+  "lon": 80.19181,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/28534614",
+  "type": "landmark",
+  "name": "St. Thomas Garrison Church",
+  "lat": 13.002316,
+  "lon": 80.196117,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/30749075",
+  "type": "school",
+  "name": "Madras Insitute of Technology - MIT Chromepet",
+  "lat": 12.948881,
+  "lon": 80.140751,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/31240956",
+  "type": "hospital",
+  "name": "Government Hospital of Thoracic Medicine",
+  "lat": 12.941891,
+  "lon": 80.129377,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/31240968",
+  "type": "school",
+  "name": "National Institute for Siddha",
+  "lat": 12.93903,
+  "lon": 80.128298,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/31276232",
+  "type": "school",
+  "name": "Rubber and Plastics Technology",
+  "lat": 12.947442,
+  "lon": 80.140211,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/31276233",
+  "type": "school",
+  "name": "Department of Information Technology",
+  "lat": 12.948,
+  "lon": 80.140076,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/31276234",
+  "type": "school",
+  "name": "Department of Electonics Engineering - Old  Block",
+  "lat": 12.948241,
+  "lon": 80.140241,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/32544617",
+  "type": "school",
+  "name": "தமிழ்நாடு டாக்டர் எம்.ஜி.ஆர் மருத்துவப் பல்கலைக்கழகம்",
+  "lat": 13.00972,
+  "lon": 80.217735,
+  "dataSource": "osm",
+  "osmTag": "university"
+ },
+ {
+  "id": "way/32666151",
+  "type": "school",
+  "name": "Chellammal College",
+  "lat": 13.014028,
+  "lon": 80.22119,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/32686766",
+  "type": "hospital",
+  "name": "King's Institute of Preventive Medicine & Research",
+  "lat": 13.014396,
+  "lon": 80.217287,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/32896974",
+  "type": "school",
+  "name": "St. Joseph School",
+  "lat": 13.011631,
+  "lon": 80.19484,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/32896988",
+  "type": "school",
+  "name": "RC School",
+  "lat": 13.008899,
+  "lon": 80.195214,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/34159543",
+  "type": "school",
+  "name": "Hindustan Institute of Engineering Technology",
+  "lat": 13.006419,
+  "lon": 80.202137,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/34159548",
+  "type": "school",
+  "name": "Montfort Matriculation",
+  "lat": 13.006469,
+  "lon": 80.198314,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/34159549",
+  "type": "school",
+  "name": "St Helens HSS",
+  "lat": 13.006884,
+  "lon": 80.197278,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/34159550",
+  "type": "school",
+  "name": "Dominics Girls HSS",
+  "lat": 13.006151,
+  "lon": 80.197235,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/34159551",
+  "type": "school",
+  "name": "St Thomas HSS",
+  "lat": 13.007974,
+  "lon": 80.19825,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/37133364",
+  "type": "school",
+  "name": "Instrumentation Engineering Block-1",
+  "lat": 12.947363,
+  "lon": 80.139608,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/37133365",
+  "type": "school",
+  "name": "Admin Block & Dean Office",
+  "lat": 12.948013,
+  "lon": 80.139366,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/37133367",
+  "type": "school",
+  "name": "Instrumentation Engineering Block-2",
+  "lat": 12.947548,
+  "lon": 80.139267,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/43442316",
+  "type": "school",
+  "name": "Central Workshop",
+  "lat": 12.949699,
+  "lon": 80.140615,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/43826805",
+  "type": "school",
+  "name": "ayyasami school",
+  "lat": 12.943293,
+  "lon": 80.141044,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/43826808",
+  "type": "school",
+  "name": "Rajam Lecture Hall Complex",
+  "lat": 12.948558,
+  "lon": 80.139656,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/44034276",
+  "type": "hospital",
+  "name": "Parvathy Hospital",
+  "lat": 12.946075,
+  "lon": 80.136745,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/44034282",
+  "type": "hospital",
+  "name": "Chennai Krishna Hospital",
+  "lat": 12.946368,
+  "lon": 80.136982,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/44074948",
+  "type": "petrol_pump",
+  "name": "Hindustan Petroleum",
+  "lat": 12.94348,
+  "lon": 80.138717,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/47798613",
+  "type": "school",
+  "name": "Agurchand Manmull Jain College",
+  "lat": 12.984089,
+  "lon": 80.178673,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/82874926",
+  "type": "junction",
+  "name": "Pallavaram Flyover",
+  "lat": 12.960392,
+  "lon": 80.145376,
+  "dataSource": "osm",
+  "osmTag": "trunk"
+ },
+ {
+  "id": "way/106356406",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 13.001414,
+  "lon": 80.206651,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/106356412",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 13.001288,
+  "lon": 80.205688,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/106356414",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 13.00196,
+  "lon": 80.206297,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/125234686",
+  "type": "bus_stop",
+  "name": "Chromepet Bus Stand",
+  "lat": 12.951576,
+  "lon": 80.140084,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/125234699",
+  "type": "bus_stop",
+  "name": "Pallavaram Bus Stand",
+  "lat": 12.969295,
+  "lon": 80.150249,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/125234701",
+  "type": "bus_stop",
+  "name": "Chromepet Bus Stand",
+  "lat": 12.951349,
+  "lon": 80.140574,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/130107136",
+  "type": "landmark",
+  "name": "St. Thomas Mount Hill Shrine",
+  "lat": 13.005075,
+  "lon": 80.193527,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/180145742",
+  "type": "hospital",
+  "name": "Sree Balaji Medical College And Hospital",
+  "lat": 12.954914,
+  "lon": 80.138169,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/205219589",
+  "type": "school",
+  "name": "Municipal Primary School",
+  "lat": 12.987714,
+  "lon": 80.185918,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/205221305",
+  "type": "temple",
+  "name": "Ayyappan Temple",
+  "lat": 12.986002,
+  "lon": 80.195378,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/214366887",
+  "type": "school",
+  "name": "Annai Velankanni College",
+  "lat": 13.019347,
+  "lon": 80.214864,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/214598735",
+  "type": "bus_stop",
+  "name": "Guindy Estate MTC Terminus",
+  "lat": 13.0092,
+  "lon": 80.210746,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/214598770",
+  "type": "temple",
+  "name": "Temple",
+  "lat": 13.015864,
+  "lon": 80.209603,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/220099483",
+  "type": "temple",
+  "name": "Vishwaroopa Sri Bhakta Anjaneya Swami Temple",
+  "lat": 12.986243,
+  "lon": 80.1944,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/223937072",
+  "type": "temple",
+  "name": "Ardhanareeswarar Temple",
+  "lat": 12.984996,
+  "lon": 80.188062,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/223937121",
+  "type": "landmark",
+  "name": "Nanganallur Market",
+  "lat": 12.984333,
+  "lon": 80.188417,
+  "dataSource": "osm",
+  "osmTag": "marketplace"
+ },
+ {
+  "id": "way/282483335",
+  "type": "temple",
+  "name": "Sri Ramanjayaneya Temple",
+  "lat": 13.020007,
+  "lon": 80.215908,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/297184907",
+  "type": "school",
+  "name": "MCC Campus School",
+  "lat": 12.922005,
+  "lon": 80.126508,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/297497481",
+  "type": "school",
+  "name": "Sri Sankara Vidyalaya Matriculation Higher Secondary School",
+  "lat": 12.923391,
+  "lon": 80.132069,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/297497796",
+  "type": "school",
+  "name": "Christ King Girls Higher Secondary School Ground",
+  "lat": 12.922209,
+  "lon": 80.131903,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/297497842",
+  "type": "school",
+  "name": "Sita devi garodia hindu vidyalaya play ground",
+  "lat": 12.925567,
+  "lon": 80.128652,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/297691511",
+  "type": "school",
+  "name": "Corley Higher Secondary School Ground",
+  "lat": 12.916946,
+  "lon": 80.116349,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/297708173",
+  "type": "landmark",
+  "name": "St Mathew's Church",
+  "lat": 12.919858,
+  "lon": 80.128006,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/301242245",
+  "type": "school",
+  "name": "Jaigopal Garodia National Higher Secondary School",
+  "lat": 12.931637,
+  "lon": 80.128645,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/312877995",
+  "type": "temple",
+  "name": "Guruvayoorapan Temple",
+  "lat": 12.98308,
+  "lon": 80.193175,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/317757401",
+  "type": "temple",
+  "name": "Shirdi Sai Baba Temple",
+  "lat": 12.989535,
+  "lon": 80.191409,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/344469663",
+  "type": "school",
+  "name": "Chennai High Scool",
+  "lat": 12.999064,
+  "lon": 80.214344,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/344473835",
+  "type": "landmark",
+  "name": "Advent Christian Church",
+  "lat": 13.007306,
+  "lon": 80.221736,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/353687582",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 13.00599,
+  "lon": 80.191095,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/353687583",
+  "type": "landmark",
+  "name": "St. Thomas Mount",
+  "lat": 13.005111,
+  "lon": 80.193544,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/354540004",
+  "type": "hospital",
+  "name": "Balaji Hospital (P) Ltd",
+  "lat": 13.007402,
+  "lon": 80.206085,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/354547008",
+  "type": "hospital",
+  "name": "Madras Heart Centre and Super Speciality Hospitals Pvt Ltd",
+  "lat": 12.983153,
+  "lon": 80.189162,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/354562297",
+  "type": "hospital",
+  "name": "Sugam Hospitals",
+  "lat": 12.961786,
+  "lon": 80.1467,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/354741855",
+  "type": "temple",
+  "name": "Shri Shanthinath Jain Shwetambar Mandir",
+  "lat": 12.930313,
+  "lon": 80.116194,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/354821962",
+  "type": "temple",
+  "name": "Thrisulanathar Temple",
+  "lat": 12.973523,
+  "lon": 80.165971,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/354834094",
+  "type": "temple",
+  "name": "Shree Aanandha Jothi Vinayagar Srinivasa Perumal Temple",
+  "lat": 12.940131,
+  "lon": 80.138378,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/354834251",
+  "type": "temple",
+  "name": "Shree Devi Nagambigai Amman Temple",
+  "lat": 12.93861,
+  "lon": 80.138639,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/355005849",
+  "type": "landmark",
+  "name": "Tambaram Sanatorium Manavalakalai Mandram (Temple of consciousness)",
+  "lat": 12.938128,
+  "lon": 80.134536,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/355920563",
+  "type": "petrol_pump",
+  "name": "Indian Oil",
+  "lat": 12.972344,
+  "lon": 80.13983,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/355954822",
+  "type": "hospital",
+  "name": "HomeoCare International Hospital",
+  "lat": 12.924879,
+  "lon": 80.112681,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/356239367",
+  "type": "petrol_pump",
+  "name": "Shell",
+  "lat": 12.954988,
+  "lon": 80.142933,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/364483211",
+  "type": "hospital",
+  "name": "Nirmal Eye Hospital",
+  "lat": 12.929765,
+  "lon": 80.116166,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/364507419",
+  "type": "temple",
+  "name": "Vinai Theertha Vinayagar Temple",
+  "lat": 12.925839,
+  "lon": 80.106943,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/369148292",
+  "type": "bus_stop",
+  "name": "Pallavaram Bus Stand",
+  "lat": 12.968906,
+  "lon": 80.149619,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/369893918",
+  "type": "school",
+  "name": "Srimathi Sundaravalli Memorial School",
+  "lat": 12.95655,
+  "lon": 80.133587,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/371357265",
+  "type": "landmark",
+  "name": "St. Francis Church",
+  "lat": 12.972371,
+  "lon": 80.146725,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/393946464",
+  "type": "school",
+  "name": "St. Sebastian Matriculation Higher Secondary School",
+  "lat": 12.972731,
+  "lon": 80.146537,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/393946466",
+  "type": "school",
+  "name": "St. Theresa Girls' Higher Secondary School",
+  "lat": 12.971896,
+  "lon": 80.145327,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/406908303",
+  "type": "landmark",
+  "name": "Church",
+  "lat": 12.992407,
+  "lon": 80.205938,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/540171893",
+  "type": "school",
+  "name": "MIT Chromepet - Annexure",
+  "lat": 12.941981,
+  "lon": 80.135924,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/547423626",
+  "type": "landmark",
+  "name": "The Pentecostal Mission Church",
+  "lat": 12.928891,
+  "lon": 80.112776,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/549105636",
+  "type": "petrol_pump",
+  "name": "Indian Oil",
+  "lat": 12.924837,
+  "lon": 80.11067,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/568600207",
+  "type": "temple",
+  "name": "Eswaran Koil",
+  "lat": 13.004544,
+  "lon": 80.203856,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/631591467",
+  "type": "school",
+  "name": "Instrumentation Engineering - New Block",
+  "lat": 12.947648,
+  "lon": 80.139056,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/631591470",
+  "type": "school",
+  "name": "Department of Electonics Engineering - New Block",
+  "lat": 12.948464,
+  "lon": 80.140389,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/634214729",
+  "type": "landmark",
+  "name": "CSI St John's Church",
+  "lat": 12.99105,
+  "lon": 80.191159,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/670974351",
+  "type": "school",
+  "name": "Kendriya Vidyalaya",
+  "lat": 12.991897,
+  "lon": 80.186198,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/819430325",
+  "type": "temple",
+  "name": "Hanumar Temple",
+  "lat": 12.943801,
+  "lon": 80.143359,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/819430701",
+  "type": "school",
+  "name": "Sri Chaitanya School",
+  "lat": 12.959405,
+  "lon": 80.145669,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/937769544",
+  "type": "petrol_pump",
+  "name": "Indian Oil",
+  "lat": 12.983049,
+  "lon": 80.190457,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/1019657132",
+  "type": "school",
+  "name": "Unnamed College",
+  "lat": 12.921299,
+  "lon": 80.122133,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "college"
+ },
+ {
+  "id": "way/1019657146",
+  "type": "school",
+  "name": "Quadrangle",
+  "lat": 12.921669,
+  "lon": 80.122126,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/1032599147",
+  "type": "bus_stop",
+  "name": "NGO Colony Bus Terminus",
+  "lat": 12.994369,
+  "lon": 80.206753,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/1032879046",
+  "type": "landmark",
+  "name": "Wesley English Church",
+  "lat": 13.007396,
+  "lon": 80.195776,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1032879047",
+  "type": "landmark",
+  "name": "St Patricks Church",
+  "lat": 13.008163,
+  "lon": 80.195357,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1032880162",
+  "type": "landmark",
+  "name": "Wesley Tamil Church",
+  "lat": 13.008201,
+  "lon": 80.199314,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1035172089",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 12.929704,
+  "lon": 80.111444,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1038741390",
+  "type": "landmark",
+  "name": "Guindy J3 Police station",
+  "lat": 13.009353,
+  "lon": 80.210692,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "way/1065784937",
+  "type": "landmark",
+  "name": "St. Stephen's English Church",
+  "lat": 12.977496,
+  "lon": 80.151332,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1065784938",
+  "type": "landmark",
+  "name": "St. Stephen's Tamil Church",
+  "lat": 12.972804,
+  "lon": 80.153137,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1080350743",
+  "type": "school",
+  "name": "Tagore College of Arts and Science",
+  "lat": 12.955355,
+  "lon": 80.136014,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/1080350745",
+  "type": "school",
+  "name": "SDNB Vaishnav College For Women",
+  "lat": 12.956241,
+  "lon": 80.14562,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/1080350749",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 12.963661,
+  "lon": 80.144604,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1131689104",
+  "type": "landmark",
+  "name": "Wesley Church",
+  "lat": 13.007263,
+  "lon": 80.219868,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1173910097",
+  "type": "bus_stop",
+  "name": "Tambaram",
+  "lat": 12.928162,
+  "lon": 80.11905,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/1193839071",
+  "type": "petrol_pump",
+  "name": "Nayara",
+  "lat": 12.958829,
+  "lon": 80.12898,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/1236481056",
+  "type": "junction",
+  "name": "Yodha Chowk",
+  "lat": 13.000282,
+  "lon": 80.190952,
+  "dataSource": "osm",
+  "osmTag": "tertiary"
+ },
+ {
+  "id": "way/1237255288",
+  "type": "landmark",
+  "name": "St. Thomas Mount Telegu Baptist Church",
+  "lat": 13.012793,
+  "lon": 80.199402,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1395450782",
+  "type": "landmark",
+  "name": "Bethel Telegu Baptist Church",
+  "lat": 13.014464,
+  "lon": 80.199152,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1529361825",
+  "type": "temple",
+  "name": "Shree Shirdi Saibaba Temple",
+  "lat": 12.933299,
+  "lon": 80.140672,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1529381789",
+  "type": "temple",
+  "name": "Sri Angala Parameshwari Amman Temple",
+  "lat": 12.93051,
+  "lon": 80.127366,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1530953798",
+  "type": "temple",
+  "name": "Shri Thiruvengadamudaiyan Perumal Temple",
+  "lat": 12.936493,
+  "lon": 80.141234,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1530953799",
+  "type": "temple",
+  "name": "Shree Varasiddhi Vinayagar Temple",
+  "lat": 12.935867,
+  "lon": 80.141275,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1531132888",
+  "type": "landmark",
+  "name": "T-13 Chitlapakkam Police Station",
+  "lat": 12.93954,
+  "lon": 80.138001,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "way/1536405671",
+  "type": "hospital",
+  "name": "Apollo Clinic",
+  "lat": 12.923572,
+  "lon": 80.125983,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "way/1537446413",
+  "type": "school",
+  "name": "Velammal Vidyalaya CBSE",
+  "lat": 12.934779,
+  "lon": 80.130606,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1541182154",
+  "type": "hospital",
+  "name": "Unnamed Hospital",
+  "lat": 12.941469,
+  "lon": 80.13033,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/1544017031",
+  "type": "school",
+  "name": "St. Britto's Academy Senior Secondary School",
+  "lat": 12.992962,
+  "lon": 80.210189,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/1544916625",
+  "type": "landmark",
+  "name": "டி-3 பல்லாவரம் காவல் நிலையம்",
+  "lat": 12.971566,
+  "lon": 80.148569,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "way/1545376185",
+  "type": "temple",
+  "name": "ஸ்ரீ சுந்தர மூர்த்தி விநாயகர் ஆலயம்",
+  "lat": 12.971222,
+  "lon": 80.146435,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1550260108",
+  "type": "landmark",
+  "name": "CSI Church of Jesus",
+  "lat": 12.927553,
+  "lon": 80.117746,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "relation/5419955",
+  "type": "hospital",
+  "name": "Hindu Mission Hospital",
+  "lat": 12.923937,
+  "lon": 80.113807,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ }
+]

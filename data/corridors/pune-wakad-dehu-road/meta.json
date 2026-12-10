@@ -1,0 +1,24 @@
+{
+  "id": "pune-wakad-dehu-road",
+  "name": "Wakad–Dehu Road",
+  "city": "Pune",
+  "aliases": [
+    "wakad",
+    "dehu road",
+    "old mumbai highway",
+    "ravet"
+  ],
+  "source": "osm",
+  "verified": false,
+  "generatedAt": "2026-12-06T17:41:59.318Z",
+  "from": {
+    "lat": 18.598,
+    "lon": 73.762,
+    "label": "Wakad"
+  },
+  "to": {
+    "lat": 18.682,
+    "lon": 73.733,
+    "label": "Dehu Road"
+  }
+}

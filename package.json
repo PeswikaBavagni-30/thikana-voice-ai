@@ -1,0 +1,29 @@
+{
+  "name": "thikana",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Thikana — Voice-first emergency landmark dispatch prototype",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "dev": "node --env-file-if-exists=.env --watch server/index.js",
+    "build": "cd client && npm run build",
+    "fetch-data": "node scripts/fetch_osm.js 17.17,78.29,17.35,78.47 \"Dr.Manmohan Singh Flyover\"",
+    "make-sample": "node scripts/make_sample.js",
+    "test": "node --test --import ./tests/setup.mjs tests/*.test.js",
+    "eval": "node scripts/eval.mjs --fail",
+    "loadtest": "node scripts/loadtest.mjs",
+    "fetch-gazetteer": "node scripts/fetch-gazetteer.mjs",
+    "simulate-call": "node scripts/simulate-call.mjs",
+    "seed-cities": "node scripts/seed-cities.mjs",
+    "eval:audio": "node scripts/eval-audio.mjs",
+    "phone": "node scripts/phone.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "e2e": "npm run build && playwright test",
+    "make-fleet": "node scripts/make-fleet.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "socket.io-client": "^4.8.4"
+  }
+}

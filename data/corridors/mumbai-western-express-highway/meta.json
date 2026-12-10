@@ -1,0 +1,25 @@
+{
+  "id": "mumbai-western-express-highway",
+  "name": "Western Express Highway",
+  "city": "Mumbai",
+  "aliases": [
+    "western express highway",
+    "weh",
+    "andheri",
+    "borivali",
+    "dahisar"
+  ],
+  "source": "osm",
+  "verified": false,
+  "generatedAt": "2026-12-06T17:37:00.998Z",
+  "from": {
+    "lat": 19.055,
+    "lon": 72.841,
+    "label": "Bandra"
+  },
+  "to": {
+    "lat": 19.256,
+    "lon": 72.867,
+    "label": "Dahisar"
+  }
+}

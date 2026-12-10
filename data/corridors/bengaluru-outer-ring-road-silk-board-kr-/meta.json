@@ -1,0 +1,24 @@
+{
+  "id": "bengaluru-outer-ring-road-silk-board-kr-",
+  "name": "Outer Ring Road Silk Board–KR Puram",
+  "city": "Bengaluru",
+  "aliases": [
+    "orr bengaluru",
+    "marathahalli",
+    "bellandur",
+    "kr puram"
+  ],
+  "source": "osm",
+  "verified": false,
+  "generatedAt": "2026-12-06T17:34:41.485Z",
+  "from": {
+    "lat": 12.9172,
+    "lon": 77.6229,
+    "label": "Silk Board"
+  },
+  "to": {
+    "lat": 13.005,
+    "lon": 77.695,
+    "label": "KR Puram"
+  }
+}

@@ -1,0 +1,1504 @@
+[
+ {
+  "id": "node/307055926",
+  "type": "junction",
+  "name": "Uppal 'X' Roads",
+  "lat": 17.40179,
+  "lon": 78.560262,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/1974699692",
+  "type": "landmark",
+  "name": "Ghatkesar",
+  "lat": 17.452856,
+  "lon": 78.678298,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/2199688101",
+  "type": "junction",
+  "name": "Ghatkesar",
+  "lat": 17.442278,
+  "lon": 78.668827,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/2285774769",
+  "type": "landmark",
+  "name": "Uppal Police Station",
+  "lat": 17.402203,
+  "lon": 78.560227,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/2302218685",
+  "type": "junction",
+  "name": "Uppal 'X' Roads",
+  "lat": 17.401546,
+  "lon": 78.560195,
+  "dataSource": "osm"
+ },
+ {
+  "id": "node/2431945262",
+  "type": "petrol_pump",
+  "name": "Shell",
+  "lat": 17.410093,
+  "lon": 78.550941,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/2584772012",
+  "type": "bus_stop",
+  "name": "Uppal 'X' Roads",
+  "lat": 17.400772,
+  "lon": 78.560495,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/2585284355",
+  "type": "bus_stop",
+  "name": "Uppal",
+  "lat": 17.401655,
+  "lon": 78.568814,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/2585317337",
+  "type": "bus_stop",
+  "name": "Uppal 'X' Road",
+  "lat": 17.401698,
+  "lon": 78.56019,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/2585318421",
+  "type": "bus_stop",
+  "name": "Uppal Circle",
+  "lat": 17.401322,
+  "lon": 78.559664,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/2912526828",
+  "type": "bus_stop",
+  "name": "Uppal Ring Road",
+  "lat": 17.402507,
+  "lon": 78.559471,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/3200948740",
+  "type": "petrol_pump",
+  "name": "Bharat Petroleum",
+  "lat": 17.394086,
+  "lon": 78.559408,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/3318241758",
+  "type": "temple",
+  "name": "Kumaramma gudi",
+  "lat": 17.410053,
+  "lon": 78.574036,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/3523097904",
+  "type": "hospital",
+  "name": "Urban Primary Health Centre, Gunti Jangaiah Nagar, Hayathnagar",
+  "lat": 17.399913,
+  "lon": 78.563237,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/3619642905",
+  "type": "landmark",
+  "name": "مسجد کیشوری بیگم صاحبہ",
+  "lat": 17.41026,
+  "lon": 78.556709,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/3628597801",
+  "type": "landmark",
+  "name": "مسجد ایک مینار",
+  "lat": 17.408351,
+  "lon": 78.552841,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/3628968549",
+  "type": "hospital",
+  "name": "NGRI Dispensary",
+  "lat": 17.411111,
+  "lon": 78.552226,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/3753055175",
+  "type": "junction",
+  "name": "Ghatkesar",
+  "lat": 17.444106,
+  "lon": 78.668373,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/3806982401",
+  "type": "junction",
+  "name": "Uppal 'X' Roads",
+  "lat": 17.401293,
+  "lon": 78.560085,
+  "dataSource": "osm",
+  "osmTag": "motorway_junction"
+ },
+ {
+  "id": "node/4142876297",
+  "type": "school",
+  "name": "sits",
+  "lat": 17.408722,
+  "lon": 78.636753,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/4382893291",
+  "type": "bus_stop",
+  "name": "Boduppal NTR Statue;NTR Statue",
+  "lat": 17.412183,
+  "lon": 78.585617,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4427688100",
+  "type": "bus_stop",
+  "name": "Uppal to secundrabad bustop",
+  "lat": 17.402016,
+  "lon": 78.559725,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/4923787033",
+  "type": "temple",
+  "name": "Shiva Temple",
+  "lat": 17.402643,
+  "lon": 78.596655,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/5432858082",
+  "type": "bus_stop",
+  "name": "Uppal 'X' Road Bus Stop",
+  "lat": 17.401622,
+  "lon": 78.559684,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/5538998266",
+  "type": "hospital",
+  "name": "Spark Hospitals",
+  "lat": 17.402749,
+  "lon": 78.582654,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/5539039096",
+  "type": "hospital",
+  "name": "Surya Hospital, Hyderabad",
+  "lat": 17.405751,
+  "lon": 78.58717,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/5539286336",
+  "type": "temple",
+  "name": "Sri Sai Baba Temple",
+  "lat": 17.401626,
+  "lon": 78.606934,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/5541528885",
+  "type": "school",
+  "name": "SR Junior College",
+  "lat": 17.405832,
+  "lon": 78.586679,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/5541528886",
+  "type": "school",
+  "name": "Sri Chaitanya High School",
+  "lat": 17.405635,
+  "lon": 78.586656,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/5541532416",
+  "type": "school",
+  "name": "Bachpan High School",
+  "lat": 17.403613,
+  "lon": 78.606472,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/5541577053",
+  "type": "landmark",
+  "name": "Medipally Police Station",
+  "lat": 17.407588,
+  "lon": 78.601109,
+  "dataSource": "osm",
+  "osmTag": "police"
+ },
+ {
+  "id": "node/5547084260",
+  "type": "petrol_pump",
+  "name": "Indian Oil Petrol Bunk",
+  "lat": 17.401266,
+  "lon": 78.569163,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/5547446141",
+  "type": "school",
+  "name": "Peerzadiguda Government High School",
+  "lat": 17.393664,
+  "lon": 78.594494,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/5547446143",
+  "type": "school",
+  "name": "Sri Chaitanya Residential College",
+  "lat": 17.395655,
+  "lon": 78.58984,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/5547446144",
+  "type": "school",
+  "name": "Global Indian International School",
+  "lat": 17.396565,
+  "lon": 78.587477,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/5547446145",
+  "type": "petrol_pump",
+  "name": "Bharath Petrol",
+  "lat": 17.396915,
+  "lon": 78.588528,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/5608402071",
+  "type": "hospital",
+  "name": "APEX HOSPITAL",
+  "lat": 17.408074,
+  "lon": 78.598812,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6263529087",
+  "type": "temple",
+  "name": "Shiva Temple",
+  "lat": 17.409867,
+  "lon": 78.559008,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/6263632385",
+  "type": "temple",
+  "name": "Temple",
+  "lat": 17.409391,
+  "lon": 78.557121,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/6370651488",
+  "type": "school",
+  "name": "C.V.S.R COLLEGE OF ENGINEERING",
+  "lat": 17.420484,
+  "lon": 78.657009,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/6447168562",
+  "type": "landmark",
+  "name": "Nagole",
+  "lat": 17.390768,
+  "lon": 78.558822,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/6485458540",
+  "type": "hospital",
+  "name": "Aditya Hospital, Uppal",
+  "lat": 17.401722,
+  "lon": 78.575656,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6486957243",
+  "type": "hospital",
+  "name": "Ankura Hospital, Boduppal",
+  "lat": 17.40289,
+  "lon": 78.5829,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6488483046",
+  "type": "hospital",
+  "name": "Krishna Multi Speciality Hospital",
+  "lat": 17.397343,
+  "lon": 78.560343,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6489835094",
+  "type": "hospital",
+  "name": "Sathya Hospital",
+  "lat": 17.401288,
+  "lon": 78.564838,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6503660417",
+  "type": "hospital",
+  "name": "Ammaji Childrens Hospital",
+  "lat": 17.400249,
+  "lon": 78.566541,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6505167632",
+  "type": "hospital",
+  "name": "Shiva Sai Hospital",
+  "lat": 17.400472,
+  "lon": 78.566655,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6518297217",
+  "type": "hospital",
+  "name": "AVI Clinic",
+  "lat": 17.409014,
+  "lon": 78.586413,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6546959139",
+  "type": "hospital",
+  "name": "Primary Health Centre, Narapally",
+  "lat": 17.420907,
+  "lon": 78.628375,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6547969014",
+  "type": "hospital",
+  "name": "Primary Health Centre, Uppal (Urban)",
+  "lat": 17.402003,
+  "lon": 78.560759,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6549439100",
+  "type": "hospital",
+  "name": "SUMITHRA HOSPITALS",
+  "lat": 17.396024,
+  "lon": 78.559704,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6811749054",
+  "type": "hospital",
+  "name": "Vajra Hospitals",
+  "lat": 17.417667,
+  "lon": 78.632292,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6811749106",
+  "type": "hospital",
+  "name": "CGHS Dispensary No.XIII,Tarnaka",
+  "lat": 17.402107,
+  "lon": 78.558334,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6811749148",
+  "type": "hospital",
+  "name": "Lakshmi Priya Nursing",
+  "lat": 17.40283,
+  "lon": 78.574145,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6811749151",
+  "type": "hospital",
+  "name": "SKIMS Hospital",
+  "lat": 17.402344,
+  "lon": 78.567016,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/6811749154",
+  "type": "hospital",
+  "name": "Satya Dental Clinic & Implant Centre",
+  "lat": 17.409827,
+  "lon": 78.60348,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6811749185",
+  "type": "hospital",
+  "name": "Raghupathi Reddy Hospital",
+  "lat": 17.400402,
+  "lon": 78.565664,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/6847914886",
+  "type": "temple",
+  "name": "Mallmaisamma Temple",
+  "lat": 17.402875,
+  "lon": 78.566905,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/7052069749",
+  "type": "landmark",
+  "name": "Uppal",
+  "lat": 17.400161,
+  "lon": 78.560183,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/7052069752",
+  "type": "landmark",
+  "name": "Stadium",
+  "lat": 17.4074,
+  "lon": 78.554253,
+  "dataSource": "osm",
+  "osmTag": "station"
+ },
+ {
+  "id": "node/7244066380",
+  "type": "school",
+  "name": "admin block",
+  "lat": 17.455255,
+  "lon": 78.666539,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/7244133386",
+  "type": "school",
+  "name": "central library",
+  "lat": 17.456611,
+  "lon": 78.666805,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "node/8110908667",
+  "type": "petrol_pump",
+  "name": "Indian Oil",
+  "lat": 17.401886,
+  "lon": 78.571588,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "node/8111129868",
+  "type": "school",
+  "name": "PRM memorial school",
+  "lat": 17.413601,
+  "lon": 78.570949,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/8111142847",
+  "type": "bus_stop",
+  "name": "Balaji hills colony bustop",
+  "lat": 17.414842,
+  "lon": 78.571084,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/8111160728",
+  "type": "bus_stop",
+  "name": "uppal - kushaiguda",
+  "lat": 17.401943,
+  "lon": 78.560849,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/8111166889",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 17.40149,
+  "lon": 78.565206,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/8111166890",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 17.40137,
+  "lon": 78.562537,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/8233040768",
+  "type": "school",
+  "name": "St. Gabriels High School",
+  "lat": 17.412732,
+  "lon": 78.560368,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "node/8233121622",
+  "type": "temple",
+  "name": "Sri Kanakadurga Temple",
+  "lat": 17.408327,
+  "lon": 78.558997,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/8386754559",
+  "type": "bus_stop",
+  "name": "Boduppal bustop",
+  "lat": 17.404735,
+  "lon": 78.586503,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/8386754560",
+  "type": "bus_stop",
+  "name": "Boduppal bustop",
+  "lat": 17.404518,
+  "lon": 78.586592,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/8386754561",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 17.401387,
+  "lon": 78.571464,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/8386760066",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 17.409297,
+  "lon": 78.586389,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "node/8759230773",
+  "type": "hospital",
+  "name": "Tapadia Diagnostics Centre",
+  "lat": 17.401247,
+  "lon": 78.563662,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/8760959031",
+  "type": "hospital",
+  "name": "Save Hospitals",
+  "lat": 17.405837,
+  "lon": 78.587539,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/8763259938",
+  "type": "hospital",
+  "name": "Centre for DNA Fingerprinting and Diagnostics",
+  "lat": 17.3931,
+  "lon": 78.557539,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/8763326578",
+  "type": "hospital",
+  "name": "Shri Wazra Multi Speciality Hospitals",
+  "lat": 17.436585,
+  "lon": 78.664345,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/8763598296",
+  "type": "hospital",
+  "name": "Shree Healthcare Multi Specialty Hospital",
+  "lat": 17.400987,
+  "lon": 78.579468,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/9034953268",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 17.40929,
+  "lon": 78.553637,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "node/9870554869",
+  "type": "hospital",
+  "name": "Vijaya Diagnostics Center",
+  "lat": 17.411302,
+  "lon": 78.585993,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/11373181969",
+  "type": "bus_stop",
+  "name": "RTC Colony",
+  "lat": 17.419948,
+  "lon": 78.606815,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11373181970",
+  "type": "bus_stop",
+  "name": "Chengicherla IDA Entrance",
+  "lat": 17.411435,
+  "lon": 78.60705,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11373182069",
+  "type": "bus_stop",
+  "name": "Chengicherla Depot Bus Stop",
+  "lat": 17.422751,
+  "lon": 78.606089,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11373182169",
+  "type": "bus_stop",
+  "name": "Peerzadiguda Road Bus Stop",
+  "lat": 17.401358,
+  "lon": 78.58157,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11373182269",
+  "type": "bus_stop",
+  "name": "Uppal Depot Bus Stop",
+  "lat": 17.40535,
+  "lon": 78.588911,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11502921958",
+  "type": "hospital",
+  "name": "Dr.Shyam's Spine Ortho & Neuro Polyclinic's",
+  "lat": 17.411311,
+  "lon": 78.564503,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/11531549769",
+  "type": "bus_stop",
+  "name": "Chengicherla Bus Depot road",
+  "lat": 17.422774,
+  "lon": 78.606102,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11595483069",
+  "type": "bus_stop",
+  "name": "Chengicherla Road Bus Stop",
+  "lat": 17.411448,
+  "lon": 78.607052,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/11878121269",
+  "type": "landmark",
+  "name": "Shri Saibaba Temple",
+  "lat": 17.397446,
+  "lon": 78.566963,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/11932491777",
+  "type": "hospital",
+  "name": "Community Health Centre, Ghatkesar",
+  "lat": 17.450237,
+  "lon": 78.683009,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "node/11936728726",
+  "type": "hospital",
+  "name": "Primary Health Centre Uppal",
+  "lat": 17.402477,
+  "lon": 78.561247,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/11938626927",
+  "type": "hospital",
+  "name": "Urban Primary Health Centre, Peerjadiguda",
+  "lat": 17.407875,
+  "lon": 78.602267,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/11939197133",
+  "type": "hospital",
+  "name": "Urban Primary Health Centre, Subahs Nagar",
+  "lat": 17.413902,
+  "lon": 78.585654,
+  "dataSource": "osm",
+  "osmTag": "clinic"
+ },
+ {
+  "id": "node/13479577601",
+  "type": "landmark",
+  "name": "Sai Baba Temple",
+  "lat": 17.414851,
+  "lon": 78.64479,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "node/14062595399",
+  "type": "bus_stop",
+  "name": "Unnamed Bus Stop",
+  "lat": 17.401294,
+  "lon": 78.565436,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "node/14202531408",
+  "type": "bus_stop",
+  "name": "uppal bus stop",
+  "lat": 17.40162,
+  "lon": 78.562047,
+  "dataSource": "osm",
+  "osmTag": "bus_stop"
+ },
+ {
+  "id": "way/253058009",
+  "type": "petrol_pump",
+  "name": "Unnamed Petrol Pump",
+  "lat": 17.452609,
+  "lon": 78.687258,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/253180591",
+  "type": "petrol_pump",
+  "name": "Bharat Petrol Bunk",
+  "lat": 17.390991,
+  "lon": 78.558344,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/253461130",
+  "type": "petrol_pump",
+  "name": "Bharath Petroleum",
+  "lat": 17.402119,
+  "lon": 78.573731,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/253463264",
+  "type": "temple",
+  "name": "Mahankali Temple",
+  "lat": 17.401694,
+  "lon": 78.562964,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/253465843",
+  "type": "hospital",
+  "name": "Shreeda Children's Hospital",
+  "lat": 17.401095,
+  "lon": 78.570837,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/253465931",
+  "type": "school",
+  "name": "Government Primary School",
+  "lat": 17.4011,
+  "lon": 78.571159,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/253467398",
+  "type": "temple",
+  "name": "Sri Katta Maisamma Temple",
+  "lat": 17.40124,
+  "lon": 78.579471,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/253467399",
+  "type": "temple",
+  "name": "Sai Baba Temple",
+  "lat": 17.400714,
+  "lon": 78.58029,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/253467402",
+  "type": "hospital",
+  "name": "Anitha Nursing Home",
+  "lat": 17.405868,
+  "lon": 78.591445,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/253676207",
+  "type": "petrol_pump",
+  "name": "Medipally Indian Oil Petrol Bunk",
+  "lat": 17.411912,
+  "lon": 78.609019,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/259506395",
+  "type": "temple",
+  "name": "Balaji Temple",
+  "lat": 17.410672,
+  "lon": 78.571187,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/259507812",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 17.402869,
+  "lon": 78.564438,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/259507813",
+  "type": "temple",
+  "name": "Sri Ram Temple",
+  "lat": 17.401938,
+  "lon": 78.565072,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/259510771",
+  "type": "school",
+  "name": "government school",
+  "lat": 17.403298,
+  "lon": 78.570317,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/287681720",
+  "type": "school",
+  "name": "Kendriya Vidyalaya No. 1",
+  "lat": 17.400316,
+  "lon": 78.559167,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/356457154",
+  "type": "temple",
+  "name": "Sri Sri Sri Kanakadurga Temple",
+  "lat": 17.413156,
+  "lon": 78.558174,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/356497727",
+  "type": "temple",
+  "name": "Ayyappa temple",
+  "lat": 17.413809,
+  "lon": 78.573603,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/356519158",
+  "type": "school",
+  "name": "Gyan Jyothi College of Pharmacy",
+  "lat": 17.400665,
+  "lon": 78.595357,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/356536951",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 17.412682,
+  "lon": 78.561235,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/357080847",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 17.414262,
+  "lon": 78.579239,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/357110096",
+  "type": "temple",
+  "name": "Temple",
+  "lat": 17.412267,
+  "lon": 78.581316,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/357160491",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 17.411141,
+  "lon": 78.584333,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/357384729",
+  "type": "temple",
+  "name": "Uppalama Temple",
+  "lat": 17.397741,
+  "lon": 78.565986,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/357461295",
+  "type": "temple",
+  "name": "Pochamma Temple",
+  "lat": 17.398778,
+  "lon": 78.575389,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/357647872",
+  "type": "temple",
+  "name": "Uppalamma Temple",
+  "lat": 17.404309,
+  "lon": 78.560569,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/357648420",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 17.404618,
+  "lon": 78.56102,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/357703214",
+  "type": "landmark",
+  "name": "Hanuman Temple",
+  "lat": 17.402617,
+  "lon": 78.562228,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/357762823",
+  "type": "landmark",
+  "name": "Uppal Two Minar Muslim Mosque",
+  "lat": 17.401755,
+  "lon": 78.56614,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/443448201",
+  "type": "junction",
+  "name": "Bod Uppal T Junction",
+  "lat": 17.404742,
+  "lon": 78.587034,
+  "dataSource": "osm"
+ },
+ {
+  "id": "way/514460860",
+  "type": "temple",
+  "name": "Hanuman Temple",
+  "lat": 17.412112,
+  "lon": 78.584643,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/560039187",
+  "type": "school",
+  "name": "Anurag University",
+  "lat": 17.41931,
+  "lon": 78.65654,
+  "dataSource": "osm",
+  "osmTag": "university"
+ },
+ {
+  "id": "way/576964701",
+  "type": "school",
+  "name": "SFS High School",
+  "lat": 17.399042,
+  "lon": 78.604717,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/576987414",
+  "type": "petrol_pump",
+  "name": "HP Uppal Fuel Station",
+  "lat": 17.401539,
+  "lon": 78.576607,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/576990340",
+  "type": "landmark",
+  "name": "Big Bazar",
+  "lat": 17.402483,
+  "lon": 78.583727,
+  "dataSource": "osm",
+  "osmTag": "marketplace"
+ },
+ {
+  "id": "way/577891954",
+  "type": "petrol_pump",
+  "name": "HP",
+  "lat": 17.404058,
+  "lon": 78.584398,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/577911305",
+  "type": "petrol_pump",
+  "name": "Bharath Petrol",
+  "lat": 17.400976,
+  "lon": 78.580039,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/608308376",
+  "type": "hospital",
+  "name": "Primary Healthcare Center",
+  "lat": 17.412391,
+  "lon": 78.583853,
+  "dataSource": "osm",
+  "osmTag": "hospital"
+ },
+ {
+  "id": "way/608839458",
+  "type": "temple",
+  "name": "SAI BABA TEMPLE",
+  "lat": 17.40935,
+  "lon": 78.593603,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/694269435",
+  "type": "school",
+  "name": "Pallavi Model School Boduppal Campus",
+  "lat": 17.416094,
+  "lon": 78.590366,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/694270499",
+  "type": "temple",
+  "name": "Sri Krishna Temple",
+  "lat": 17.41649,
+  "lon": 78.588752,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/694270969",
+  "type": "temple",
+  "name": "Hanuman Temple Maruthi Nagar",
+  "lat": 17.419565,
+  "lon": 78.589623,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/694289781",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 17.409615,
+  "lon": 78.582703,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/700205874",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 17.415836,
+  "lon": 78.583951,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/706102389",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 17.41442,
+  "lon": 78.564928,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/706102390",
+  "type": "temple",
+  "name": "Maisamma Temple",
+  "lat": 17.412276,
+  "lon": 78.563862,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/738489396",
+  "type": "school",
+  "name": "Princeton Institute of Engineering & Technology For Women",
+  "lat": 17.420782,
+  "lon": 78.642833,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/740695876",
+  "type": "temple",
+  "name": "Shivalayam",
+  "lat": 17.400958,
+  "lon": 78.558091,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/842636938",
+  "type": "bus_stop",
+  "name": "Uppal X Road Bus Stop ( Towards Nagole )",
+  "lat": 17.401018,
+  "lon": 78.560541,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/842636939",
+  "type": "bus_stop",
+  "name": "Uppal _ Nagole Bus Stop",
+  "lat": 17.400856,
+  "lon": 78.560498,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/863331630",
+  "type": "petrol_pump",
+  "name": "HP",
+  "lat": 17.396308,
+  "lon": 78.589621,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/874589689",
+  "type": "school",
+  "name": "Unnamed School",
+  "lat": 17.399874,
+  "lon": 78.559172,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "school"
+ },
+ {
+  "id": "way/874591655",
+  "type": "school",
+  "name": "Little Flower Junior College",
+  "lat": 17.404419,
+  "lon": 78.557383,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/874988548",
+  "type": "school",
+  "name": "Kendriya Vidyalaya No. 2",
+  "lat": 17.404103,
+  "lon": 78.559461,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/881189203",
+  "type": "temple",
+  "name": "Sri Venkateshwara Swamy Temple",
+  "lat": 17.410134,
+  "lon": 78.573121,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/881191665",
+  "type": "school",
+  "name": "St. Mark's High School",
+  "lat": 17.405943,
+  "lon": 78.558025,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/881192328",
+  "type": "school",
+  "name": "Srinivasa Digi School",
+  "lat": 17.406447,
+  "lon": 78.562547,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "way/881201085",
+  "type": "temple",
+  "name": "Unnamed Hindu Temple",
+  "lat": 17.408182,
+  "lon": 78.560748,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/881243582",
+  "type": "petrol_pump",
+  "name": "HP",
+  "lat": 17.418955,
+  "lon": 78.634986,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/886479819",
+  "type": "school",
+  "name": "Sreenidhi Institute of Science and Technology",
+  "lat": 17.455854,
+  "lon": 78.666674,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "way/911440039",
+  "type": "temple",
+  "name": "Hanuman Temple",
+  "lat": 17.414005,
+  "lon": 78.59157,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/948407826",
+  "type": "petrol_pump",
+  "name": "Essar Filling Station",
+  "lat": 17.409089,
+  "lon": 78.564492,
+  "dataSource": "osm",
+  "osmTag": "fuel"
+ },
+ {
+  "id": "way/983103395",
+  "type": "temple",
+  "name": "Hanuman Temple",
+  "lat": 17.411712,
+  "lon": 78.549909,
+  "dataSource": "osm",
+  "osmTag": "place_of_worship"
+ },
+ {
+  "id": "way/1124070137",
+  "type": "school",
+  "name": "Unnamed College",
+  "lat": 17.393874,
+  "lon": 78.555888,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "college"
+ },
+ {
+  "id": "way/1163289546",
+  "type": "bus_stop",
+  "name": "Metro Bus Station  Uppal",
+  "lat": 17.390054,
+  "lon": 78.559245,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "way/1207148674",
+  "type": "bus_stop",
+  "name": "Uppal Bus Station",
+  "lat": 17.401797,
+  "lon": 78.56849,
+  "dataSource": "osm",
+  "osmTag": "bus_station"
+ },
+ {
+  "id": "relation/8402444",
+  "type": "school",
+  "name": "Narayana High School Boduppal",
+  "lat": 17.41556,
+  "lon": 78.590283,
+  "dataSource": "osm",
+  "osmTag": "school"
+ },
+ {
+  "id": "relation/8412049",
+  "type": "school",
+  "name": "Siddhartha Institute of Technology & Sciences(SITS)",
+  "lat": 17.410457,
+  "lon": 78.63792,
+  "dataSource": "osm",
+  "osmTag": "college"
+ },
+ {
+  "id": "relation/8412051",
+  "type": "school",
+  "name": "Unnamed College",
+  "lat": 17.409789,
+  "lon": 78.639149,
+  "dataSource": "osm",
+  "nameIsFallback": true,
+  "osmTag": "college"
+ }
+]

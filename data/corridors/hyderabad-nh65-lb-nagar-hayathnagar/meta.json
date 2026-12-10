@@ -1,0 +1,24 @@
+{
+  "id": "hyderabad-nh65-lb-nagar-hayathnagar",
+  "name": "NH65 LB Nagar–Hayathnagar",
+  "city": "Hyderabad",
+  "aliases": [
+    "nh65",
+    "nh 65",
+    "lb nagar",
+    "hayathnagar"
+  ],
+  "source": "osm",
+  "verified": true,
+  "generatedAt": "2026-12-06T17:31:00.887Z",
+  "from": {
+    "lat": 17.3457,
+    "lon": 78.5522,
+    "label": "LB Nagar"
+  },
+  "to": {
+    "lat": 17.329,
+    "lon": 78.604,
+    "label": "Hayathnagar"
+  }
+}

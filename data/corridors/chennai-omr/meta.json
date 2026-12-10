@@ -1,0 +1,24 @@
+{
+  "id": "chennai-omr",
+  "name": "OMR",
+  "city": "Chennai",
+  "aliases": [
+    "omr",
+    "old mahabalipuram road",
+    "it corridor",
+    "sholinganallur"
+  ],
+  "source": "osm",
+  "verified": false,
+  "generatedAt": "2026-12-06T17:36:00.965Z",
+  "from": {
+    "lat": 13.006,
+    "lon": 80.247,
+    "label": "Madhya Kailash"
+  },
+  "to": {
+    "lat": 12.827,
+    "lon": 80.219,
+    "label": "Siruseri"
+  }
+}

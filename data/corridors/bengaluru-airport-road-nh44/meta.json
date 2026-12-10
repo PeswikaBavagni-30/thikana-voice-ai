@@ -1,0 +1,25 @@
+{
+  "id": "bengaluru-airport-road-nh44",
+  "name": "Airport Road NH44",
+  "city": "Bengaluru",
+  "aliases": [
+    "bellary road",
+    "airport road bengaluru",
+    "hebbal",
+    "yelahanka",
+    "kia"
+  ],
+  "source": "osm",
+  "verified": false,
+  "generatedAt": "2026-12-06T17:32:40.377Z",
+  "from": {
+    "lat": 13.0358,
+    "lon": 77.597,
+    "label": "Hebbal"
+  },
+  "to": {
+    "lat": 13.1986,
+    "lon": 77.7066,
+    "label": "Kempegowda Airport"
+  }
+}
