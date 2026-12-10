@@ -100,8 +100,8 @@ async function bootstrapApp() {
         <details class="more-menu">
           <summary class="tab">More ▾</summary>
           <div class="more-pop">
-            <button id="phone-mic-btn" class="more-item" type="button" hidden>Phone mic</button>
-            <button id="caller-qr-btn" class="more-item" type="button">Caller QR</button>
+            <button id="phone-mic-btn" class="more-item" type="button" title="Speak on your phone; the words appear here">Phone mic</button>
+            <button id="caller-qr-btn" class="more-item" type="button" hidden>Caller QR</button>
             <button id="demo-btn" type="button" class="more-item" hidden>Demo controls</button>
             <a class="more-item" href="/analytics" target="_blank" rel="noopener" hidden>Analytics ↗</a>
             <a class="more-item" href="/erss" target="_blank" rel="noopener" hidden>112 receiver (mock) ↗</a>
