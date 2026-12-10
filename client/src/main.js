@@ -63,9 +63,7 @@ async function bootstrapApp() {
     return;
   }
   if (window.location.pathname.startsWith('/driver')) {
-    const { units = [] } = await fetch('/api/units').then((r) => r.json()).catch(() => ({}));
-    const user = await ensureLogin({ role: 'driver', units, title: 'Thikana Driver' });
-    renderDriverDashboard(root, { user });
+    renderDriverDashboard(root, { user: null });
     return;
   }
   if (window.location.pathname === '/' && urlParams.get('driver') !== '1') {
