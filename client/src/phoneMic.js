@@ -236,8 +236,7 @@ export function renderPhoneMic(root) {
       // Handled by the phone's own 8-step conversational flow; ignore server-pushed interruptions.
     });
       setState(awaiting ? 'Thikana is asking you…' : 'Thikana', 'ok');
-      voice.speak(m.text, { lang: m.lang || lang, onEnd: () => { if (awaiting) listen(); } });
-    });
+
   }
 
   $('#pm-btn').addEventListener('click', () => {
