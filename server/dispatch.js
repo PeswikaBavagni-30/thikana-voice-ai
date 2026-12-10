@@ -138,9 +138,12 @@ function verifiedConsoleDestination(d, dataset) {
     .find((lm) => String(lm.id) === id) || getPlace(id);
   if (!known) return null;
   const radius = Number(d.radiusMeters);
+  // Coordinates always come from the server; the label may be the caller's own words
+  // ("Electronic City Toll Plaza") instead of the raw map label.
+  const label = String(d.label || '').replace(/[<>]/g, '').trim().slice(0, 120);
   return cleanDestination({
     id: known.id,
-    name: known.name,
+    name: label || known.name,
     type: known.type,
     lat: known.lat,
     lon: known.lon,

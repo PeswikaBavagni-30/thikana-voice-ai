@@ -293,6 +293,7 @@ async function bootstrapApp() {
         const rows = [
           ['Landmark', activeCand.name],
           ['Road', activeCand.roadName || state.dataset?.road?.name],
+          ['Map label', activeCand.osmName && activeCand.osmName !== activeCand.name ? activeCand.osmName : null],
           ['Direction', dir],
           ['Coordinates', `${activeCand.lat.toFixed(5)}, ${activeCand.lon.toFixed(5)}`],
           ['Uncertainty', activeCand.radiusMeters ? `±${activeCand.radiusMeters} m` : null],
@@ -532,6 +533,16 @@ async function bootstrapApp() {
     }
     await applyRoute(resolved.route);
     state.candidates = resolved.candidates || [];
+    // Show the place by the name the caller used ("Electronic City Toll Plaza"), not the raw
+    // map label ("Elevated Section/ Electronic City"). The map label stays as osmName.
+    {
+      const said = resolved.route?.placeQuery;
+      const top = state.candidates[0];
+      if (said && top && top.relevanceClass === 'geocoded' && !top.osmName) {
+        const nice = said.replace(/^(the|a)\s+/i, '').replace(/\b\p{L}/gu, (c) => c.toUpperCase());
+        state.candidates = [{ ...top, osmName: top.name, name: nice }, ...state.candidates.slice(1)];
+      }
+    }
     state.callerPlace = resolved.callerPlace || null;
     state.placeQuery = resolved.route?.placeQuery || null;
     renderConvoLog();
@@ -1225,7 +1236,7 @@ async function bootstrapApp() {
           unitId,
           // Phone calls: the server uses its own confirmed record for this call.
           callId: state.activeCallStatus === 'dispatcher_confirmed' ? state.activeCallId : null,
-          destination: activeCand,
+          destination: activeCand.osmName ? { ...activeCand, label: activeCand.name } : activeCand,
           directions,
           urgent: Boolean(state.parsed?.urgent),
         }),
