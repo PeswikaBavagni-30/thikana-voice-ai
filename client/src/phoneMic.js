@@ -29,7 +29,7 @@ async function cleanReadback(notes, lang) {
   const nice = (w) => (w ? w.replace(/\b\p{L}/gu, (c) => c.toUpperCase()) : w);
   return buildReadback({
     you: r?.callerPlace?.name ? { kind: 'at', name: r.callerPlace.query || r.callerPlace.name } : null,
-    place: /^(the|a)\s/i.test(place) ? place : `the ${place}`,
+    place: lang !== 'en-IN' || /^(the|a)\s/i.test(place) ? place : `the ${place}`,
     road: top?.roadName || r?.route?.corridor?.road?.name || r?.route?.corridor?.name || null,
     opposite,
     towards: nice(dir),

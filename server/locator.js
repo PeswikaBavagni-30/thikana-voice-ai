@@ -98,9 +98,18 @@ export async function locate({ text = '', lang = 'hi-IN', parsed = null, answers
   const places = placeQuery ? await geocode(placeQuery, { focus }) : [];
   const callerPlace = callerHit ? { ...placeCandidate(callerHit), role: 'caller_position', query: callerQuery } : null;
 
-  const detected = corridorId
+  let detected = corridorId
     ? { corridor: getCorridor(corridorId), method: 'chosen', detail: 'chosen by dispatcher' }
     : detectCorridor({ gps: phoneLocation, text: `${transcript}${extra}`, places });
+  // A word like "flyover" or "Indian Oil" can pick a road in another city. When the named
+  // place the caller gave is far from that road, use the road near the place instead.
+  if (detected.corridor && places[0] && !['chosen', 'gps'].includes(detected.method)
+      && places.every((pl) => distanceToCorridor(detected.corridor, pl) > FAR_FROM_ROAD_M)) {
+    const near = nearestCorridor(places[0]);
+    detected = near
+      ? { corridor: near.corridor, method: 'place', detail: `${places[0].name} is ${near.distance} m from ${near.corridor.name}` }
+      : { corridor: null, method: 'none', detail: `${places[0].name} is not near a mapped road` };
+  }
   const corridor = detected.corridor;
 
   // Re-parse with this corridor's direction words ("Bengaluru side" vs "Silk Board side").
