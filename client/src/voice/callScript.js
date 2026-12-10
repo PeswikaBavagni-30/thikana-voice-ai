@@ -45,7 +45,7 @@ const LINES = {
     'gu-IN': 'નમસ્તે, ઇમરજન્સી સેવા. તમે ક્યાં છો? નજીકનું કોઈ નિશાન જણાવો.',
     'pa-IN': 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਐਮਰਜੈਂਸੀ ਸੇਵਾ। ਤੁਸੀਂ ਕਿੱਥੇ ਹੋ? ਨੇੜੇ ਦੀ ਕੋਈ ਨਿਸ਼ਾਨੀ ਦੱਸੋ।',
     'or-IN': 'ନମସ୍କାର, ଜରୁରୀ ସେବା। ଆପଣ କେଉଁଠି ଅଛନ୍ତି? ପାଖରେ ଥିବା କୌଣସି ଚିହ୍ନ କୁହନ୍ତୁ।',
-    'en-IN': 'Namaste, welcome to emergency line. Tell me what is the problem.',
+    'en-IN': 'Namaste! Welcome to Thikana Emergency Helpline. How can I help you?',
   },
   confirm: {
     'hi-IN': 'Landmark mila: {name} ke paas. Kya yeh aapke paas hai? Haan ya nahi boliye.',

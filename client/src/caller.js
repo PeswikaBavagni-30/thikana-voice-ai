@@ -56,7 +56,13 @@ export async function renderCallerApp(root) {
     <div class="caller">
       <header class="caller-top">
         <div class="brand-mark" aria-hidden="true">T</div>
-        <div><div class="caller-brand">Thikana</div><div class="caller-sub">Emergency location help</div></div>
+        <div style="flex:1">
+          <div class="caller-brand">Thikana Emergency</div>
+          <div class="caller-sub">Emergency location help · <span id="c-lang-badge">${state.lang}</span></div>
+        </div>
+        <div id="c-call-meta" class="caller-meta" hidden>
+          <span class="live-dot"></span><span id="c-live-badge">Live</span> · <span id="c-timer">00:00</span>
+        </div>
       </header>
 
       <section id="c-start" class="caller-card">
@@ -71,16 +77,34 @@ export async function renderCallerApp(root) {
         <p class="caller-fine">Prototype: not connected to 112. In an emergency, also dial 112.</p>
       </section>
 
-      <section id="c-talk" class="caller-card" hidden>
-        <div id="c-prompt" class="caller-prompt"></div>
-        <div id="c-options" class="caller-options"></div>
-        <div id="c-heard" class="caller-heard" aria-live="polite"></div>
-        <button id="c-mic" type="button" class="caller-mic" aria-label="Speak">🎤</button>
-        <div id="c-mic-hint" class="caller-muted small">Tap and speak</div>
-        <form id="c-type" class="caller-type">
-          <input id="c-text" placeholder="Or type here…" autocomplete="off" />
-          <button class="btn btn-primary" type="submit">Send</button>
-        </form>
+      <section id="c-talk" class="caller-card caller-talk-grid" hidden>
+        <div class="caller-main-col">
+          <div id="c-stages" class="caller-stages">
+            <span class="c-stage is-on" data-s="0">1. Greeting</span>
+            <span class="c-stage" data-s="1">2. Emergency</span>
+            <span class="c-stage" data-s="2">3. Location</span>
+            <span class="c-stage" data-s="3">4. Clarification</span>
+            <span class="c-stage" data-s="4">5. Verification</span>
+            <span class="c-stage" data-s="5">6. Dispatch</span>
+          </div>
+          <div id="c-transcript" class="caller-transcript" aria-live="polite"></div>
+          <div id="c-prompt" class="caller-prompt"></div>
+          <div id="c-options" class="caller-options"></div>
+          <div id="c-heard" class="caller-heard" aria-live="polite"></div>
+          <button id="c-mic" type="button" class="caller-mic" aria-label="Speak">🎤</button>
+          <div id="c-mic-hint" class="caller-muted small">Tap and speak</div>
+          <form id="c-type" class="caller-type">
+            <input id="c-text" placeholder="Or type here…" autocomplete="off" />
+            <button class="btn btn-primary" type="submit">Send</button>
+          </form>
+        </div>
+        <aside id="c-loc-panel" class="caller-loc-panel">
+          <div class="clp-title">LIVE LOCATION UNDERSTANDING</div>
+          <div class="clp-group"><div class="clp-k">ACCIDENT LOCATION</div><div id="clp-landmark" class="clp-v">Pending…</div></div>
+          <div class="clp-group"><div class="clp-k">CALLER LOCATION</div><div id="clp-caller" class="clp-v">Not specified</div></div>
+          <div class="clp-group"><div class="clp-k">LOCATION DETAILS</div><div id="clp-details" class="clp-v">—</div></div>
+          <div class="clp-group"><div class="clp-k">CONFIRMATION STATUS</div><div id="clp-status" class="clp-v">Pending</div></div>
+        </aside>
       </section>
 
       <section id="c-status" class="caller-card" hidden>
@@ -191,7 +215,54 @@ export async function renderCallerApp(root) {
     }
   }
 
-  function showTurn({ prompt, options = [] }) {
+  let callTimer = null;
+  let callSeconds = 0;
+  function startTimer() {
+    $('#c-call-meta').hidden = false;
+    callSeconds = 0;
+    clearInterval(callTimer);
+    callTimer = setInterval(() => {
+      callSeconds += 1;
+      const m = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+      const s = String(callSeconds % 60).padStart(2, '0');
+      $('#c-timer').textContent = `${m}:${s}`;
+    }, 1000);
+  }
+  function addMsg(role, text) {
+    if (!text) return;
+    const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const div = document.createElement('div');
+    div.className = `c-msg ${role === 'caller' ? 'is-caller' : 'is-disp'}`;
+    div.innerHTML = `<div class="c-msg-meta">${role === 'caller' ? 'CALLER' : 'DISPATCHER'} · ${t}</div><div class="c-msg-body">${esc(text)}</div>`;
+    const box = $('#c-transcript');
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+  function setStage(idx) {
+    root.querySelectorAll('.c-stage').forEach((el) => {
+      const s = Number(el.dataset.s);
+      el.classList.toggle('is-on', s === idx);
+      el.classList.toggle('is-done', s < idx);
+    });
+  }
+  function updateLocPanel(out) {
+    if (!out) return;
+    const cand = out.candidates?.[0] || out.topCandidate;
+    if (cand?.name) $('#clp-landmark').textContent = `${cand.name}${cand.road ? ` (${cand.road})` : ''}`;
+    if (out.callerPlace?.name) $('#clp-caller').textContent = out.callerPlace.name;
+    const details = [out.parsed?.direction || out.answers?.direction, out.answers?.roadSide, out.answers?.relation].filter(Boolean);
+    if (details.length) $('#clp-details').textContent = details.join(' · ');
+    $('#clp-status').textContent = out.end ? 'Confirmed' : cand ? 'Awaiting confirmation' : 'Identifying…';
+  }
+
+  function showTurn(out) {
+    const { prompt, options = [] } = out;
+    if (prompt) addMsg('dispatcher', prompt);
+    updateLocPanel(out);
+    if (out.end) setStage(5);
+    else if (out.confirm || /confirm/i.test(prompt || '')) setStage(4);
+    else if (out.candidates?.length) setStage(3);
+    else if (callSeconds > 0) setStage(2);
     $('#c-prompt').textContent = prompt || '';
     $('#c-options').innerHTML = options.map((o) => `<button type="button" class="caller-opt">${esc(o)}</button>`).join('');
     root.querySelectorAll('.caller-opt').forEach((b) => b.addEventListener('click', () => send(b.textContent)));
@@ -202,6 +273,7 @@ export async function renderCallerApp(root) {
     if (!text || state.busy) return;
     state.busy = true;
     voice.stopListening();
+    addMsg('caller', text);
     $('#c-heard').textContent = `“${text}”`;
     showErr('');
     try {
@@ -244,6 +316,9 @@ export async function renderCallerApp(root) {
       sessionStorage.setItem('thikana-caller', JSON.stringify({ callId: data.callId, token: data.token, lang: state.lang }));
       $('#c-start').hidden = true;
       $('#c-talk').hidden = false;
+      $('#c-lang-badge').textContent = state.lang;
+      startTimer();
+      setStage(0);
       connectSocket();
       showTurn({ prompt: data.prompt });
       say(data.prompt, listen);

@@ -13,7 +13,7 @@
 import { distanceMeters } from './resolver.js';
 import { cityWordsForLabel } from '../client/src/voice/places.js';
 
-export const MAX_QUESTIONS = 10;
+export const MAX_QUESTIONS = 4;
 export const DONT_KNOW = "I don't know";
 
 // "I don't know" in the languages callers use (romanised and native script).
@@ -147,6 +147,7 @@ export function questionText(id, lang = 'en-IN', vars = {}) {
  */
 export function nextCallQuestion({ text = '', parsed = {}, candidates = [], callerPlace = null, road = null, answers = {}, history = [], lang = 'en-IN', placeQuery = null }) {
   if (!candidates.length) return null; // no place at all: the landmark questions (clarify.js) handle it
+  if (history.length >= MAX_QUESTIONS) return null;
   const asked = new Set([...(answers.askedIds || []), ...history.map((h) => h?.questionId)].filter(Boolean));
   const top = candidates[0];
   if (!top && !asked.has('more_landmark') && !asked.has('extra_landmark')) {
@@ -188,7 +189,20 @@ export function nextCallQuestion({ text = '', parsed = {}, candidates = [], call
     });
   }
 
-  // 3. A weak or scattered match (or missing landmark): one more landmark narrows it down.
+  // 3. Before / after / right at the landmark: 100–300 m on a highway. Asked once the travel
+  //    direction is known (before/after only means something along the traffic), and only when
+  //    the caller did not already say it.
+  const lmName = placeQuery || top.name;
+  if (road && direction && lmName && !top.anchorOffset && !answers.relation && !SAID_RELATION.test(text)
+      && !asked.has('incident_relation')) {
+    return withDontKnow({
+      needed: true, id: 'incident_relation', field: 'relation',
+      question: questionText('incident_relation', lang, { lm: lmName }),
+      options: ['Just before it', 'Just after it', 'Right at it'],
+    });
+  }
+
+  // 4. A weak or scattered match (or missing landmark): one more landmark narrows it down.
   if ((strength(top) < 0.6 || scattered(candidates)) && !asked.has('more_landmark') && !asked.has('extra_landmark')) {
     return withDontKnow({
       needed: true, id: 'more_landmark', field: 'extraText',
