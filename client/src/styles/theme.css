@@ -949,14 +949,10 @@ body, .console-grid { background: var(--bg); }
 .clp-k { font-size: 10px; color: #6b7888; letter-spacing: 0.05em; }
 .clp-v { font-size: 13px; color: #e2e8f0; margin-top: 2px; }
 
-/* ══ Location box beside the Caller step ══ */
+/* ══ Location step + panel ══ */
 #flow-steps { display: flex !important; gap: 8px; }
-#flow-steps > button:not([hidden]) { flex: 0 0 auto; padding: 8px 14px; }
-.loc-box { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid #ef4444; border-radius: 8px; padding: 5px 10px; cursor: pointer; }
-.loc-box.is-empty { border-color: var(--line); cursor: default; opacity: .7; }
-.loc-box.is-locked { border-color: #22c55e; }
-.loc-ic { font-size: 16px; }
-.loc-txt { min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
-.loc-txt small { font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-3); }
-.loc-txt b { font-size: 13px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.loc-txt em { font-style: normal; font-size: 11px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#flow-steps > button:not([hidden]) { flex: 1; }
+#loc-box.is-empty { opacity: .55; }
+#loc-panel { cursor: pointer; }
+.loc-rows { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font-size: 13.5px; }
+.loc-rows dt { color: var(--ink-2); } .loc-rows dd { margin: 0; font-weight: 700; color: var(--ink); }

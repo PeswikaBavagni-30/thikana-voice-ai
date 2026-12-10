@@ -144,13 +144,17 @@ async function bootstrapApp() {
       <aside class="col col-scroll" id="flow-col">
         <nav id="flow-steps" class="flow" aria-label="Call progress">
           <button type="button" data-step="1" data-target="controls-panel"><i>1</i>Caller</button>
-          <div id="loc-box" class="loc-box is-empty" title="Location pinned on the map"><span class="loc-ic">📍</span><span class="loc-txt"><small>Location</small><b id="loc-box-name">Waiting for pin…</b><em id="loc-box-sub"></em></span></div>
+          <button type="button" id="loc-box" data-step="2" data-target="loc-panel" class="is-empty"><i>2</i>Location</button>
           <button type="button" data-step="2" data-target="result-panel" hidden><i>2</i>Location</button>
           <button type="button" data-step="3" data-target="bottom-bar-mount"><i>3</i>Ambulance</button>
           <button type="button" data-step="4" data-target="bottom-bar-mount" hidden><i>4</i>Driver</button>
         </nav>
         <div id="controls-panel" class="panel"></div>
         <div id="result-panel" class="panel" hidden></div>
+        <div id="loc-panel" class="panel step-hidden">
+          <div class="panel-head"><h2 class="panel-title"><span class="step-num">2</span>Location</h2><span id="loc-panel-badge" class="badge">Pinned</span></div>
+          <dl id="loc-panel-rows" class="loc-rows"></dl>
+        </div>
         <div id="bottom-bar-mount"></div>
       </aside>
     </main>
@@ -278,16 +282,29 @@ async function bootstrapApp() {
 
     const activeCand = visibleCandidates[state.selectedIndex] || visibleCandidates[0] || null;
     {
-      const box = root.querySelector('#loc-box');
       const ok = activeCand && Number.isFinite(activeCand.lat);
+      const box = root.querySelector('#loc-box');
       box.classList.toggle('is-empty', !ok);
-      box.classList.toggle('is-locked', Boolean(ok && state.locked));
-      root.querySelector('#loc-box-name').textContent = ok ? String(activeCand.name || 'Pinned spot').replace(/^just (before|after) /, (m) => m) : 'Waiting for pin…';
-      root.querySelector('#loc-box-sub').textContent = ok
-        ? `${activeCand.roadName ? `${activeCand.roadName} · ` : ''}${activeCand.lat.toFixed(5)}, ${activeCand.lon.toFixed(5)}${activeCand.radiusMeters ? ` · ±${activeCand.radiusMeters} m` : ''}`
-        : '';
-      box.dataset.lat = ok ? activeCand.lat : '';
-      box.dataset.lon = ok ? activeCand.lon : '';
+      const panel = root.querySelector('#loc-panel');
+      panel.classList.toggle('step-hidden', !ok);
+      if (ok) {
+        const e = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+        const dir = state.parsed?.direction && state.parsed.direction !== 'highway' ? state.parsed.direction : null;
+        const rows = [
+          ['Landmark', activeCand.name],
+          ['Road', activeCand.roadName || state.dataset?.road?.name],
+          ['Direction', dir],
+          ['Coordinates', `${activeCand.lat.toFixed(5)}, ${activeCand.lon.toFixed(5)}`],
+          ['Uncertainty', activeCand.radiusMeters ? `±${activeCand.radiusMeters} m` : null],
+          ['Caller was at', state.callerPlace?.name],
+        ].filter(([, v]) => v);
+        root.querySelector('#loc-panel-rows').innerHTML = rows.map(([k, v]) => `<dt>${e(k)}</dt><dd>${e(v)}</dd>`).join('');
+        const badge = root.querySelector('#loc-panel-badge');
+        badge.textContent = state.locked ? 'Confirmed' : 'Pinned';
+        badge.className = `badge ${state.locked ? 'badge-ok' : 'badge-blue'}`;
+        panel.dataset.lat = activeCand.lat;
+        panel.dataset.lon = activeCand.lon;
+      }
     }
     const directionsText =
       state.locked && activeCand
@@ -1274,7 +1291,7 @@ async function bootstrapApp() {
   applyTheme(themeSel.value);
   themeSel.addEventListener('change', () => applyTheme(themeSel.value));
   themeSel.addEventListener('click', (e) => e.stopPropagation());
-  root.querySelector('#loc-box').addEventListener('click', (e) => {
+  root.querySelector('#loc-panel').addEventListener('click', (e) => {
     const { lat, lon } = e.currentTarget.dataset;
     if (lat && lon) mapView.focus?.(Number(lat), Number(lon));
   });
