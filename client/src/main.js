@@ -558,6 +558,7 @@ async function bootstrapApp() {
     }
 
     state.uncertainMessage = null;
+    if (window.__thikanaPhoneLines?.length) state.clarification = null;
     syncUI();
 
     if (state.clarification?.needed) {
