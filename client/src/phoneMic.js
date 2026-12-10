@@ -12,6 +12,19 @@ import { createVoiceEngine, isSpeechRecognitionSupported } from './voice/voiceEn
 import { LANGS } from './voice/callScript.js';
 import { detectCallerLang } from './voice/detectLang.js';
 import { buildReadback } from './voice/readback.js';
+import { extraQuestion, alreadySaid, readExtraAnswer, extrasPhrase } from './voice/roadExtras.js';
+
+/** Road situations near the place the caller named (flyover, toll, junction): at most 2. */
+async function fetchExtras(notes, lang) {
+  try {
+    const post = (u, b) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then((x) => (x.ok ? x.json() : null));
+    const r = await post('/api/resolve', { text: notes.join('. '), lang });
+    const c = r?.candidates?.[0];
+    if (!c || !Number.isFinite(c.lat)) return [];
+    const e = await post('/api/road-extras', { lat: c.lat, lon: c.lon });
+    return Array.isArray(e?.extras) ? e.extras : [];
+  } catch (_e) { return []; }
+}
 
 /** A clean read-back from what the caller said: who is where, road, side, direction. */
 async function cleanReadback(notes, lang) {
@@ -89,6 +102,10 @@ export function renderPhoneMic(root) {
   let askedConfirm = false;
   let confirmedDone = false;
   const callerNotes = [];
+  let extrasPromise = null;
+  let extrasQueue = null;
+  let currentExtra = null;
+  const extraAnswers = {};
 
   const CALM_LINE = {
     'te-IN': 'సరే, దయచేసి ప్రశాంతంగా ఉండండి. మేము మీకు సహాయం చేస్తాము. ఎవరికైనా తీవ్రమైన గాయాలయ్యాయా లేదా తక్షణ ప్రమాదం ఉందా?',
@@ -185,6 +202,7 @@ export function renderPhoneMic(root) {
     } else if (!wasAwaiting && greeted && assessed && !askedLocation) {
       askedLocation = true;
       callerNotes.push(text);
+      extrasPromise = fetchExtras(callerNotes.slice(), lang);
       const locQ = UNDERSTOOD_LOC_LINE[lang] || UNDERSTOOD_LOC_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = locQ;
@@ -207,8 +225,26 @@ export function renderPhoneMic(root) {
       send(`__AI__:${dirQ}`, true);
       voice.speak(dirQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
     } else if (!wasAwaiting && greeted && assessed && askedLocation && askedSide && askedDirection && !askedLandmark) {
-      askedLandmark = true;
       callerNotes.push(text);
+      if (currentExtra) extraAnswers[currentExtra.type] = readExtraAnswer(currentExtra, text);
+      if (extrasQueue === null) {
+        const all = await (extrasPromise || fetchExtras(callerNotes, lang));
+        const said = callerNotes.join(' ');
+        extrasQueue = all.filter((e) => !alreadySaid(e, said)).slice(0, 2);
+      }
+      currentExtra = extrasQueue.shift() || null;
+      const exQ = currentExtra && extraQuestion(currentExtra, lang);
+      if (exQ) {
+        $('#pm-prompt').hidden = false;
+        $('#pm-prompt').textContent = exQ;
+        $('#pm-opts').innerHTML = `<button type="button" class="pm-opt">I don't know</button>`;
+        $('#pm-opts').querySelector('button').addEventListener('click', () => { voice.stopSpeaking(); voice.stopListening?.(); sendFinal("I don't know"); });
+        send(`__AI__:${exQ}`, true);
+        voice.speak(exQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
+        return;
+      }
+      askedLandmark = true;
+      if (Object.values(extraAnswers).some(Boolean)) send(`__EXTRAS__:${JSON.stringify(extraAnswers)}`, true);
       const lmQ = LANDMARK_LINE[lang] || LANDMARK_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = lmQ;
@@ -218,7 +254,12 @@ export function renderPhoneMic(root) {
       askedConfirm = true;
       callerNotes.push(text);
       const notes = callerNotes.filter((n) => !/^\s*(no|nope|nothing|none|ledu|ledhu|nahi|nahin|illa|illai)\s*[.!]*\s*$/i.test(n));
-      const clean = await cleanReadback(notes, lang);
+      let clean = await cleanReadback(notes, lang);
+      const extra = extrasPhrase(extraAnswers, lang);
+      if (clean && extra) {
+        const m = clean.match(/\s*[^.?!।]*[?？]\s*$/);
+        clean = m ? `${clean.slice(0, m.index)}${extra}${clean.slice(m.index)}` : `${clean}${extra}`;
+      }
       const confirmQ = clean || `${CONFIRM_PREFIX[lang] || CONFIRM_PREFIX['en-IN']}${notes.slice(0, 2).join(' ')}${CONFIRM_SUFFIX[lang] || CONFIRM_SUFFIX['en-IN']}`;
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = confirmQ;

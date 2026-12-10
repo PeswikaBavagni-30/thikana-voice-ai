@@ -41,6 +41,7 @@ process.on('unhandledRejection', (e) => console.error('[thikana-error] unhandled
 process.on('uncaughtException', (e) => console.error('[thikana-error] uncaught exception:', e?.stack || e));
 import { initTracking } from './tracking.js';
 import { registerFleetRoutes } from './fleet.js';
+import { registerRoadExtrasRoutes } from './roadExtras.js';
 import { registerHandoffRoutes } from './handoff.js';
 import { initCorridors, listCorridors } from './corridors.js';
 import { geocoderMode } from './geocode.js';
@@ -297,6 +298,7 @@ export function createApp(options = {}) {
   });
   registerDispatchRoutes(app, dataset);
   registerFleetRoutes(app, { dispatcherOnly, anyStaff: requireRole('dispatcher', 'driver'), dataset });
+  registerRoadExtrasRoutes(app);
   registerCallerRoutes(app, dataset);
   registerPhoneMicRoutes(app, { dispatcherOnly });
   initTracking(dataset);

@@ -20,7 +20,8 @@
     "phone": "node scripts/phone.mjs",
     "preflight": "node scripts/preflight.mjs",
     "e2e": "npm run build && playwright test",
-    "make-fleet": "node scripts/make-fleet.mjs"
+    "make-fleet": "node scripts/make-fleet.mjs",
+    "make-road-features": "node scripts/make-road-features.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",

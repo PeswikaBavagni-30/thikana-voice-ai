@@ -29,6 +29,8 @@ import {
 } from './voice/voiceHelpers.js';
 import { renderLanding } from './landing.js';
 import { parseCommands } from './voice/commands.js';
+import { extrasForDispatch } from './voice/roadExtras.js';
+const roadDetail = () => (window.__thikanaRoadExtras ? extrasForDispatch(window.__thikanaRoadExtras) : '');
 import {
   GREETING,
   buildDriverLink,
@@ -302,6 +304,7 @@ async function bootstrapApp() {
           ['Road', activeCand.roadName || state.dataset?.road?.name],
           ['Map label', activeCand.osmName && activeCand.osmName !== activeCand.name ? activeCand.osmName : null],
           ['Direction', dir],
+          ['Road detail', roadDetail() || null],
           ['Coordinates', `${activeCand.lat.toFixed(5)}, ${activeCand.lon.toFixed(5)}`],
           ['Uncertainty', activeCand.radiusMeters ? `±${activeCand.radiusMeters} m` : null],
           ['Caller was at', state.callerPlace?.name],
@@ -320,7 +323,7 @@ async function bootstrapApp() {
             parsed: state.parsed,
             candidate: activeCand,
             road: state.dataset?.road,
-          })
+          }) + (roadDetail() ? ` Road detail: ${roadDetail()}.` : '')
         : '';
 
     bottomBar.updateState({
@@ -1235,7 +1238,7 @@ async function bootstrapApp() {
   async function bottomBarAssign(unitId) {
     const activeCand = state.candidates[state.selectedIndex] || state.candidates[0];
     if (!state.locked || !activeCand) return { error: 'Confirm a location first.' };
-    const directions = buildDriverDirections({ parsed: state.parsed, candidate: activeCand, road: state.dataset?.road });
+    const directions = buildDriverDirections({ parsed: state.parsed, candidate: activeCand, road: state.dataset?.road }) + (roadDetail() ? ` Road detail: ${roadDetail()}.` : '');
     try {
       const res = await fetch('/api/dispatch/jobs', {
         method: 'POST',
@@ -1462,6 +1465,10 @@ async function bootstrapApp() {
         log.appendChild(row);
         log.scrollTop = log.scrollHeight;
       };
+      if (String(t || '').startsWith('__EXTRAS__:')) {
+        try { window.__thikanaRoadExtras = JSON.parse(t.slice(11)); } catch (_e) { /* ignore */ }
+        return;
+      }
       if (String(t || '').startsWith('__AI__:')) {
         const aiText = t.slice(7);
         controlsPanel.setVoiceStatus(`Thikana: ${aiText}`, 'asking');
@@ -1652,6 +1659,7 @@ async function bootstrapApp() {
   function finishCaseClose() {
     mapView.stopDrive?.();
     window.__thikanaPhoneLive = false;
+    window.__thikanaRoadExtras = null;
     state.callStartedAt = null;
     clearTimeout(closeTimer);
     closeTimer = null;
@@ -1659,7 +1667,7 @@ async function bootstrapApp() {
     root.querySelector('#clear-transcript-btn')?.click();
   }
   root.querySelector('#case-close-now').addEventListener('click', finishCaseClose);
-  root.querySelector('#clear-transcript-btn')?.addEventListener('click', () => { window.__thikanaPhoneLive = false; window.__thikanaPhoneLines = []; refreshDispatch(); });
+  root.querySelector('#clear-transcript-btn')?.addEventListener('click', () => { window.__thikanaPhoneLive = false; window.__thikanaRoadExtras = null; window.__thikanaPhoneLines = []; refreshDispatch(); });
   root.querySelector('#case-close-keep').addEventListener('click', () => {
     clearTimeout(closeTimer);
     closeTimer = null;
