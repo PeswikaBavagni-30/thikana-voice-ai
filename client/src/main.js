@@ -509,7 +509,7 @@ async function bootstrapApp() {
     if (resolved.clarificationHistory) state.clarificationHistory = resolved.clarificationHistory;
     state.supportingReferences = resolved.supportingReferences || [];
     state.insufficientEvidence = Boolean(resolved.insufficientEvidence);
-    state.clarification = resolved.clarification || null;
+    state.clarification = null;
 
     if (state.convo) {
       convoNext();
