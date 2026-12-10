@@ -255,10 +255,10 @@ export function renderDriverDashboard(root, { user = null } = {}) {
 
   function waiting() {
     mainEl.innerHTML = `
-      <section class="drv-card drv-wait">
-        <div class="radar">🚑</div>
-        <h2>Waiting for a job</h2>
-        <p>New assignments from the dispatcher will appear here with an alert.</p>
+      <section class="drv-card" style="padding:18px;text-align:left">
+        <div class="drv-meta" style="margin-bottom:6px"><span class="live-dot"></span> STANDING BY</div>
+        <h2 style="margin:0 0 4px;font-size:16px">No active assignment</h2>
+        <p style="margin:0;color:var(--muted,#9aa4b2);font-size:13px">New emergency dispatches for this unit will appear here automatically.</p>
       </section>`;
   }
 
