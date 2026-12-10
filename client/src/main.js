@@ -1307,6 +1307,14 @@ async function bootstrapApp() {
         appendConvo('Thikana', aiText);
         if (/arrange help immediately|వెంటనే సహాయం|तुरंत मदद|ತಕ್ಷಣ ಸಹಾಯ|உடனடியாக உதவி/i.test(aiText)) {
           setTimeout(() => {
+            const fromLog = [...document.querySelectorAll('#phone-convo-log > div')]
+              .map((d) => d.textContent || '')
+              .filter((s) => s.startsWith('Caller:'))
+              .map((s) => s.replace(/^Caller:\s*/, '').trim())
+              .filter(Boolean)
+              .join('. ');
+            const fullText = fromLog || (window.__thikanaPhoneLines || []).join('. ');
+            if (fullText) controlsPanel.setTranscriptText(fullText);
             const btn = document.querySelector('#locate-btn') || document.querySelector('button.btn-primary');
             btn?.click();
           }, 10000);
