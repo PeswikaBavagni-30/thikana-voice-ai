@@ -165,7 +165,8 @@ export function renderPhoneMic(root) {
     $('#pm-opts').innerHTML = '';
     const wasAwaiting = awaiting;
     awaiting = null;
-    send(text, true);
+    // The caller's words must reach the dispatcher BEFORE Thikana's reply, or the log runs a step ahead.
+    await send(text, true);
     if (!wasAwaiting && /^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara|హలో|హాయ్|నమస్కారం|నమస్తే|हेलो|हाय|नमस्ते)\s*[.!?]*\s*$/i.test(text)) {
       greeted = true;
       const greet = 'Namaste emergency line';
