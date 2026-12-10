@@ -68,7 +68,7 @@ export function renderPhoneMic(root) {
     const wasAwaiting = awaiting;
     awaiting = null;
     send(text, true);
-    if (!wasAwaiting && /^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara)\b/i.test(text)) {
+    if (!wasAwaiting && /^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara|హలో|హాయ్|నమస్కారం|నమస్తే|हेलो|हाय|नमस्ते)\s*[.!?]*\s*$/i.test(text)) {
       const greet = lang === 'te-IN' ? 'నమస్కారం! థికానా ఎమర్జెన్సీ హెల్ప్‌లైన్‌కు స్వాగతం. మీకు ఎలా సహాయం చేయగలను?'
         : lang === 'hi-IN' ? 'नमस्ते! ठिकाना इमरजेंसी हेल्पलाइन में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?'
         : 'Namaste! Welcome to Thikana Emergency Helpline. How can I help you?';
