@@ -1531,6 +1531,7 @@ async function bootstrapApp() {
       <a href="/analytics" target="_blank" rel="noopener" class="case-sum-a">Open analytics ↗</a>`;
   }
   function finishCaseClose() {
+    mapView.stopDrive?.();
     window.__thikanaPhoneLive = false;
     state.callStartedAt = null;
     clearTimeout(closeTimer);
@@ -1576,7 +1577,12 @@ async function bootstrapApp() {
   const unitLabels = {};
   realtime.on('unit:location', (u) => {
     mapView.setUnitPosition(u.unitId, unitLabels[u.unitId] || u.unitId, { ...u.position });
-    if (u.jobId && u.jobId === bottomBar.currentJobId()) bottomBar.setEta(u);
+    if (u.jobId && u.jobId === bottomBar.currentJobId()) {
+      bottomBar.setEta(u);
+      // The driver is moving (simulated drive or live GPS): follow it on this map too.
+      const dest = state.candidates?.[state.selectedIndex] || state.candidates?.[0];
+      mapView.trackDrive({ jobId: u.jobId, label: unitLabels[u.unitId] || u.unitId, pos: u.position, dest, etaSeconds: u.etaSeconds, distanceMeters: u.distanceMeters });
+    }
   });
   fetch('/api/units').then((r) => r.json()).then(({ units = [] }) => units.forEach((x) => { unitLabels[x.id] = x.label; })).catch(() => {});
   realtime.on('connect', refreshDispatch);

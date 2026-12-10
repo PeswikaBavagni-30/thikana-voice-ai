@@ -102,6 +102,7 @@ function jobCardHtml(job, { shared = false } = {}) {
       <div class="drv-note">This is a landmark reference. Confirm the exact spot with the caller on arrival.</div></section>` : ''}
     <div class="drv-actions">
       ${actions}
+      ${!shared && status === 'accepted' ? '<button id="drv-sim" class="drv-btn nav" type="button">▶ Simulate drive</button>' : ''}
       <div class="drv-row">
         ${hasCoords ? `<a class="drv-btn nav" href="https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lon}" target="_blank" rel="noopener">🧭 Navigate</a>` : ''}
         <button id="drv-speak" class="drv-btn nav">🔊 Read aloud</button>

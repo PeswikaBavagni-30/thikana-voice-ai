@@ -184,7 +184,17 @@ export function stopSimulation(jobId) {
 
 // A job that ends stops its demo drive.
 bus.on('job', (j) => {
-  if (!['assigned', 'accepted'].includes(j.status)) stopSimulation(j.id);
+  if (!['assigned', 'accepted'].includes(j.status)) { stopSimulation(j.id); return; }
+  // From the moment it is assigned, the job shows ETA and distance from where the unit is now.
+  if (j.etaSeconds == null && j.destination) {
+    const pos = positions.get(j.unitId);
+    if (pos) {
+      const eta = estimateEta(pos, j.destination);
+      j.etaSeconds = eta.etaSeconds;
+      j.distanceMeters = eta.distanceMeters;
+      j.unitLocation = { lat: pos.lat, lon: pos.lon, at: pos.at, source: pos.source };
+    }
+  }
 });
 
 export function resetTracking() {

@@ -386,6 +386,31 @@ export function mountMapView(container, callbacks = {}) {
     m.bindTooltip(`${label || unitId}${pos.source === 'simulated' ? ' · simulated drive' : pos.source === 'base' ? ' · at base' : ' · live GPS'}`);
   }
 
+  // Live drive of the assigned ambulance: trail + follow + status chip.
+  const trailGroup = L.layerGroup().addTo(map);
+  let trail = null;
+  let trailJob = null;
+  const driveChip = L.DomUtil.create('div', 'drive-chip', map.getContainer());
+  driveChip.hidden = true;
+  function trackDrive({ jobId, label, pos, dest, etaSeconds, distanceMeters }) {
+    if (!pos) return;
+    if (trailJob !== jobId) {
+      trailGroup.clearLayers();
+      trail = L.polyline([], { color: '#22c55e', weight: 5, opacity: 0.9 }).addTo(trailGroup);
+      trailJob = jobId;
+      const pts = [[pos.lat, pos.lon]];
+      if (dest) pts.push([dest.lat, dest.lon]);
+      map.fitBounds(L.latLngBounds(pts).pad(0.3), { maxZoom: 16 });
+    }
+    trail.addLatLng([pos.lat, pos.lon]);
+    if (!map.getBounds().pad(-0.1).contains([pos.lat, pos.lon])) map.panTo([pos.lat, pos.lon]);
+    const eta = etaSeconds == null ? '' : etaSeconds < 60 ? ` · ETA ${Math.max(1, Math.round(etaSeconds))} s` : ` · ETA ${Math.round(etaSeconds / 60)} min`;
+    const dist = distanceMeters == null ? '' : distanceMeters < 1000 ? ` · ${Math.round(distanceMeters)} m` : ` · ${(distanceMeters / 1000).toFixed(1)} km`;
+    driveChip.textContent = `🚑 ${label} on the way${eta}${dist}`;
+    driveChip.hidden = false;
+  }
+  function stopDrive() { trailGroup.clearLayers(); trail = null; trailJob = null; driveChip.hidden = true; }
+
   // Recommended ambulance: highlighted marker + its road route to the incident.
   const recoGroup = L.layerGroup().addTo(map);
   let recoBest = null;
@@ -430,6 +455,8 @@ export function mountMapView(container, callbacks = {}) {
     setCandidates,
     resetView,
     invalidateSize: () => map.invalidateSize(),
+    trackDrive,
+    stopDrive,
     focus: (lat, lon) => map.flyTo([lat, lon], Math.max(map.getZoom(), 16), { duration: 0.6 }),
   };
 }

@@ -956,3 +956,7 @@ body, .console-grid { background: var(--bg); }
 #loc-panel { cursor: pointer; }
 .loc-rows { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font-size: 13.5px; }
 .loc-rows dt { color: var(--ink-2); } .loc-rows dd { margin: 0; font-weight: 700; color: var(--ink); }
+
+/* ══ Live drive chip on the dispatcher map ══ */
+.drive-chip { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 800; background: #052e16; color: #86efac; border: 1px solid #22c55e; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 13.5px; box-shadow: 0 6px 18px rgba(0,0,0,.4); pointer-events: none; }
+.drive-chip[hidden] { display: none; }

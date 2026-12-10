@@ -99,7 +99,7 @@ export function mountBottomBar(container, callbacks) {
 
         <div class="assign">
           <div id="amb-reco" class="reco" hidden></div>
-          <details class="manual-assign">
+          <details class="manual-assign" hidden>
             <summary>Choose any unit manually</summary>
             <div class="row" style="margin-top:8px">
               <select id="unit-select" class="select grow" aria-label="Ambulance unit"></select>
