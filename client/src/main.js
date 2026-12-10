@@ -476,6 +476,8 @@ async function bootstrapApp() {
     }
     const host = root.querySelector('#result-panel');
     let el = host.querySelector('#route-note');
+    el?.remove();
+    return;
     if (!el) {
       el = document.createElement('div');
       el.id = 'route-note';
