@@ -73,3 +73,30 @@ export async function runConversationalTurn({ history = [], callerText, resolved
   if (!raw) throw new Error('Empty LLM response');
   return JSON.parse(raw);
 }
+
+export async function predictAccidentLocation(transcript) {
+  const apiKey = process.env.GROQ_API_KEY || process.env.LLM_API_KEY;
+  if (!apiKey || !transcript) return null;
+  const url = process.env.GROQ_API_KEY ? GROQ_URL : (process.env.LLM_API_URL || GROQ_URL);
+  const model = process.env.GROQ_API_KEY ? GROQ_MODEL : (process.env.LLM_MODEL || GROQ_MODEL);
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+    body: JSON.stringify({
+      model,
+      temperature: 0.1,
+      response_format: { type: 'json_object' },
+      messages: [
+        {
+          role: 'system',
+          content: 'Extract the ACCIDENT location (not the caller location) from the caller transcript. Return JSON: { "accidentQuery": "landmark, road, city", "callerQuery": "caller landmark or null", "direction": "string or null" }',
+        },
+        { role: 'user', content: transcript },
+      ],
+    }),
+  });
+  if (!res.ok) return null;
+  const data = await res.json();
+  const raw = data?.choices?.[0]?.message?.content;
+  return raw ? JSON.parse(raw) : null;
+}
