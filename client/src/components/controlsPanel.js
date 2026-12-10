@@ -63,16 +63,16 @@ export function mountControlsPanel(container, callbacks) {
 
     <div id="voice-status-box" class="voice-status" hidden></div>
 
-    <div class="field-label">What the caller says</div>
-    <textarea id="caller-transcript" class="textarea" placeholder=""></textarea>
-    <div class="row" style="margin-top:8px">
-      <button id="find-location-btn" type="button" class="btn btn-primary grow">Find location</button>
-      <button id="clear-transcript-btn" type="button" class="btn">Reset</button>
-    </div>
-
     <details class="settings test-tools">
       <summary>Test tools &amp; settings</summary>
       <div class="inner">
+          <div class="field-label">What the caller says</div>
+          <textarea id="caller-transcript" class="textarea" placeholder=""></textarea>
+          <div class="row" style="margin-top:8px">
+            <button id="find-location-btn" type="button" class="btn btn-primary grow">Find location</button>
+            <button id="clear-transcript-btn" type="button" class="btn">Reset</button>
+          </div>
+
         <p class="footnote" style="margin:0">Calls normally arrive from the phone (Phone mic / Caller QR) or Wispr Flow dictation into the box above. These are for testing on this laptop.</p>
         <button id="mic-btn" type="button" class="mic-btn" ${canVoice ? '' : 'hidden'}>
           <span class="mic-icon">●</span><span class="mic-label">Start voice call</span>

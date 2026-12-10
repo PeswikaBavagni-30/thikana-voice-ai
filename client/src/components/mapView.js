@@ -329,12 +329,12 @@ export function mountMapView(container, callbacks = {}) {
         .filter(Boolean)
         .join(' ');
 
-      const label = isLockedPin ? 'CONFIRMED' : `Ref · ${scoreVal}`;
+      const label = isLockedPin ? '✓ CONFIRMED' : idx === 0 ? `Best match · ${scoreVal}%` : `Option ${idx + 1} · ${scoreVal}%`;
 
       const icon = L.divIcon({
         className: '',
         html: `<div class="${classes}"><span class="cand-num">${idx + 1}</span><span>${label}</span></div>`,
-        iconSize: [128, 36],
+        iconSize: [168, 36],
         iconAnchor: [18, 18],
       });
 

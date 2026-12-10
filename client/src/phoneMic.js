@@ -70,9 +70,12 @@ export function renderPhoneMic(root) {
     <div class="pm">
       <p class="pm-brand">THIKANA · Emergency line</p>
       <p id="pm-state" class="pm-state">Connecting…</p>
+      <div id="pm-steps" class="pm-steps" aria-label="Call progress" hidden>${'<i></i>'.repeat(8)}<span id="pm-step-text"></span></div>
       <div id="pm-prompt" class="pm-prompt" hidden></div>
+      <div id="pm-quick" class="pm-quick" hidden><button type="button">Yes</button><button type="button">No</button><button type="button">I don't know</button></div>
       <div id="pm-opts" class="pm-opts"></div>
       <button id="pm-btn" class="pm-btn" type="button" ${canSpeak ? '' : 'disabled'}>
+        <span class="pm-ring r1"></span><span class="pm-ring r2"></span>
         <span class="pm-dot"></span><span id="pm-label">Tap and speak</span>
       </button>
       <p id="pm-heard" class="pm-heard"></p>
@@ -219,8 +222,18 @@ export function renderPhoneMic(root) {
     const q = new Set(words(lastQ));
     return w.filter((x) => q.has(x)).length / w.length >= 0.6;
   };
+  // Progress dots: how far the 8 steps have got.
+  const showSteps = () => {
+    const done = [greeted, assessed, askedLocation, askedSide, askedDirection, askedLandmark, askedConfirm, confirmedDone].filter(Boolean).length;
+    $('#pm-steps').hidden = false;
+    $('#pm-steps').querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i < done));
+    $('#pm-step-text').textContent = confirmedDone ? 'Help is on the way' : `Step ${Math.max(1, done)} of 8`;
+  };
   function say(q, { listenAfter = true } = {}) {
     lastQ = listenAfter ? q : null;
+    showSteps();
+    $('#pm-quick').hidden = !listenAfter || !greeted || !assessed;
+    root.querySelector('.pm').classList.add('is-speaking');
     $('#pm-prompt').hidden = false;
     $('#pm-prompt').textContent = q;
     send(`__AI__:${q}`, true);
@@ -229,6 +242,7 @@ export function renderPhoneMic(root) {
       lang,
       onEnd: () => {
         speaking = false;
+        root.querySelector('.pm').classList.remove('is-speaking');
         if (listenAfter && canSpeak && !listening) listen();
       },
     });
@@ -448,6 +462,17 @@ export function renderPhoneMic(root) {
     if (listening) { voice.finishListening(); return; }
     voice.stopSpeaking();
     listen();
+  });
+
+  $('#pm-quick').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    voice.stopSpeaking();
+    speaking = false;
+    root.querySelector('.pm').classList.remove('is-speaking');
+    voice.stopListening?.();
+    setListening(false);
+    sendFinal(b.textContent);
   });
 
   $('#pm-type').addEventListener('submit', (e) => {

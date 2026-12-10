@@ -176,7 +176,7 @@ export function renderDriverDashboard(root, { user = null } = {}) {
       <section id="drv-talk" class="drv-talk" aria-label="Talk to control">
         <div id="drv-talk-log" class="drv-talk-log"></div>
         <form id="drv-talk-form" class="drv-talk-form">
-          <button id="drv-talk-mic" type="button" class="drv-talk-mic" aria-label="Hold to talk to control">🎙</button>
+          <button id="drv-talk-mic" type="button" class="drv-talk-mic" aria-label="Talk to control">🎙<small>Talk</small></button>
           <input id="drv-talk-input" autocomplete="off" placeholder="Talk to control… (or Wispr Flow keyboard)">
           <button type="submit">Send</button>
         </form>
@@ -316,11 +316,17 @@ export function renderDriverDashboard(root, { user = null } = {}) {
   });
 
   function waiting() {
+    const label = unitSel?.selectedOptions?.[0]?.textContent || unitId;
     mainEl.innerHTML = `
-      <section class="drv-card" style="padding:18px;text-align:left">
-        <div class="drv-meta" style="margin-bottom:6px"><span class="live-dot"></span> STANDING BY</div>
-        <h2 style="margin:0 0 4px;font-size:16px">No active assignment</h2>
-        <p style="margin:0;color:var(--muted,#9aa4b2);font-size:13px">New emergency dispatches for this unit will appear here automatically.</p>
+      <section class="drv-card drv-standby">
+        <div class="drv-sb-ic">🚑</div>
+        <div class="drv-meta"><span class="live-dot"></span> READY · STANDING BY</div>
+        <h2>${label.replace(/[<>&]/g, '')}</h2>
+        <p>No active job. A new emergency will ring the siren here, with the exact spot and directions.</p>
+        <ul class="drv-sb-tips">
+          <li>🎙 Tap the mic below to talk to control</li>
+          <li>📍 Your GPS is shared only while on a job</li>
+        </ul>
       </section>`;
   }
 

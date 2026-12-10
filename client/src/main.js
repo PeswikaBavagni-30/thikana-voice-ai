@@ -147,6 +147,20 @@ async function bootstrapApp() {
       <aside class="col calls-col">
         <button id="calls-mini" class="calls-mini" type="button" title="Phone calls (none right now)"><span class="calls-mini-icon">📞</span><b id="calls-mini-count">0</b><small>Calls</small></button>
         <div id="live-calls-panel" class="panel panel-fill" hidden></div>
+        <section id="live-call" class="panel live-call" aria-label="Live call">
+          <div class="lc-head">
+            <h2 class="panel-title">📞 Live call</h2>
+            <button id="lc-new" type="button" class="btn btn-sm">New call</button>
+          </div>
+          <div id="lc-timer" class="lc-timer is-idle"><span>⏱ Call → assigned</span><b id="lc-time">0:00</b></div>
+          <div class="lc-who" aria-label="Who is speaking">
+            <span class="who who-caller" data-who="caller"><i class="wave"><b></b><b></b><b></b><b></b></i>Caller</span>
+            <span class="who who-thikana" data-who="thikana"><i class="wave"><b></b><b></b><b></b><b></b></i>Thikana</span>
+            <span class="who who-dispatcher" data-who="dispatcher"><i class="wave"><b></b><b></b><b></b><b></b></i>Wispr</span>
+            <span class="who who-driver" data-who="driver"><i class="wave"><b></b><b></b><b></b><b></b></i>Driver</span>
+          </div>
+          <div id="lc-chat" class="lc-chat"><p class="lc-empty">Waiting for a call…<br><small>Scan the phone QR (📱 Phone mic) and say hello.</small></p></div>
+        </section>
       </aside>
       <section id="map-panel" class="col col-map" aria-label="Map"></section>
       <aside class="col col-scroll" id="flow-col">
@@ -174,6 +188,56 @@ async function bootstrapApp() {
       <button id="case-close-keep" type="button" class="btn btn-sm btn-ghost">Keep open</button>
     </div>
   `;
+
+  // ---- Live call: who is speaking + call→assigned clock ----
+  const whoTimers = {};
+  function speaking(who, ms = 1500) {
+    if (!who) return;
+    const chip = root.querySelector(`.lc-who [data-who="${who}"]`);
+    if (!chip) return;
+    chip.classList.add('on');
+    clearTimeout(whoTimers[who]);
+    whoTimers[who] = setTimeout(() => chip.classList.remove('on'), ms);
+  }
+  const callClock = (() => {
+    let t0 = null;
+    let tick = null;
+    const el = () => root.querySelector('#lc-time');
+    const box = () => root.querySelector('#lc-timer');
+    const fmt = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, '0')}`;
+    return {
+      start() {
+        if (t0 || box()?.classList.contains('is-done')) return;
+        t0 = Date.now();
+        box()?.classList.remove('is-idle');
+        tick = setInterval(() => { if (el()) el().textContent = fmt(Date.now() - t0); }, 250);
+      },
+      stop() {
+        if (!t0) return;
+        clearInterval(tick);
+        if (el()) el().textContent = fmt(Date.now() - t0);
+        box()?.classList.add('is-done');
+        box().querySelector('span').textContent = '✓ Ambulance assigned in';
+        t0 = null;
+      },
+      reset() {
+        clearInterval(tick);
+        t0 = null;
+        const b = box();
+        if (!b) return;
+        b.className = 'lc-timer is-idle';
+        b.querySelector('span').textContent = '⏱ Call → assigned';
+        el().textContent = '0:00';
+      },
+    };
+  })();
+  // Dispatcher talking through Wispr Flow = text landing in one of the voice boxes.
+  root.addEventListener('input', (e) => {
+    if (e.target?.matches?.('#cmd-input, #ask-caller-input, #radio-input')) speaking('dispatcher', 1200);
+  });
+  document.addEventListener('input', (e) => {
+    if (e.target?.matches?.('#ask-caller-input, #radio-input')) speaking('dispatcher', 1200);
+  });
 
   const urgentHeaderEl = root.querySelector('#header-urgent-badge');
   const muteBtn = root.querySelector('#mute-voice-btn');
@@ -310,6 +374,21 @@ async function bootstrapApp() {
           ['Caller was at', state.callerPlace?.name],
         ].filter(([, v]) => v);
         root.querySelector('#loc-panel-rows').innerHTML = rows.map(([k, v]) => `<dt>${e(k)}</dt><dd>${e(v)}</dd>`).join('');
+        // The same answer, on the map itself: no scrolling to see where the ambulance goes.
+        let ov = root.querySelector('#map-loc-card');
+        if (!ov) {
+          ov = document.createElement('button');
+          ov.type = 'button';
+          ov.id = 'map-loc-card';
+          ov.className = 'map-loc-card';
+          root.querySelector('#map-panel')?.appendChild(ov);
+          ov.addEventListener('click', () => mapView.focus?.(Number(ov.dataset.lat), Number(ov.dataset.lon)));
+        }
+        const bits = [activeCand.name, activeCand.roadName || state.dataset?.road?.name, dir ? `towards ${String(dir).replace(/\s*side$/i, '')}` : null, roadDetail() || null].filter(Boolean);
+        ov.innerHTML = `<span class="mlc-badge ${state.locked ? 'ok' : ''}">${state.locked ? '✓ Confirmed' : '📍 Pinned'}</span><b>${e(bits[0])}</b><span>${bits.slice(1).map(e).join(' · ')}</span>`;
+        ov.dataset.lat = activeCand.lat;
+        ov.dataset.lon = activeCand.lon;
+        ov.hidden = false;
         const badge = root.querySelector('#loc-panel-badge');
         badge.textContent = state.locked ? 'Confirmed' : 'Pinned';
         badge.className = `badge ${state.locked ? 'badge-ok' : 'badge-blue'}`;
@@ -1255,6 +1334,7 @@ async function bootstrapApp() {
       const body = await res.json().catch(() => ({}));
       if (!res.ok) return { error: body.error || `Assignment failed (HTTP ${res.status}).` };
       state.currentJobId = body.job.id;
+      callClock.stop();
       bottomBar.setJob(body.job);
       ambulancePanel?.setAssigned(unitId);
       refreshDispatch();
@@ -1440,6 +1520,7 @@ async function bootstrapApp() {
   const phoneHandlers = {
     realtime,
     onInterim: (t) => {
+      speaking('caller', 1200);
       if (state.convo && state.convo.stage !== 'restart') {
         controlsPanel.setVoiceStatus(`Phone (answering): "${t}"`, 'listening');
         return;
@@ -1452,11 +1533,11 @@ async function bootstrapApp() {
       const appendConvo = (role, msg) => {
         let log = document.querySelector('#phone-convo-log');
         if (!log) {
-          const host = document.querySelector('#controls-panel') || document.querySelector('.controls-card') || document.body;
+          const host = document.querySelector('#live-call') || document.querySelector('#controls-panel') || document.body;
+          document.querySelector('#lc-chat')?.remove();
           log = document.createElement('div');
           log.id = 'phone-convo-log';
-          log.style.cssText = 'margin-top:10px;max-height:220px;overflow-y:auto;background:#0b1018;border:1px solid #1e2736;border-radius:8px;padding:10px;font-size:12px;display:flex;flex-direction:column;gap:6px';
-          log.innerHTML = '<div style="font-size:10px;font-weight:700;color:#8b98a9;letter-spacing:.05em">CONVERSATION</div>';
+          log.className = 'lc-chat';
           host.appendChild(log);
           // Ask the caller: the dispatcher speaks (Wispr Flow) in English; Thikana asks in the caller's language.
           const ask = document.createElement('form');
@@ -1480,9 +1561,14 @@ async function bootstrapApp() {
           });
         }
         const row = document.createElement('div');
-        const color = role === 'Thikana' ? '#22c55e' : role === 'Dispatcher' ? '#f59e0b' : role.startsWith('Caller (') ? '#a5b4fc' : '#38bdf8';
-        row.innerHTML = `<b style="color:${color}">${role}:</b> ${String(msg).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]))}`;
+        const kind = role === 'Thikana' ? 'thikana' : role === 'Dispatcher' ? 'dispatcher' : role.startsWith('Caller (') ? 'caller-en' : 'caller';
+        row.className = `bubble b-${kind}`;
+        // textContent of the row stays "Role: text": the auto-find reads Caller lines that way.
+        row.innerHTML = `<b>${role}:</b> <span></span>`;
+        row.querySelector('span').textContent = String(msg);
         log.appendChild(row);
+        speaking(kind === 'thikana' ? 'thikana' : kind === 'dispatcher' ? 'dispatcher' : kind === 'caller' ? 'caller' : null, kind === 'thikana' ? Math.min(9000, 900 + String(msg).length * 55) : 1500);
+        if (kind === 'caller') callClock.start();
         log.scrollTop = log.scrollHeight;
       };
       if (String(t || '').startsWith('__ASKANS__:')) {
@@ -1709,6 +1795,14 @@ async function bootstrapApp() {
     root.querySelector('#clear-transcript-btn')?.click();
   }
   root.querySelector('#case-close-now').addEventListener('click', finishCaseClose);
+  root.querySelector('#lc-new')?.addEventListener('click', () => root.querySelector('#clear-transcript-btn')?.click());
+  root.querySelector('#clear-transcript-btn')?.addEventListener('click', () => {
+    callClock.reset();
+    const ov = root.querySelector('#map-loc-card'); if (ov) ov.hidden = true;
+    const log = root.querySelector('#phone-convo-log');
+    if (log) { log.id = 'lc-chat'; log.innerHTML = '<p class="lc-empty">Waiting for a call…<br><small>Scan the phone QR (📱 Phone mic) and say hello.</small></p>'; }
+    root.querySelector('#ask-caller')?.remove();
+  });
   root.querySelector('#clear-transcript-btn')?.addEventListener('click', () => { window.__thikanaPhoneLive = false; window.__thikanaRoadExtras = null; window.__thikanaPhoneLines = []; refreshDispatch(); });
   root.querySelector('#case-close-keep').addEventListener('click', () => {
     clearTimeout(closeTimer);
@@ -1791,6 +1885,7 @@ async function bootstrapApp() {
       radioUnit = m.unitId;
       radio.hidden = false;
       radioLine(`🚑 ${name}`, m.text);
+      speaking('driver', 2500);
       try { speakPrompt(`${name} says: ${m.text}`); } catch (_e) { /* no voice */ }
     } else {
       radioLine('Control', m.text);
