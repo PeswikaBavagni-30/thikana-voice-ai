@@ -18,7 +18,7 @@ import { extraQuestion, alreadySaid, readExtraAnswer, extrasPhrase } from './voi
 async function fetchExtras(notes, lang) {
   try {
     const post = (u, b) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then((x) => (x.ok ? x.json() : null));
-    const r = await post('/api/resolve', { text: notes.join('. '), lang });
+    const r = await post('/api/resolve', { text: notes.join('. '), lang, noLlm: true });
     const c = r?.candidates?.[0];
     if (!c || !Number.isFinite(c.lat)) return [];
     const e = await post('/api/road-extras', { lat: c.lat, lon: c.lon });
@@ -33,10 +33,13 @@ async function cleanReadback(notes, lang) {
   const towards = (text.match(/\btow[a-z]*\s+([\p{L}]+(?:\s+[\p{L}]+)?)/iu) || [])[1];
   let r = null;
   try {
-    r = await fetch('/api/resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, lang }) }).then((x) => (x.ok ? x.json() : null));
+    r = await fetch('/api/resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, lang, noLlm: true }) }).then((x) => (x.ok ? x.json() : null));
   } catch (_e) { /* offline: words only */ }
   const top = r?.candidates?.[0];
-  const place = r?.route?.placeQuery || top?.name;
+  const roadName = top?.roadName || r?.route?.corridor?.road?.name || r?.route?.corridor?.name || '';
+  let place = r?.route?.placeQuery || top?.name;
+  // "Hosur Road ke paas, Hosur Road par": a road is not a landmark; use the pinned place instead.
+  if (place && top?.name && roadName.toLowerCase().includes(place.toLowerCase())) place = top.name;
   if (!place) return null;
   const dir = towards || (r?.parsed?.direction && r.parsed.direction !== 'highway' ? r.parsed.direction.replace(/\s+side$/i, '') : null);
   const nice = (w) => (w ? w.replace(/\b\p{L}/gu, (c) => c.toUpperCase()) : w);
@@ -135,7 +138,7 @@ export function renderPhoneMic(root) {
   const sideLine = async () => {
     let place = null;
     try {
-      const r = await fetch('/api/resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: callerNotes.join('. '), lang }) }).then((x) => (x.ok ? x.json() : null));
+      const r = await fetch('/api/resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: callerNotes.join('. '), lang, noLlm: true }) }).then((x) => (x.ok ? x.json() : null));
       place = r?.callerPlace?.query || r?.callerPlace?.name || null;
     } catch (_e) { /* generic line */ }
     if (place) place = place.replace(/\b\p{L}/gu, (c) => c.toUpperCase());
@@ -206,6 +209,8 @@ export function renderPhoneMic(root) {
   let lastQ = null; // the question the caller is answering
   let speaking = false;
   const reasked = new Set();
+  let askPending = false; // the dispatcher asked something outside the script
+  let resumeQ = null;
   const words = (t) => String(t || '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2);
   /** Recognition picked up Thikana's own voice from the speaker. */
   const isEcho = (t) => {
@@ -248,7 +253,9 @@ export function renderPhoneMic(root) {
 
   const sendFinal = async (text) => {
     const detected = detectCallerLang(text);
-    if (detected && detected !== lang) {
+    // Romanized Telugu/Hindi ("Avunu, okaru gayapaddaru") looks like English letters: once the call is in
+    // an Indian language, only another Indian language switches it, never a guess of English.
+    if (detected && detected !== lang && !(detected === 'en-IN' && lang !== 'en-IN')) {
       lang = detected;
       $('#pm-langsel').value = lang;
       localStorage.setItem('thikana-mic-lang', lang);
@@ -259,6 +266,15 @@ export function renderPhoneMic(root) {
     awaiting = null;
     // The caller's words must reach the dispatcher BEFORE Thikana's reply, or the log runs a step ahead.
     await send(text, true);
+    if (askPending) {
+      // Answer to the dispatcher's own question: goes back translated, then the script carries on.
+      askPending = false;
+      send(`__ASKANS__:${text}`, true);
+      const back = resumeQ;
+      resumeQ = null;
+      if (back) say(back); else lastQ = null;
+      return;
+    }
     // Did they answer the question? If not (didn't hear / off-topic), ask it once more, simpler.
     if (lastQ && !confirmedDone && !reasked.has(lastQ) && text !== "I don't know") {
       const q = lastQ;
@@ -414,8 +430,13 @@ export function renderPhoneMic(root) {
     socket.on('connect', () => setState(`Connected · code ${code}`, 'ok'));
     socket.on('connect_error', () => setState('Not paired or no connection. Scan the QR on the dispatcher screen.', 'bad'));
     socket.on('disconnect', () => setState('Connection lost… reconnecting', 'warn'));
-    socket.on('mic:say', () => {
-      // Handled by the phone's own 8-step conversational flow; ignore server-pushed interruptions.
+    socket.on('mic:say', (m) => {
+      // The phone runs its own 8-step script; only the dispatcher's "Ask the caller" questions cut in.
+      if (m?.kind !== 'ask' || !m.text) return;
+      if (!askPending) resumeQ = lastQ; // the script question to come back to
+      askPending = true;
+      voice.stopSpeaking();
+      say(m.text);
     });
       setState(awaiting ? 'Thikana is asking you…' : 'Thikana', 'ok');
 

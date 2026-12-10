@@ -8,7 +8,7 @@
  */
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const GROQ_MODEL = 'llama-3.3-70b-versatile';
+const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 
 const SYSTEM_PROMPT = `You are a calm, empathetic, professional Indian emergency helpline operator (Thikana Emergency).
 You are having a natural one-to-one phone conversation with a caller.

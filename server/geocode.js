@@ -26,6 +26,7 @@ please help emergency accident urgent hurry fast quick come send need ambulance 
 ke ki ka ko paas pass mein main hoon hun hu hai hain se aage peeche pichhe saamne samne baad pehle wala wali wale
 alli iddini iddeeni idini hattira aagide aaythu aagi kade kitta pakkathula pakkam irukken irukkaen iruken nadandhuchu nadanthathu ange inge
 daggara pakkana ventane lo undi unnanu unnamu akkada ikkada tarvata mundu venaka edurugaa
+kindha kinda kinde kindhi meeda meedha mida paina pai lopala bayata upar oopar neeche niche andar bahar kelage kelagade mele melge olage horage keezh keezhe keezha mela mele ulle veliye
 side opposite after before behind between beside next front back left right towards toward from road-side
 umm um uh hmm hello hi haan han nahi na yes no ok okay avunu kaadu ji ha jaldi please call caller
 first second third fourth fifth 1st 2nd 3rd 4th 5th pehla pehli pehle doosra doosri doosre dusra dusre teesra teesri teesre

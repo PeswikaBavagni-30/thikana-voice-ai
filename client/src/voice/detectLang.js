@@ -17,8 +17,8 @@ const SCRIPTS = [
 ];
 
 const WORDS = {
-  'te-IN': ['daggara', 'dagara', 'undi', 'ayyindi', 'jarigindi', 'tarvata', 'taravata', 'pakkana', 'ekkada', 'nenu', 'cheppandi', 'vaipu', 'mundu', 'venaka', 'emi', 'ledu', 'kani', 'andi', 'chesindi', 'velthunna', 'vastunna', 'gudi', 'chettu', 'teliyadu'],
-  'hi-IN': ['ke', 'paas', 'hai', 'hua', 'mein', 'taraf', 'nahi', 'kya', 'yahan', 'wahan', 'gaya', 'aage', 'peeche', 'saamne', 'bahut', 'jaldi', 'bhejo', 'pata', 'mandir', 'raha'],
+  'te-IN': ['daggara', 'dagara', 'undi', 'ayyindi', 'jarigindi', 'tarvata', 'taravata', 'pakkana', 'ekkada', 'nenu', 'cheppandi', 'vaipu', 'mundu', 'venaka', 'emi', 'ledu', 'kani', 'andi', 'chesindi', 'velthunna', 'vastunna', 'gudi', 'chettu', 'teliyadu', 'avunu', 'kaadu', 'kadu', 'okaru', 'evaru', 'gayapaddaru', 'gayam', 'debbalu', 'unna', 'unnaru', 'unnanu', 'nunchi', 'chustunna', 'chusanu', 'ade', 'adi', 'idi', 'kindha', 'kinda', 'meeda', 'paina', 'lopala', 'daatina', 'taruvata', 'veltunnayi', 'vastunnayi', 'chestunna', 'takkuva', 'ekkuva', 'malli', 'enti', 'sare', 'ippudu', 'ikkada', 'akkada', 'raktam', 'padipoyadu', 'guddindi'],
+  'hi-IN': ['ke', 'paas', 'hai', 'hua', 'mein', 'taraf', 'nahi', 'kya', 'yahan', 'wahan', 'gaya', 'aage', 'peeche', 'saamne', 'bahut', 'jaldi', 'bhejo', 'pata', 'mandir', 'raha', 'haan', 'nahin', 'hoon', 'hain', 'ghayal', 'chot', 'khoon', 'neeche', 'upar', 'andar', 'gaadi', 'abhi', 'yeh', 'woh', 'kar', 'rahi', 'thi', 'tha', 'se', 'wala', 'wali'],
   'kn-IN': ['hattira', 'alli', 'ide', 'aagide', 'naanu', 'illi', 'kade', 'munde', 'hindhe', 'gottilla', 'beku', 'banni', 'swalpa'],
   'ta-IN': ['pakkathula', 'pakkam', 'irukku', 'nadandhuchu', 'naan', 'enga', 'inga', 'anga', 'theriyadhu', 'vandhu', 'romba', 'seekiram', 'kitta'],
 };

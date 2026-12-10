@@ -152,9 +152,14 @@ export async function resolveCall(defaultDataset, body = {}) {
 
   // Phase 4: which corridor, and is there a named place? (geocoder)
   let locateText = typeof text === 'string' ? text : '';
-  if (locateText && (process.env.GROQ_API_KEY || process.env.LLM_API_KEY)) {
+  // noLlm: the phone's read-back wants the same answer every time (the LLM rewrite varies run to run).
+  if (locateText && !body.noLlm && (process.env.GROQ_API_KEY || process.env.LLM_API_KEY)) {
     const pred = await predictAccidentLocation(locateText).catch(() => null);
-    if (pred?.accidentQuery) locateText = `${pred.accidentQuery}${pred.direction ? ` ${pred.direction}` : ''}`;
+    // Keep where the caller is: it picks the right branch/toll near them and fills "Caller was at".
+    if (pred?.accidentQuery) {
+      const you = pred.callerQuery && pred.callerQuery !== 'null' ? `I am at ${pred.callerQuery}. ` : '';
+      locateText = `${you}There is an accident near ${pred.accidentQuery}.${pred.direction ? ` ${pred.direction}.` : ''}`;
+    }
   }
   const loc = await locate({
     text: locateText, lang, parsed, answers, phoneLocation, corridorId,
