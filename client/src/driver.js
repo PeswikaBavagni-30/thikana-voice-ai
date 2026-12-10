@@ -164,7 +164,7 @@ export function renderDriverDashboard(root, { user = null } = {}) {
   const params = new URLSearchParams(window.location.search);
   // A logged-in driver is bound to one unit; without auth the crew picks a unit.
   const lockedUnit = user?.role === 'driver' ? user.unitId : null;
-  let unitId = lockedUnit || params.get('unit') || localStorage.getItem('thikana-unit') || 'AMB-01';
+  let unitId = params.get('unit') || lockedUnit || localStorage.getItem('thikana-unit') || 'AMB-01';
 
   root.innerHTML = `
     <div class="drv">
@@ -223,7 +223,6 @@ export function renderDriverDashboard(root, { user = null } = {}) {
     unitSel.innerHTML = units.map((u) => `<option value="${esc(u.id)}">${esc(u.label)}</option>`).join('');
     if (!units.some((u) => u.id === unitId) && units[0]) unitId = units[0].id;
     unitSel.value = unitId;
-    unitSel.disabled = Boolean(lockedUnit);
   }).catch(() => {});
   root.querySelector('#drv-logout')?.addEventListener('click', logout);
 
