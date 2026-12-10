@@ -1276,6 +1276,7 @@ async function bootstrapApp() {
         return convoAnswer(t);
       }
       controlsPanel.setTranscriptText(t);
+      if (/^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara)\b[.!?]*\s*$/i.test(t)) return;
       bottomBar.startTimer();
       return findLocation(t, lang || 'en-IN', 'phone');
     },
