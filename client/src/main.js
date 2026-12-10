@@ -100,17 +100,17 @@ async function bootstrapApp() {
         <details class="more-menu">
           <summary class="tab">More ▾</summary>
           <div class="more-pop">
-            <button id="phone-mic-btn" class="more-item" type="button" title="Speak on your phone; the words appear here">Phone mic</button>
+            <button id="phone-mic-btn" class="more-item" type="button" hidden>Phone mic</button>
             <button id="caller-qr-btn" class="more-item" type="button">Caller QR</button>
-            <button id="demo-btn" type="button" class="more-item" title="Demo controls">Demo controls</button>
-            <a class="more-item" href="/analytics" target="_blank" rel="noopener">Analytics ↗</a>
-            <a class="more-item" href="/erss" target="_blank" rel="noopener">112 receiver (mock) ↗</a>
-            <a class="more-item" href="/admin" target="_blank" rel="noopener">Corridors (add a road) ↗</a>
-            <label class="more-item theme-pick">Theme <select id="theme-select">
+            <button id="demo-btn" type="button" class="more-item" hidden>Demo controls</button>
+            <a class="more-item" href="/analytics" target="_blank" rel="noopener" hidden>Analytics ↗</a>
+            <a class="more-item" href="/erss" target="_blank" rel="noopener" hidden>112 receiver (mock) ↗</a>
+            <a class="more-item" href="/admin" target="_blank" rel="noopener" hidden>Corridors (add a road) ↗</a>
+            <label class="more-item theme-pick" hidden>Theme <select id="theme-select">
               <option value="navy">Navy + Blue</option><option value="teal">Teal medical</option>
               <option value="graphite">Graphite + Indigo</option><option value="light">Light (projector)</option>
               <option value="classic">Classic red</option></select></label>
-            <div class="more-status"><span id="sys-pill" class="sys-pill"><span class="dot"></span><span id="sys-pill-text">Connecting…</span></span></div>
+            <div class="more-status" hidden><span id="sys-pill" class="sys-pill"><span class="dot"></span><span id="sys-pill-text">Connecting…</span></span></div>
           </div>
         </details>
       </nav>
@@ -138,7 +138,7 @@ async function bootstrapApp() {
     <main class="console-grid">
       <aside class="col calls-col">
         <button id="calls-mini" class="calls-mini" type="button" title="Phone calls (none right now)"><span class="calls-mini-icon">📞</span><b id="calls-mini-count">0</b><small>Calls</small></button>
-        <div id="live-calls-panel" class="panel panel-fill"></div>
+        <div id="live-calls-panel" class="panel panel-fill" hidden></div>
       </aside>
       <section id="map-panel" class="col col-map" aria-label="Map"></section>
       <aside class="col col-scroll" id="flow-col">
