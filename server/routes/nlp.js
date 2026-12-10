@@ -8,6 +8,7 @@ import { audit, bus } from '../events.js';
 import { getCorridor } from '../corridors.js';
 import { locate, placeCandidate, placeOrder, preferNamedPlace } from '../locator.js';
 import { isDontKnow, matchDirection, matchRelation, shiftAlongRoad, MAX_QUESTIONS, nextCallQuestion, preferCarriageway, unconfirmedDetails, withDontKnow } from '../callQuestions.js';
+import { predictAccidentLocation } from '../conversationalDispatcher.js';
 
 /**
  * Scores how "location-like" a parse is, to pick the best ASR alternative.
@@ -150,8 +151,13 @@ export async function resolveCall(defaultDataset, body = {}) {
   }
 
   // Phase 4: which corridor, and is there a named place? (geocoder)
+  let locateText = typeof text === 'string' ? text : '';
+  if (locateText && (process.env.GROQ_API_KEY || process.env.LLM_API_KEY)) {
+    const pred = await predictAccidentLocation(locateText).catch(() => null);
+    if (pred?.accidentQuery) locateText = `${pred.accidentQuery}${pred.direction ? ` ${pred.direction}` : ''}`;
+  }
   const loc = await locate({
-    text: typeof text === 'string' ? text : '', lang, parsed, answers, phoneLocation, corridorId,
+    text: locateText, lang, parsed, answers, phoneLocation, corridorId,
   });
   if (loc.route.corridor && loc.route.corridor.id !== dataset.id) {
     dataset = getCorridor(loc.route.corridor.id);
