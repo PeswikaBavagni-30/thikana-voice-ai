@@ -36,7 +36,7 @@ export async function translate(text, to = 'en-IN', { asQuestion = false } = {})
           {
             role: 'system',
             content: asQuestion
-              ? `An emergency dispatcher wants to ask a road-accident caller something. Turn the dispatcher's note ("ask him if he can see the Wipro gate") into ONE short, polite question spoken directly to the caller ("Can you see the Wipro gate?"), in ${lang}, written in ${lang}'s own script. Keep place names as they are. Reply with the question only.`
+              ? `An emergency dispatcher wants to ask a road-accident caller something. The user message is the dispatcher's note about what to ask. Rewrite THAT note, and only that, as ONE short, polite question spoken directly to the caller (turn "ask him if X" into a direct question about X), in ${lang}, written in ${lang}'s own script. Do not add or change any facts, names or places. Reply with the question only.`
               : `Translate into ${lang} for an emergency dispatcher. The input may be romanized Telugu/Hindi/Kannada/Tamil or mixed. Keep place names as they are. Reply with the translation only.`,
           },
           { role: 'user', content: t },

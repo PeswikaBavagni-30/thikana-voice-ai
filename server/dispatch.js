@@ -134,8 +134,31 @@ function verifiedConsoleDestination(d, dataset) {
   const id = String(d.id);
   // Any corridor's landmarks or custom pins, or a place the geocoder returned to this server.
   const pools = allCorridors().length ? allCorridors() : [dataset];
-  const known = pools.flatMap((c) => [...(c.landmarks || []), ...(c.customLandmarks || [])])
-    .find((lm) => String(lm.id) === id) || getPlace(id);
+  const findKnown = (x) => pools.flatMap((c) => [...(c.landmarks || []), ...(c.customLandmarks || [])])
+    .find((lm) => String(lm.id) === x) || getPlace(x);
+  // "Just after SBI Toll Plaza": an estimated spot a short way along the road from a known
+  // landmark (id "offset:<landmark id>:<before|after>:<side>"). Verify the landmark; accept the
+  // spot only when it stays within 600 m of it.
+  const off = id.match(/^offset:(.+):(before|after):[^:]*$/);
+  if (off) {
+    const anchor = findKnown(off[1]);
+    const lat = Number(d.lat);
+    const lon = Number(d.lon);
+    if (!anchor || !Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+    const meters = Math.hypot((lat - anchor.lat) * 111320, (lon - anchor.lon) * 111320 * Math.cos((anchor.lat * Math.PI) / 180));
+    if (meters > 600) return null;
+    const radius = Number(d.radiusMeters);
+    return cleanDestination({
+      id,
+      name: String(d.label || d.name || '').replace(/[<>]/g, '').trim().slice(0, 120) || `${off[2] === 'before' ? 'Just before' : 'Just after'} ${anchor.name}`,
+      type: 'estimated_spot',
+      lat,
+      lon,
+      radiusMeters: Number.isFinite(radius) ? Math.min(Math.max(radius, 0), 5000) : 150,
+      dataSource: anchor.dataSource || 'osm',
+    });
+  }
+  const known = findKnown(id);
   if (!known) return null;
   const radius = Number(d.radiusMeters);
   // Coordinates always come from the server; the label may be the caller's own words
