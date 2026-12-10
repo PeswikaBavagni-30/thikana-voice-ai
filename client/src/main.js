@@ -1270,12 +1270,28 @@ async function bootstrapApp() {
     },
     onFinal: (t, lang) => {
       document.querySelector('.qr-overlay')?.remove();
-      if (state.convo) {
-        state.convo.channel = 'phone';
-        if (lang) state.convo.lang = lang;
-        return convoAnswer(t);
+      if (String(t || '').startsWith('__AI__:')) {
+        const aiText = t.slice(7);
+        controlsPanel.setVoiceStatus(`Thikana: ${aiText}`, 'asking');
+        const log = document.querySelector('#convo-log');
+        if (log) {
+          const row = document.createElement('div');
+          row.className = 'convo-row';
+          row.innerHTML = `<b style="color:#22c55e">Thikana:</b> ${aiText.replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]))}`;
+          log.appendChild(row);
+          log.scrollTop = log.scrollHeight;
+        }
+        return;
       }
       controlsPanel.setTranscriptText(t);
+      const log = document.querySelector('#convo-log');
+      if (log) {
+        const row = document.createElement('div');
+        row.className = 'convo-row';
+        row.innerHTML = `<b style="color:#38bdf8">Caller:</b> ${String(t).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]))}`;
+        log.appendChild(row);
+        log.scrollTop = log.scrollHeight;
+      }
       if (/^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara|హలో|హాయ్|నమస్కారం|నమస్తే|हेलो|हाय|नमस्ते)\s*[.!?]*\s*$/i.test(t)) return;
       bottomBar.startTimer();
       return findLocation(t, lang || 'en-IN', 'phone');

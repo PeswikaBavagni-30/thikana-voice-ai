@@ -147,6 +147,7 @@ export function renderPhoneMic(root) {
       const greet = 'Namaste emergency line';
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = greet;
+      send(`__AI__:${greet}`, true);
       voice.speak(greet, { lang: 'en-IN', onEnd: () => { if (canSpeak) listen(); } });
     } else if (!wasAwaiting && greeted && !assessed) {
       assessed = true;
@@ -154,6 +155,7 @@ export function renderPhoneMic(root) {
       const calm = CALM_LINE[lang] || CALM_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = calm;
+      send(`__AI__:${calm}`, true);
       voice.speak(calm, { lang, onEnd: () => { if (canSpeak) listen(); } });
     } else if (!wasAwaiting && greeted && assessed && !askedLocation) {
       askedLocation = true;
@@ -161,6 +163,7 @@ export function renderPhoneMic(root) {
       const locQ = UNDERSTOOD_LOC_LINE[lang] || UNDERSTOOD_LOC_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = locQ;
+      send(`__AI__:${locQ}`, true);
       voice.speak(locQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
     } else if (!wasAwaiting && greeted && assessed && askedLocation && !askedSide) {
       askedSide = true;
@@ -168,6 +171,7 @@ export function renderPhoneMic(root) {
       const sideQ = SIDE_LINE[lang] || SIDE_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = sideQ;
+      send(`__AI__:${sideQ}`, true);
       voice.speak(sideQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
     } else if (!wasAwaiting && greeted && assessed && askedLocation && askedSide && !askedDirection) {
       askedDirection = true;
@@ -175,6 +179,7 @@ export function renderPhoneMic(root) {
       const dirQ = DIRECTION_LINE[lang] || DIRECTION_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = dirQ;
+      send(`__AI__:${dirQ}`, true);
       voice.speak(dirQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
     } else if (!wasAwaiting && greeted && assessed && askedLocation && askedSide && askedDirection && !askedLandmark) {
       askedLandmark = true;
@@ -182,6 +187,7 @@ export function renderPhoneMic(root) {
       const lmQ = LANDMARK_LINE[lang] || LANDMARK_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = lmQ;
+      send(`__AI__:${lmQ}`, true);
       voice.speak(lmQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
     } else if (!wasAwaiting && greeted && assessed && askedLocation && askedSide && askedDirection && askedLandmark && !askedConfirm) {
       askedConfirm = true;
@@ -190,12 +196,14 @@ export function renderPhoneMic(root) {
       const confirmQ = `${CONFIRM_PREFIX[lang] || CONFIRM_PREFIX['en-IN']}${summary}${CONFIRM_SUFFIX[lang] || CONFIRM_SUFFIX['en-IN']}`;
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = confirmQ;
+      send(`__AI__:${confirmQ}`, true);
       voice.speak(confirmQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
     } else if (!wasAwaiting && askedConfirm && !confirmedDone) {
       confirmedDone = true;
       const helpMsg = HELP_LINE[lang] || HELP_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = helpMsg;
+      send(`__AI__:${helpMsg}`, true);
       voice.speak(helpMsg, { lang });
     }
   };
