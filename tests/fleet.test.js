@@ -26,6 +26,9 @@ const TOLL = { lat: 12.8451, lon: 77.6602, name: 'Electronic City Toll Gate' };
 
 describe('recommendation', () => {
   it('ranks available units by road ETA and excludes busy / off-duty units', async () => {
+    const id = (l) => UNITS.find((u) => u.label === l).id;
+    await call('PATCH', `/api/ambulances/${id('Ambulance C')}/status`, { status: 'busy' });
+    await call('PATCH', `/api/ambulances/${id('Ambulance F')}/status`, { status: 'off_duty' });
     const { status, body } = await call('POST', '/api/ambulances/recommend', { destination: TOLL });
     assert.equal(status, 200);
     assert.ok(body.candidates.length >= 3);
@@ -93,6 +96,7 @@ describe('status and assignment', () => {
   it('busy units cannot be assigned; status can be changed; assigned unit leaves the list', async () => {
     const lm = UNITS.find((u) => u.label === 'Ambulance C');
     const dest = { lat: TOLL.lat, lon: TOLL.lon };
+    await call('PATCH', `/api/ambulances/${lm.id}/status`, { status: 'busy' });
     const busy = await call('POST', '/api/ambulances/assign', { unitId: lm.id, destination: dest });
     assert.equal(busy.status, 409);
 

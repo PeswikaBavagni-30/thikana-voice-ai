@@ -430,5 +430,6 @@ export function mountMapView(container, callbacks = {}) {
     setCandidates,
     resetView,
     invalidateSize: () => map.invalidateSize(),
+    focus: (lat, lon) => map.flyTo([lat, lon], Math.max(map.getZoom(), 16), { duration: 0.6 }),
   };
 }

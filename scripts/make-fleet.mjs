@@ -16,36 +16,13 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const corridorsDir = path.join(root, 'data', 'corridors');
 
 const units = [
-  // Electronic City / Hosur Road, Bengaluru (hand-placed demo positions)
-  { id: 'BLR-EC-01', label: 'Ambulance A', station: 'Electronic City Phase 1 (demo)', city: 'Bengaluru', lat: 12.8462, lon: 77.6715, vehicleType: 'ALS', status: 'available' },
-  { id: 'BLR-EC-02', label: 'Ambulance B', station: 'Electronic City Phase 2 (demo)', city: 'Bengaluru', lat: 12.8385, lon: 77.6555, vehicleType: 'BLS', status: 'available' },
-  { id: 'BLR-EC-03', label: 'Ambulance C', station: 'Kudlu Gate (demo)', city: 'Bengaluru', lat: 12.8801, lon: 77.6452, vehicleType: 'ALS', status: 'busy' },
-  { id: 'BLR-EC-04', label: 'Ambulance D', station: 'Hebbagodi (demo)', city: 'Bengaluru', lat: 12.8318, lon: 77.6702, vehicleType: 'BLS', status: 'available' },
-  { id: 'BLR-EC-05', label: 'Ambulance E', station: 'Begur (demo)', city: 'Bengaluru', lat: 12.8745, lon: 77.6262, vehicleType: 'BLS', status: 'available' },
-  { id: 'BLR-EC-06', label: 'Ambulance F', station: 'Huskur (demo)', city: 'Bengaluru', lat: 12.8262, lon: 77.7012, vehicleType: 'ALS', status: 'off_duty' },
-  { id: 'BLR-EC-07', label: 'Ambulance G', station: 'Bommanahalli (demo)', city: 'Bengaluru', lat: 12.9031, lon: 77.6248, vehicleType: 'ALS', status: 'available' },
-
-  // Across Bengaluru city (hand-placed demo positions near each area)
-  { id: 'BLR-01', label: 'Unit Malleshwaram', station: 'Malleshwaram (demo)', city: 'Bengaluru', lat: 13.0035, lon: 77.57, vehicleType: 'ALS', status: 'available' },
-  { id: 'BLR-02', label: 'Unit Rajajinagar', station: 'Rajajinagar (demo)', city: 'Bengaluru', lat: 12.9915, lon: 77.5525, vehicleType: 'BLS', status: 'available' },
-  { id: 'BLR-03', label: 'Unit Hebbal', station: 'Hebbal (demo)', city: 'Bengaluru', lat: 13.0358, lon: 77.597, vehicleType: 'ALS', status: 'available' },
-  { id: 'BLR-04', label: 'Unit Yelahanka', station: 'Yelahanka (demo)', city: 'Bengaluru', lat: 13.1007, lon: 77.5963, vehicleType: 'BLS', status: 'available' },
-  { id: 'BLR-05', label: 'Unit RT Nagar', station: 'RT Nagar (demo)', city: 'Bengaluru', lat: 13.0213, lon: 77.5946, vehicleType: 'BLS', status: 'busy' },
-  { id: 'BLR-06', label: 'Unit Peenya', station: 'Peenya (demo)', city: 'Bengaluru', lat: 13.0285, lon: 77.5197, vehicleType: 'BLS', status: 'available' },
-  { id: 'BLR-07', label: 'Unit Vijayanagar', station: 'Vijayanagar (demo)', city: 'Bengaluru', lat: 12.9719, lon: 77.534, vehicleType: 'ALS', status: 'available' },
-  { id: 'BLR-08', label: 'Unit Majestic', station: 'Majestic (demo)', city: 'Bengaluru', lat: 12.9767, lon: 77.5713, vehicleType: 'ALS', status: 'available' },
-  { id: 'BLR-09', label: 'Unit Basavanagudi', station: 'Basavanagudi (demo)', city: 'Bengaluru', lat: 12.9416, lon: 77.5737, vehicleType: 'BLS', status: 'available' },
-  { id: 'BLR-10', label: 'Unit Jayanagar', station: 'Jayanagar (demo)', city: 'Bengaluru', lat: 12.9299, lon: 77.5826, vehicleType: 'ALS', status: 'available' },
-  { id: 'BLR-11', label: 'Unit Banashankari', station: 'Banashankari (demo)', city: 'Bengaluru', lat: 12.9255, lon: 77.5468, vehicleType: 'BLS', status: 'off_duty' },
-  { id: 'BLR-12', label: 'Unit MG Road', station: 'MG Road (demo)', city: 'Bengaluru', lat: 12.9756, lon: 77.6066, vehicleType: 'ALS', status: 'available' },
-  { id: 'BLR-13', label: 'Unit Indiranagar', station: 'Indiranagar (demo)', city: 'Bengaluru', lat: 12.9719, lon: 77.6412, vehicleType: 'BLS', status: 'available' },
-  { id: 'BLR-14', label: 'Unit Koramangala', station: 'Koramangala (demo)', city: 'Bengaluru', lat: 12.9352, lon: 77.6245, vehicleType: 'ALS', status: 'available' },
-  { id: 'BLR-15', label: 'Unit HSR Layout', station: 'HSR Layout (demo)', city: 'Bengaluru', lat: 12.9116, lon: 77.6474, vehicleType: 'BLS', status: 'available' },
-  { id: 'BLR-16', label: 'Unit Bellandur', station: 'Bellandur (demo)', city: 'Bengaluru', lat: 12.9304, lon: 77.6784, vehicleType: 'BLS', status: 'busy' },
-  { id: 'BLR-17', label: 'Unit Marathahalli', station: 'Marathahalli (demo)', city: 'Bengaluru', lat: 12.9569, lon: 77.7011, vehicleType: 'ALS', status: 'available' },
-  { id: 'BLR-18', label: 'Unit Whitefield', station: 'Whitefield (demo)', city: 'Bengaluru', lat: 12.9698, lon: 77.75, vehicleType: 'ALS', status: 'available' },
-  { id: 'BLR-19', label: 'Unit KR Puram', station: 'KR Puram (demo)', city: 'Bengaluru', lat: 13.0076, lon: 77.6953, vehicleType: 'BLS', status: 'available' },
-  { id: 'BLR-20', label: 'Unit Kengeri', station: 'Kengeri (demo)', city: 'Bengaluru', lat: 12.9081, lon: 77.4826, vehicleType: 'BLS', status: 'available' },
+  // Six demo ambulances across Bengaluru (hand-placed, fictional)
+  { id: 'BLR-EC-01', label: 'Ambulance A', station: 'Electronic City', city: 'Bengaluru', lat: 12.8462, lon: 77.6715, vehicleType: 'ALS', status: 'available' },
+  { id: 'BLR-SB-02', label: 'Ambulance B', station: 'Silk Board', city: 'Bengaluru', lat: 12.9170, lon: 77.6230, vehicleType: 'BLS', status: 'available' },
+  { id: 'BLR-KR-03', label: 'Ambulance C', station: 'Koramangala', city: 'Bengaluru', lat: 12.9352, lon: 77.6245, vehicleType: 'ALS', status: 'available' },
+  { id: 'BLR-MH-04', label: 'Ambulance D', station: 'Marathahalli', city: 'Bengaluru', lat: 12.9569, lon: 77.7011, vehicleType: 'BLS', status: 'available' },
+  { id: 'BLR-HB-05', label: 'Ambulance E', station: 'Hebbal', city: 'Bengaluru', lat: 13.0358, lon: 77.5970, vehicleType: 'ALS', status: 'available' },
+  { id: 'BLR-MJ-06', label: 'Ambulance F', station: 'Majestic', city: 'Bengaluru', lat: 12.9767, lon: 77.5713, vehicleType: 'BLS', status: 'available' },
 ];
 
 const R = 6371000;
@@ -75,7 +52,7 @@ function along(points, t, off) {
 
 const letters = ['1', '2', '3'];
 for (const dir of fs.readdirSync(corridorsDir).sort()) {
-  if (dir === 'bengaluru-hosur-road') continue; // covered by the hand-placed set
+  if (dir.startsWith('bengaluru')) continue; // Bengaluru: the six hand-placed units
   const metaFile = path.join(corridorsDir, dir, 'meta.json');
   const roadFile = path.join(corridorsDir, dir, 'road.json');
   if (!fs.existsSync(metaFile) || !fs.existsSync(roadFile)) continue;
@@ -84,7 +61,7 @@ for (const dir of fs.readdirSync(corridorsDir).sort()) {
   const pts = road.points || [];
   if (pts.length < 2) continue;
   const short = (s) => String(s || '').replace(/ side$/i, '');
-  [[0.2, 400, 'available', 'BLS', short(road.endA)], [0.55, -400, 'busy', 'ALS', meta.name || dir], [0.9, 400, 'available', 'ALS', short(road.endB)]]
+  [[0.5, 400, 'available', 'ALS', meta.name || dir]]
     .forEach(([t, off, status, vehicleType, near], k) => {
       units.push({
         id: `${dir.toUpperCase().replace(/[^A-Z0-9]+/g, '-').slice(0, 24)}-${letters[k]}`,
