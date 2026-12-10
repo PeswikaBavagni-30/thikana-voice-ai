@@ -17,6 +17,7 @@ import crypto from 'node:crypto';
 import { getCall, handleTurn, newCall, updateCall } from './telephony.js';
 import { jobForCall } from './dispatch.js';
 import { line } from '../client/src/voice/callScript.js';
+import { isConversationalLlmEnabled, runConversationalTurn } from './conversationalDispatcher.js';
 
 const LANGS = new Set(['hi-IN', 'te-IN', 'ta-IN', 'kn-IN', 'ml-IN', 'mr-IN', 'bn-IN', 'gu-IN', 'pa-IN', 'or-IN', 'en-IN']);
 const starts = new Map(); // ip -> { count, resetAt } (stop one client flooding the call queue)
@@ -91,6 +92,42 @@ export function registerCallerRoutes(app, dataset) {
     // Fall back to the first non-empty ASR alternative when the top transcript is empty.
     if (!text && Array.isArray(req.body?.alternatives)) text = String(req.body.alternatives.find(Boolean) || '').slice(0, 500);
     call.partial = '';
+    if (isConversationalLlmEnabled()) {
+      try {
+        call.conversationHistory = call.conversationHistory || [];
+        const resolvedSummary = call.candidates?.[0]?.name
+          ? `${call.candidates[0].name}${call.candidates[0].road ? ` on ${call.candidates[0].road}` : ''}`
+          : null;
+        const llm = await runConversationalTurn({
+          history: call.conversationHistory,
+          callerText: text,
+          resolvedSummary,
+          lang: call.lang,
+        });
+        if (llm?.reply) {
+          call.conversationHistory.push({ role: 'caller', text }, { role: 'dispatcher', text: llm.reply });
+          if (llm.lang) call.lang = llm.lang;
+          const locQuery = [llm.extracted?.accidentLocation, llm.extracted?.direction].filter(Boolean).join(' ');
+          const locOut = locQuery ? await handleTurn(call, locQuery, dataset).catch(() => null) : null;
+          if (llm.confirmed) {
+            call.step = 'done';
+            call.status = 'pending_dispatcher';
+          }
+          return res.json({
+            prompt: llm.reply,
+            end: Boolean(llm.confirmed),
+            step: llm.stage || call.step,
+            lang: call.lang,
+            options: [],
+            candidates: locOut?.candidates || call.candidates || [],
+            extracted: llm.extracted || null,
+            status: call.status,
+          });
+        }
+      } catch (err) {
+        console.warn('[thikana-llm] conversational fallback:', err.message);
+      }
+    }
     const out = await handleTurn(call, text, dataset);
     return res.json({ ...out, status: call.status });
   });
