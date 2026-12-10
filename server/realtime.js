@@ -105,6 +105,12 @@ export function attachRealtime(httpServer, { unitIds = [] } = {}) {
   bus.on('phoneMic', onPhoneMic);
   const onPhoneMicSay = (m) => io.to(`mic:${m.code}`).emit('mic:say', m);
   bus.on('phoneMicSay', onPhoneMicSay);
+  // Talk to control: every console sees both directions; the ambulance hears control's replies.
+  const onRadio = (m) => {
+    io.to('dispatchers').emit('radio', m);
+    if (m.from === 'control') io.to(`unit:${m.unitId}`).emit('radio', m);
+  };
+  bus.on('radio', onRadio);
   bus.on('call', onCall);
   bus.on('job', onJob);
   bus.on('audit', onAudit);
@@ -114,6 +120,7 @@ export function attachRealtime(httpServer, { unitIds = [] } = {}) {
     bus.off('call', onCall);
     bus.off('phoneMic', onPhoneMic);
     bus.off('phoneMicSay', onPhoneMicSay);
+    bus.off('radio', onRadio);
     bus.off('job', onJob);
     bus.off('audit', onAudit);
     bus.off('unitLocation', onUnitLocation);

@@ -43,6 +43,7 @@ import { initTracking } from './tracking.js';
 import { registerFleetRoutes } from './fleet.js';
 import { registerRoadExtrasRoutes } from './roadExtras.js';
 import { registerAnswerCheckRoutes } from './answerCheck.js';
+import { registerTalkRoutes } from './talk.js';
 import { registerHandoffRoutes } from './handoff.js';
 import { initCorridors, listCorridors } from './corridors.js';
 import { geocoderMode } from './geocode.js';
@@ -301,6 +302,7 @@ export function createApp(options = {}) {
   registerFleetRoutes(app, { dispatcherOnly, anyStaff: requireRole('dispatcher', 'driver'), dataset });
   registerRoadExtrasRoutes(app);
   registerAnswerCheckRoutes(app);
+  registerTalkRoutes(app, { dispatcherOnly, driverOnly: requireRole('driver') });
   registerCallerRoutes(app, dataset);
   registerPhoneMicRoutes(app, { dispatcherOnly });
   initTracking(dataset);

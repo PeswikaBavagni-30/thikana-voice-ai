@@ -1458,13 +1458,42 @@ async function bootstrapApp() {
           log.style.cssText = 'margin-top:10px;max-height:220px;overflow-y:auto;background:#0b1018;border:1px solid #1e2736;border-radius:8px;padding:10px;font-size:12px;display:flex;flex-direction:column;gap:6px';
           log.innerHTML = '<div style="font-size:10px;font-weight:700;color:#8b98a9;letter-spacing:.05em">CONVERSATION</div>';
           host.appendChild(log);
+          // Ask the caller: the dispatcher speaks (Wispr Flow) in English; Thikana asks in the caller's language.
+          const ask = document.createElement('form');
+          ask.id = 'ask-caller';
+          ask.className = 'ask-caller';
+          ask.innerHTML = '<input id="ask-caller-input" autocomplete="off" placeholder="🎙 Ask the caller… (speak with Wispr Flow, in English)"><button type="submit">Ask</button>';
+          host.appendChild(ask);
+          ask.addEventListener('submit', async (ev) => {
+            ev.preventDefault();
+            const inp = ask.querySelector('input');
+            const q = inp.value.trim();
+            const code = phoneMicCode();
+            if (!q || !code) return;
+            inp.value = '';
+            inp.placeholder = 'Translating…';
+            const r = await fetch('/api/ask-caller', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, text: q, lang: window.__thikanaCallerLang || 'en-IN' }) })
+              .then((x) => (x.ok ? x.json() : null)).catch(() => null);
+            inp.placeholder = '🎙 Ask the caller… (speak with Wispr Flow, in English)';
+            if (!r) { appendConvo('Dispatcher', `${q} (not sent: phone not connected)`); return; }
+            appendConvo('Dispatcher', q);
+          });
         }
         const row = document.createElement('div');
-        const color = role === 'Thikana' ? '#22c55e' : '#38bdf8';
+        const color = role === 'Thikana' ? '#22c55e' : role === 'Dispatcher' ? '#f59e0b' : role.startsWith('Caller (') ? '#a5b4fc' : '#38bdf8';
         row.innerHTML = `<b style="color:${color}">${role}:</b> ${String(msg).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]))}`;
         log.appendChild(row);
         log.scrollTop = log.scrollHeight;
       };
+      if (String(t || '').startsWith('__ASKANS__:')) {
+        // The caller's answer to the dispatcher's own question, in English.
+        const said = t.slice(11);
+        fetch('/api/translate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: said, to: 'en-IN' }) })
+          .then((x) => (x.ok ? x.json() : null)).catch(() => null)
+          .then((r) => appendConvo('Caller (in English)', r?.text || said));
+        return;
+      }
+      if (!String(t || '').startsWith('__') && lang) window.__thikanaCallerLang = lang;
       if (t === '__FIX__') {
         // Caller said the read-back was wrong: keep only the injury line (the 2nd), drop every line that named the old place.
         const rows = [...document.querySelectorAll('#phone-convo-log > div')].filter((d) => (d.textContent || '').startsWith('Caller:'));
@@ -1725,6 +1754,57 @@ async function bootstrapApp() {
     }
   });
   fetch('/api/units').then((r) => r.json()).then(({ units = [] }) => units.forEach((x) => { unitLabels[x.id] = x.label; })).catch(() => {});
+
+  // ---- Talk to control: the ambulance crew and the dispatcher, by voice. ----
+  let radioUnit = null; // who the dispatcher is talking to: last driver who spoke, else the assigned ambulance
+  realtime.on('job:update', (j) => {
+    // An ambulance accepted this call's job: open the radio to it.
+    if (j?.id && j.id === bottomBar.currentJobId() && ['assigned', 'accepted', 'en_route'].includes(j.status)) {
+      radioUnit = j.unitId;
+      radio.hidden = false;
+      radioTo();
+    }
+  });
+  const radio = document.createElement('section');
+  radio.id = 'radio-panel';
+  radio.className = 'radio-panel';
+  radio.hidden = true;
+  radio.innerHTML = `<header><b>📻 Ambulance radio</b><span id="radio-to"></span><button type="button" id="radio-x" aria-label="Hide">✕</button></header>
+    <div id="radio-log" class="radio-log"></div>
+    <form id="radio-form"><input id="radio-input" autocomplete="off" placeholder="🎙 Reply to the driver (Wispr Flow)…"><button type="submit">Send</button></form>`;
+  document.body.appendChild(radio);
+  const radioLog = radio.querySelector('#radio-log');
+  const radioLine = (who, text) => {
+    const row = document.createElement('div');
+    row.className = `radio-row ${who === 'Control' ? 'me' : ''}`;
+    row.innerHTML = `<b></b> <span></span>`;
+    row.querySelector('b').textContent = `${who}:`;
+    row.querySelector('span').textContent = text;
+    radioLog.appendChild(row);
+    radioLog.scrollTop = radioLog.scrollHeight;
+  };
+  const radioTo = () => { radio.querySelector('#radio-to').textContent = radioUnit ? ` → ${unitLabels[radioUnit] || radioUnit}` : ''; };
+  radio.querySelector('#radio-x').addEventListener('click', () => { radio.hidden = true; });
+  realtime.on('radio', (m) => {
+    const name = unitLabels[m.unitId] || m.unitId;
+    if (m.from === 'driver') {
+      radioUnit = m.unitId;
+      radio.hidden = false;
+      radioLine(`🚑 ${name}`, m.text);
+      try { speakPrompt(`${name} says: ${m.text}`); } catch (_e) { /* no voice */ }
+    } else {
+      radioLine('Control', m.text);
+    }
+    radioTo();
+  });
+  radio.querySelector('#radio-form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const inp = radio.querySelector('#radio-input');
+    const text = inp.value.trim();
+    if (!text || !radioUnit) return;
+    inp.value = '';
+    await fetch('/api/radio/reply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ unitId: radioUnit, text }) }).catch(() => {});
+  });
   realtime.on('connect', refreshDispatch);
   window.setInterval(refreshDispatch, 15000);
 

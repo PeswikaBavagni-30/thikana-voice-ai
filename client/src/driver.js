@@ -9,6 +9,7 @@ import 'leaflet/dist/leaflet.css';
 import { jobTimelineHtml } from './components/bottomBar.js';
 import { connectRealtime, logout } from './session.js';
 import { ambulanceIcon, formatDistance, formatEta } from './components/ambulanceMarker.js';
+import { createVoiceEngine, isSpeechRecognitionSupported } from './voice/voiceEngine.js';
 
 const esc = (t) =>
   String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -172,9 +173,68 @@ export function renderDriverDashboard(root, { user = null } = {}) {
       ${topHtml(true)}
       <div class="drv-online"><span class="live-dot"></span><span id="drv-online-text">Online</span>${user ? ' · <button id="drv-logout" class="drv-link" type="button">Log out</button>' : ''}</div>
       <main id="drv-main" class="drv-main"></main>
+      <section id="drv-talk" class="drv-talk" aria-label="Talk to control">
+        <div id="drv-talk-log" class="drv-talk-log"></div>
+        <form id="drv-talk-form" class="drv-talk-form">
+          <button id="drv-talk-mic" type="button" class="drv-talk-mic" aria-label="Hold to talk to control">🎙</button>
+          <input id="drv-talk-input" autocomplete="off" placeholder="Talk to control… (or Wispr Flow keyboard)">
+          <button type="submit">Send</button>
+        </form>
+      </section>
       <button id="drv-duty" class="drv-duty" type="button"><b>Go on duty</b><span>Tap once so the siren can sound when a job arrives</span></button>
     </div>`;
   const mainEl = root.querySelector('#drv-main');
+
+  // ---- Talk to control: speak, it goes to the dispatcher; control's reply is spoken out loud (hands-free). ----
+  const talkVoice = createVoiceEngine();
+  const talkLog = root.querySelector('#drv-talk-log');
+  const talkInput = root.querySelector('#drv-talk-input');
+  const talkMic = root.querySelector('#drv-talk-mic');
+  const talkLine = (who, text) => {
+    const row = document.createElement('div');
+    row.className = `drv-talk-row ${who === 'You' ? 'me' : ''}`;
+    row.innerHTML = '<b></b> <span></span>';
+    row.querySelector('b').textContent = `${who}:`;
+    row.querySelector('span').textContent = text;
+    talkLog.appendChild(row);
+    talkLog.scrollTop = talkLog.scrollHeight;
+  };
+  const talkSend = async (text) => {
+    const t = String(text || '').trim();
+    if (!t) return;
+    talkLine('You', t);
+    const r = await fetch('/api/driver/talk', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ unitId, text: t }) }).catch(() => null);
+    if (!r?.ok) talkLine('⚠', 'Not sent. Check the connection.');
+  };
+  root.querySelector('#drv-talk-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    talkSend(talkInput.value);
+    talkInput.value = '';
+  });
+  let talking = false;
+  if (!isSpeechRecognitionSupported()) talkMic.disabled = true;
+  talkMic.addEventListener('click', () => {
+    if (talking) { talkVoice.finishListening(); return; }
+    talkVoice.stopSpeaking();
+    talking = true;
+    talkMic.classList.add('on');
+    talkInput.placeholder = 'Listening… tap 🎙 when done';
+    const done = () => { talking = false; talkMic.classList.remove('on'); talkInput.placeholder = 'Talk to control… (or Wispr Flow keyboard)'; };
+    talkVoice.startListening({
+      lang: 'en-IN',
+      pauseMs: 2500,
+      onInterim: (t) => { talkInput.value = t; },
+      onFinal: ({ transcript }) => { done(); talkInput.value = ''; talkSend(transcript); },
+      onSilence: () => { talkVoice.stopListening(); done(); },
+      onError: () => done(),
+      onEnd: () => done(),
+    });
+  });
+  const hearControl = (m) => {
+    if (m?.unitId !== unitId || m.from !== 'control') return;
+    talkLine('Control', m.text);
+    talkVoice.speak(`Control: ${m.text}`, { lang: 'en-IN' });
+  };
   const dutyBtn = root.querySelector('#drv-duty');
   dutyBtn.addEventListener('click', () => { const c = ctx(); c?.resume(); dutyBtn.remove(); });
   let sirenTimer = null;
@@ -243,6 +303,7 @@ export function renderDriverDashboard(root, { user = null } = {}) {
     socket.on('job:update', (j) => { if (j.unitId === unitId) poll(); });
     socket.on('unit:location', (u) => { if (u.unitId === unitId) card?.setAmbulance({ ...u.position, etaSeconds: u.etaSeconds, distanceMeters: u.distanceMeters }); });
     socket.on('connect', poll);
+    socket.on('radio', hearControl);
   }
 
   unitSel.addEventListener('change', () => {
