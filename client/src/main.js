@@ -1293,6 +1293,12 @@ async function bootstrapApp() {
         const aiText = t.slice(7);
         controlsPanel.setVoiceStatus(`Thikana: ${aiText}`, 'asking');
         appendConvo('Thikana', aiText);
+        if (/arrange help immediately|వెంటనే సహాయం|तुरंत मदद|ತಕ್ಷಣ ಸಹಾಯ|உடனடியாக உதவி/i.test(aiText)) {
+          setTimeout(() => {
+            const btn = document.querySelector('#locate-btn') || document.querySelector('button.btn-primary');
+            btn?.click();
+          }, 10000);
+        }
         return;
       }
       controlsPanel.setTranscriptText(t);
