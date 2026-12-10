@@ -786,6 +786,8 @@ async function bootstrapApp() {
   }
 
   function renderConvoLog() {
+    root.querySelector('#convo-log')?.remove();
+    return;
     const host = root.querySelector('#result-panel');
     if (!host) return;
     let el = host.querySelector('#convo-log');
