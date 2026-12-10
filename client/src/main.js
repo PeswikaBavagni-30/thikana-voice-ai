@@ -1294,7 +1294,6 @@ async function bootstrapApp() {
       }
       if (/^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara|హలో|హాయ్|నమస్కారం|నమస్తే|हेलो|हाय|नमस्ते)\s*[.!?]*\s*$/i.test(t)) return;
       bottomBar.startTimer();
-      return findLocation(t, lang || 'en-IN', 'phone');
     },
   };
   // A bookmarked phone link works straight away: the console pairs on load with the same code.
