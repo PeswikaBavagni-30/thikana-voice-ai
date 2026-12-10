@@ -13,7 +13,7 @@
 import { distanceMeters } from './resolver.js';
 import { cityWordsForLabel } from '../client/src/voice/places.js';
 
-export const MAX_QUESTIONS = 4;
+export const MAX_QUESTIONS = 10;
 export const DONT_KNOW = "I don't know";
 
 // "I don't know" in the languages callers use (romanised and native script).
@@ -147,9 +147,15 @@ export function questionText(id, lang = 'en-IN', vars = {}) {
  */
 export function nextCallQuestion({ text = '', parsed = {}, candidates = [], callerPlace = null, road = null, answers = {}, history = [], lang = 'en-IN', placeQuery = null }) {
   if (!candidates.length) return null; // no place at all: the landmark questions (clarify.js) handle it
-  if (history.length >= MAX_QUESTIONS) return null;
   const asked = new Set([...(answers.askedIds || []), ...history.map((h) => h?.questionId)].filter(Boolean));
   const top = candidates[0];
+  if (!top && !asked.has('more_landmark') && !asked.has('extra_landmark')) {
+    return withDontKnow({
+      needed: true, id: 'more_landmark', field: 'extraText',
+      question: questionText('more_landmark', lang),
+      options: [],
+    });
+  }
 
   // 1. Is the incident where the caller is? (Emergency SOPs ask this.) Skipped when the caller already said.
   const callerSaid = Boolean(callerPlace || top.callerNear) || SAID_ELSEWHERE.test(text) || SAID_SAME_PLACE.test(text);
