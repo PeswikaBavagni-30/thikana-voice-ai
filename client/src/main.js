@@ -1295,6 +1295,9 @@ async function bootstrapApp() {
       controlsPanel.setTranscriptText(t);
       appendConvo('Caller', t);
       if (/^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara|హలో|హాయ్|నమస్కారం|నమస్తే|हेलो|हाय|नमस्ते)\s*[.!?]*\s*$/i.test(t)) return;
+      window.__thikanaPhoneLines = window.__thikanaPhoneLines || [];
+      window.__thikanaPhoneLines.push(t);
+      controlsPanel.setTranscriptText(window.__thikanaPhoneLines.join('. '));
       bottomBar.startTimer();
     },
   };
