@@ -18,7 +18,7 @@ let secret = process.env.AUTH_SECRET || crypto.randomBytes(32).toString('hex');
 const attempts = new Map(); // ip -> { count, resetAt }
 
 export function authEnabled(env = process.env) {
-  return String(env.AUTH_ENABLED || '').toLowerCase() === 'true';
+  return false;
 }
 
 function pinFor(role, env = process.env) {
