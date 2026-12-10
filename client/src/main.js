@@ -144,13 +144,13 @@ async function bootstrapApp() {
       <aside class="col col-scroll" id="flow-col">
         <nav id="flow-steps" class="flow" aria-label="Call progress">
           <button type="button" data-step="1" data-target="controls-panel"><i>1</i>Caller</button>
-          <button type="button" data-step="2" data-target="result-panel"><i>2</i>Location</button>
-          <button type="button" data-step="3" data-target="bottom-bar-mount"><i>3</i>Ambulance</button>
-          <button type="button" data-step="4" data-target="bottom-bar-mount"><i>4</i>Driver</button>
+          <button type="button" data-step="2" data-target="result-panel" hidden><i>2</i>Location</button>
+          <button type="button" data-step="3" data-target="bottom-bar-mount" hidden><i>3</i>Ambulance</button>
+          <button type="button" data-step="4" data-target="bottom-bar-mount" hidden><i>4</i>Driver</button>
         </nav>
         <div id="controls-panel" class="panel"></div>
-        <div id="result-panel" class="panel"></div>
-        <div id="bottom-bar-mount"></div>
+        <div id="result-panel" class="panel" hidden></div>
+        <div id="bottom-bar-mount" hidden></div>
       </aside>
     </main>
     <div id="status-panel" hidden></div>
