@@ -476,19 +476,7 @@ async function bootstrapApp() {
     }
     const host = root.querySelector('#result-panel');
     let el = host.querySelector('#route-note');
-    const cands = state.candidates || [];
-    if (!cands.length) { el?.remove(); return; }
-    if (!el) {
-      el = document.createElement('div');
-      el.id = 'route-note';
-      el.className = 'route-note';
-      host.prepend(el);
-    }
-    el.innerHTML = `<div style="font-size:10px;font-weight:700;color:#8b98a9;letter-spacing:.05em;margin-bottom:6px">MATCHING LOCATIONS</div>` +
-      cands.slice(0, 4).map((c, i) => {
-        const pct = Math.round((typeof c.placeScore === 'number' ? c.placeScore : (c.confidence || 0)) * 100);
-        return `<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-size:12px"><span>#${i + 1} ${String(c.name || '').replace(/[<>&"]/g, '')}</span><b style="color:#22c55e">${pct}%</b></div>`;
-      }).join('');
+    el?.remove();
     return;
     if (!el) {
       el = document.createElement('div');
