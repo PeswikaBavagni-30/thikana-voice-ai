@@ -11,6 +11,30 @@ import { io } from 'socket.io-client';
 import { createVoiceEngine, isSpeechRecognitionSupported } from './voice/voiceEngine.js';
 import { LANGS } from './voice/callScript.js';
 import { detectCallerLang } from './voice/detectLang.js';
+import { buildReadback } from './voice/readback.js';
+
+/** A clean read-back from what the caller said: who is where, road, side, direction. */
+async function cleanReadback(notes, lang) {
+  const text = notes.join('. ');
+  const opposite = /opposite|other side|across|avatali|edurugaa|saamne|doosri taraf|ಎದುರು|எதிர்/i.test(text);
+  const towards = (text.match(/\btow[a-z]*\s+([\p{L}]+(?:\s+[\p{L}]+)?)/iu) || [])[1];
+  let r = null;
+  try {
+    r = await fetch('/api/resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, lang }) }).then((x) => (x.ok ? x.json() : null));
+  } catch (_e) { /* offline: words only */ }
+  const top = r?.candidates?.[0];
+  const place = r?.route?.placeQuery || top?.name;
+  if (!place) return null;
+  const dir = towards || (r?.parsed?.direction && r.parsed.direction !== 'highway' ? r.parsed.direction.replace(/\s+side$/i, '') : null);
+  const nice = (w) => (w ? w.replace(/\b\p{L}/gu, (c) => c.toUpperCase()) : w);
+  return buildReadback({
+    you: r?.callerPlace?.name ? { kind: 'at', name: r.callerPlace.query || r.callerPlace.name } : null,
+    place: /^(the|a)\s/i.test(place) ? place : `the ${place}`,
+    road: top?.roadName || r?.route?.corridor?.road?.name || r?.route?.corridor?.name || null,
+    opposite,
+    towards: nice(dir),
+  }, lang);
+}
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -130,7 +154,7 @@ export function renderPhoneMic(root) {
     'en-IN': 'Thank you, we will arrange help immediately. Please stay on the line.',
   };
 
-  const sendFinal = (text) => {
+  const sendFinal = async (text) => {
     const detected = detectCallerLang(text);
     if (detected && detected !== lang) {
       lang = detected;
@@ -192,8 +216,9 @@ export function renderPhoneMic(root) {
     } else if (!wasAwaiting && greeted && assessed && askedLocation && askedSide && askedDirection && askedLandmark && !askedConfirm) {
       askedConfirm = true;
       callerNotes.push(text);
-      const summary = callerNotes.join(', ');
-      const confirmQ = `${CONFIRM_PREFIX[lang] || CONFIRM_PREFIX['en-IN']}${summary}${CONFIRM_SUFFIX[lang] || CONFIRM_SUFFIX['en-IN']}`;
+      const notes = callerNotes.filter((n) => !/^\s*(no|nope|nothing|none|ledu|ledhu|nahi|nahin|illa|illai)\s*[.!]*\s*$/i.test(n));
+      const clean = await cleanReadback(notes, lang);
+      const confirmQ = clean || `${CONFIRM_PREFIX[lang] || CONFIRM_PREFIX['en-IN']}${notes.slice(0, 2).join(' ')}${CONFIRM_SUFFIX[lang] || CONFIRM_SUFFIX['en-IN']}`;
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = confirmQ;
       send(`__AI__:${confirmQ}`, true);

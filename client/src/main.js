@@ -1366,6 +1366,8 @@ async function bootstrapApp() {
       }
       controlsPanel.setTranscriptText(t);
       appendConvo('Caller', t);
+      // A phone-mic call is live from its first word ("hello"): count it and open the calls column.
+      if (!window.__thikanaPhoneLive) { window.__thikanaPhoneLive = true; refreshDispatch(); }
       if (/^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara|హలో|హాయ్|నమస్కారం|నమస్తే|हेलो|हाय|नमस्ते)\s*[.!?]*\s*$/i.test(t)) return;
       window.__thikanaPhoneLines = window.__thikanaPhoneLines || [];
       window.__thikanaPhoneLines.push(t);
@@ -1529,6 +1531,7 @@ async function bootstrapApp() {
       <a href="/analytics" target="_blank" rel="noopener" class="case-sum-a">Open analytics ↗</a>`;
   }
   function finishCaseClose() {
+    window.__thikanaPhoneLive = false;
     state.callStartedAt = null;
     clearTimeout(closeTimer);
     closeTimer = null;
@@ -1536,6 +1539,7 @@ async function bootstrapApp() {
     root.querySelector('#clear-transcript-btn')?.click();
   }
   root.querySelector('#case-close-now').addEventListener('click', finishCaseClose);
+  root.querySelector('#clear-transcript-btn')?.addEventListener('click', () => { window.__thikanaPhoneLive = false; window.__thikanaPhoneLines = []; refreshDispatch(); });
   root.querySelector('#case-close-keep').addEventListener('click', () => {
     clearTimeout(closeTimer);
     closeTimer = null;
@@ -1556,7 +1560,7 @@ async function bootstrapApp() {
       root.querySelector('#ops-pending').textContent = String(jobs.filter((j) => j.status === 'assigned').length);
       root.querySelector('#ops-enroute').textContent = String(jobs.filter((j) => j.status === 'accepted').length);
       const calls = await fetch('/api/live-calls').then((r) => (r.ok ? r.json() : { calls: [] })).catch(() => ({ calls: [] }));
-      const liveCount = (calls.calls || []).filter((c) => !['ended', 'closed', 'completed'].includes(c.status)).length;
+      const liveCount = (calls.calls || []).filter((c) => !['ended', 'closed', 'completed'].includes(c.status)).length + (window.__thikanaPhoneLive ? 1 : 0);
       root.querySelector('#ops-calls').textContent = String(liveCount);
       root.querySelector('#calls-mini-count').textContent = String(liveCount);
       // No phone call: the calls column folds to a thin strip; a call opens it again.
