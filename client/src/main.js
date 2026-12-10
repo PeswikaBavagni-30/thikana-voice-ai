@@ -263,7 +263,7 @@ async function bootstrapApp() {
   function syncUI() {
     urgentHeaderEl.hidden = !state.parsed?.urgent;
     controlsPanel.renderParsedClues(state.parsed);
-    controlsPanel.renderReadback(state.readbackText);
+    controlsPanel.renderReadback(null);
     controlsPanel.renderUncertain(state.uncertainMessage, state.supportingReferences);
     controlsPanel.renderClarification(state.clarification);
 
