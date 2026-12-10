@@ -188,20 +188,7 @@ export function nextCallQuestion({ text = '', parsed = {}, candidates = [], call
     });
   }
 
-  // 3. Before / after / right at the landmark: 100–300 m on a highway. Asked once the travel
-  //    direction is known (before/after only means something along the traffic), and only when
-  //    the caller did not already say it.
-  const lmName = placeQuery || top.name;
-  if (road && direction && lmName && !top.anchorOffset && !answers.relation && !SAID_RELATION.test(text)
-      && !asked.has('incident_relation')) {
-    return withDontKnow({
-      needed: true, id: 'incident_relation', field: 'relation',
-      question: questionText('incident_relation', lang, { lm: lmName }),
-      options: ['Just before it', 'Just after it', 'Right at it'],
-    });
-  }
-
-  // 4. A weak or scattered match: one more landmark narrows it down.
+  // 3. A weak or scattered match (or missing landmark): one more landmark narrows it down.
   if ((strength(top) < 0.6 || scattered(candidates)) && !asked.has('more_landmark') && !asked.has('extra_landmark')) {
     return withDontKnow({
       needed: true, id: 'more_landmark', field: 'extraText',
