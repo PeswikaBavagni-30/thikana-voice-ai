@@ -194,6 +194,43 @@ export function renderPhoneMic(root) {
     'en-IN': 'Thank you, we will arrange help immediately. Please stay on the line.',
   };
 
+  const GREET_LINE = {
+    'te-IN': 'నమస్తే, ఇది ఎమర్జెన్సీ లైన్. ఏం జరిగింది, చెప్పండి.',
+    'hi-IN': 'नमस्ते, यह इमरजेंसी लाइन है। बताइए, क्या हुआ है?',
+    'kn-IN': 'ನಮಸ್ಕಾರ, ಇದು ತುರ್ತು ಲೈನ್. ಏನಾಯಿತು, ಹೇಳಿ.',
+    'ta-IN': 'வணக்கம், இது அவசர உதவி லைன். என்ன நடந்தது, சொல்லுங்கள்.',
+    'en-IN': 'Namaste, this is the emergency line. Tell me what happened.',
+  };
+
+  // ---- Thikana speaks. The mic opens while it speaks, so the caller can cut in (barge-in). ----
+  let lastQ = null; // the question the caller is answering
+  let speaking = false;
+  const reasked = new Set();
+  const words = (t) => String(t || '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2);
+  /** Recognition picked up Thikana's own voice from the speaker. */
+  const isEcho = (t) => {
+    const w = words(t);
+    if (!w.length || !lastQ) return false;
+    const q = new Set(words(lastQ));
+    return w.filter((x) => q.has(x)).length / w.length >= 0.6;
+  };
+  function say(q, { listenAfter = true } = {}) {
+    lastQ = listenAfter ? q : null;
+    $('#pm-prompt').hidden = false;
+    $('#pm-prompt').textContent = q;
+    send(`__AI__:${q}`, true);
+    speaking = true;
+    voice.speak(q, {
+      lang,
+      onEnd: () => {
+        speaking = false;
+        if (listenAfter && canSpeak && !listening) listen();
+      },
+    });
+    // Barge-in: listen while speaking, after a short gap so the first words are not taken as echo.
+    if (listenAfter && canSpeak) setTimeout(() => { if (speaking && !listening) listen(); }, 700);
+  }
+
   const readBack = async () => {
     askedConfirm = true;
       const notes = callerNotes.filter((n) => !/^\s*(no|nope|nothing|none|ledu|ledhu|nahi|nahin|illa|illai)\s*[.!]*\s*$/i.test(n));
@@ -206,8 +243,7 @@ export function renderPhoneMic(root) {
       const confirmQ = clean || `${CONFIRM_PREFIX[lang] || CONFIRM_PREFIX['en-IN']}${notes.slice(0, 2).join(' ')}${CONFIRM_SUFFIX[lang] || CONFIRM_SUFFIX['en-IN']}`;
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = confirmQ;
-      send(`__AI__:${confirmQ}`, true);
-      voice.speak(confirmQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
+      say(confirmQ);
   };
 
   const sendFinal = async (text) => {
@@ -223,24 +259,37 @@ export function renderPhoneMic(root) {
     awaiting = null;
     // The caller's words must reach the dispatcher BEFORE Thikana's reply, or the log runs a step ahead.
     await send(text, true);
+    // Did they answer the question? If not (didn't hear / off-topic), ask it once more, simpler.
+    if (lastQ && !confirmedDone && !reasked.has(lastQ) && text !== "I don't know") {
+      const q = lastQ;
+      const c = await fetch('/api/answer-check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, answer: text, lang }) })
+        .then((x) => (x.ok ? x.json() : null)).catch(() => null);
+      if (c && c.ok === false) {
+        const again = c.reask || q;
+        reasked.add(q);
+        reasked.add(again);
+        say(again);
+        return;
+      }
+    }
     const isGreeting = /^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara|హలో|హాయ్|నమస్కారం|నమస్తే|हेलो|हाय|नमस्ते)\s*[.!?]*\s*$/i.test(text);
     // A panicking caller may skip "hello" and go straight to the accident: start the script there.
     if (!wasAwaiting && !greeted && !isGreeting) greeted = true;
     if (!wasAwaiting && /^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara|హలో|హాయ్|నమస్కారం|నమస్తే|हेलो|हाय|नमस्ते)\s*[.!?]*\s*$/i.test(text)) {
       greeted = true;
-      const greet = 'Namaste emergency line';
+      const greetLang = detectCallerLang(text) || lang;
+      if (greetLang !== lang) { lang = greetLang; $('#pm-langsel').value = lang; localStorage.setItem('thikana-mic-lang', lang); }
+      const greet = GREET_LINE[lang] || GREET_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = greet;
-      send(`__AI__:${greet}`, true);
-      voice.speak(greet, { lang: 'en-IN', onEnd: () => { if (canSpeak) listen(); } });
+      say(greet);
     } else if (!wasAwaiting && greeted && !assessed) {
       assessed = true;
       callerNotes.push(text);
       const calm = CALM_LINE[lang] || CALM_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = calm;
-      send(`__AI__:${calm}`, true);
-      voice.speak(calm, { lang, onEnd: () => { if (canSpeak) listen(); } });
+      say(calm);
     } else if (!wasAwaiting && greeted && assessed && !askedLocation) {
       askedLocation = true;
       callerNotes.push(text);
@@ -248,24 +297,21 @@ export function renderPhoneMic(root) {
       const locQ = UNDERSTOOD_LOC_LINE[lang] || UNDERSTOOD_LOC_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = locQ;
-      send(`__AI__:${locQ}`, true);
-      voice.speak(locQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
+      say(locQ);
     } else if (!wasAwaiting && greeted && assessed && askedLocation && !askedSide) {
       askedSide = true;
       callerNotes.push(text);
       const sideQ = await sideLine();
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = sideQ;
-      send(`__AI__:${sideQ}`, true);
-      voice.speak(sideQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
+      say(sideQ);
     } else if (!wasAwaiting && greeted && assessed && askedLocation && askedSide && !askedDirection) {
       askedDirection = true;
       callerNotes.push(text);
       const dirQ = DIRECTION_LINE[lang] || DIRECTION_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = dirQ;
-      send(`__AI__:${dirQ}`, true);
-      voice.speak(dirQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
+      say(dirQ);
     } else if (!wasAwaiting && greeted && assessed && askedLocation && askedSide && askedDirection && !askedLandmark) {
       callerNotes.push(text);
       if (currentExtra) extraAnswers[currentExtra.type] = readExtraAnswer(currentExtra, text);
@@ -280,9 +326,8 @@ export function renderPhoneMic(root) {
         $('#pm-prompt').hidden = false;
         $('#pm-prompt').textContent = exQ;
         $('#pm-opts').innerHTML = `<button type="button" class="pm-opt">I don't know</button>`;
-        $('#pm-opts').querySelector('button').addEventListener('click', () => { voice.stopSpeaking(); voice.stopListening?.(); sendFinal("I don't know"); });
-        send(`__AI__:${exQ}`, true);
-        voice.speak(exQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
+        $('#pm-opts').querySelector('button').addEventListener('click', () => { voice.stopSpeaking(); speaking = false; voice.stopListening?.(); setListening(false); sendFinal("I don't know"); });
+        say(exQ);
         return;
       }
       askedLandmark = true;
@@ -290,8 +335,7 @@ export function renderPhoneMic(root) {
       const lmQ = LANDMARK_LINE[lang] || LANDMARK_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = lmQ;
-      send(`__AI__:${lmQ}`, true);
-      voice.speak(lmQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
+      say(lmQ);
     } else if (!wasAwaiting && askedConfirm && !confirmedDone && !fixing && fixes < 2 && NO_RE.test(text)) {
       fixing = true;
       fixes += 1;
@@ -299,8 +343,7 @@ export function renderPhoneMic(root) {
       const fixQ = FIX_LINE[lang] || FIX_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = fixQ;
-      send(`__AI__:${fixQ}`, true);
-      voice.speak(fixQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
+      say(fixQ);
     } else if (!wasAwaiting && fixing) {
       fixing = false;
       // The correction replaces every place detail; the first line named the old place too, so keep only the injury line.
@@ -319,8 +362,7 @@ export function renderPhoneMic(root) {
       const helpMsg = HELP_LINE[lang] || HELP_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = helpMsg;
-      send(`__AI__:${helpMsg}`, true);
-      voice.speak(helpMsg, { lang });
+      say(helpMsg, { listenAfter: false });
     }
   };
 
@@ -331,16 +373,32 @@ export function renderPhoneMic(root) {
   };
 
   function listen() {
-    if (!canSpeak) return;
+    if (!canSpeak || listening) return;
     $('#pm-heard').textContent = '';
     setListening(true);
     voice.startListening({
       lang,
       // Wait ~8.5s of silence so the caller isn't cut off mid-sentence.
       pauseMs: awaiting ? 3000 : 8500,
-      onInterim: (t) => { $('#pm-heard').textContent = t; send(t, false); },
-      onFinal: ({ transcript }) => { setListening(false); sendFinal(transcript); },
-      onSilence: () => { voice.stopListening(); setListening(false); setState('Didn’t hear anything. Tap and speak again.', 'warn'); },
+      onInterim: (t) => {
+        if (speaking) {
+          if (isEcho(t)) return; // our own voice from the speaker
+          if (words(t).length >= 2) { voice.stopSpeaking(); speaking = false; } // caller cut in
+        }
+        $('#pm-heard').textContent = t;
+        send(t, false);
+      },
+      onFinal: ({ transcript }) => {
+        setListening(false);
+        if (isEcho(transcript)) { if (canSpeak) listen(); return; }
+        sendFinal(transcript);
+      },
+      onSilence: () => {
+        voice.stopListening();
+        setListening(false);
+        if (speaking) { listen(); return; } // still talking: keep the mic open
+        setState('Didn’t hear anything. Tap and speak again.', 'warn');
+      },
       onError: (e) => {
         setListening(false);
         setState(e === 'not-allowed' ? 'Microphone blocked. Allow it in the browser settings, or type below.' : 'Voice stopped. Tap to try again.', 'bad');
@@ -364,6 +422,8 @@ export function renderPhoneMic(root) {
   }
 
   $('#pm-btn').addEventListener('click', () => {
+    // Tapping while Thikana talks = "let me speak": stop it, keep the mic.
+    if (speaking) { voice.stopSpeaking(); speaking = false; listen(); return; }
     if (listening) { voice.finishListening(); return; }
     voice.stopSpeaking();
     listen();

@@ -42,6 +42,7 @@ process.on('uncaughtException', (e) => console.error('[thikana-error] uncaught e
 import { initTracking } from './tracking.js';
 import { registerFleetRoutes } from './fleet.js';
 import { registerRoadExtrasRoutes } from './roadExtras.js';
+import { registerAnswerCheckRoutes } from './answerCheck.js';
 import { registerHandoffRoutes } from './handoff.js';
 import { initCorridors, listCorridors } from './corridors.js';
 import { geocoderMode } from './geocode.js';
@@ -299,6 +300,7 @@ export function createApp(options = {}) {
   registerDispatchRoutes(app, dataset);
   registerFleetRoutes(app, { dispatcherOnly, anyStaff: requireRole('dispatcher', 'driver'), dataset });
   registerRoadExtrasRoutes(app);
+  registerAnswerCheckRoutes(app);
   registerCallerRoutes(app, dataset);
   registerPhoneMicRoutes(app, { dispatcherOnly });
   initTracking(dataset);
