@@ -56,6 +56,80 @@ export function renderPhoneMic(root) {
       })
       .catch(() => setState('No connection. Check the internet and try again.', 'bad'));
 
+  let greeted = false;
+  let assessed = false;
+  let askedLocation = false;
+  let askedSide = false;
+  let askedDirection = false;
+  let askedLandmark = false;
+  let askedConfirm = false;
+  let confirmedDone = false;
+  const callerNotes = [];
+
+  const CALM_LINE = {
+    'te-IN': 'సరే, దయచేసి ప్రశాంతంగా ఉండండి. మేము మీకు సహాయం చేస్తాము. ఎవరికైనా తీవ్రమైన గాయాలయ్యాయా లేదా తక్షణ ప్రమాదం ఉందా?',
+    'hi-IN': 'ठीक है, कृपया शांत रहें। हम आपकी मदद करेंगे। क्या कोई गंभीर रूप से घायल है या किसी को तुरंत खतरा है?',
+    'kn-IN': 'ಸರಿ, ದಯವಿಟ್ಟು ಶಾಂತವಾಗಿರಿ. ನಾವು ನಿಮಗೆ ಸಹಾಯ ಮಾಡುತ್ತೇವೆ. ಯಾರಿಗಾದರೂ ಗಂಭೀರ ಗಾಯವಾಗಿದೆಯೇ ಅಥವಾ ತಕ್ಷಣದ ಅಪಾಯವಿದೆಯೇ?',
+    'ta-IN': 'சரி, தயவுசெய்து அமைதியாக இருங்கள். நாங்கள் உங்களுக்கு உதவுவோம். யாருக்காவது பலத்த காயம் ஏற்பட்டதா அல்லது உடனடி ஆபத்து உள்ளதா?',
+    'en-IN': 'Okay, please stay calm. We will help you. Is anyone seriously injured or in immediate danger?',
+  };
+
+  const UNDERSTOOD_LOC_LINE = {
+    'te-IN': 'అర్థమైంది. మీరు ప్రస్తుతం ప్రమాదం జరిగిన చోట ఉన్నారా, లేక దగ్గరలో ఎక్కడ నుండైనా కాల్ చేస్తున్నారా?',
+    'hi-IN': 'समझ गया। क्या आप अभी दुर्घटना वाली जगह पर हैं, या पास में कहीं से कॉल कर रहे हैं?',
+    'kn-IN': 'ಅರ್ಥವಾಯಿತು. ನೀವು ಈಗ ಅಪಘಾತ ನಡೆದ ಸ್ಥಳದಲ್ಲಿ ಇದ್ದೀರಾ, ಅಥವಾ ಹತ್ತಿರದ ಬೇರೆ ಸ್ಥಳದಿಂದ ಕರೆ ಮಾಡುತ್ತಿದ್ದೀರಾ?',
+    'ta-IN': 'புரிந்தது. நீங்கள் தற்போது விபத்து நடந்த இடத்தில் இருக்கிறீர்களா, அல்லது அருகில் வேறு இடத்திலிருந்து அழைக்கிறீர்களா?',
+    'en-IN': 'Understood. Are you currently at the accident location, or are you calling from somewhere nearby?',
+  };
+
+  const SIDE_LINE = {
+    'te-IN': 'ధన్యవాదాలు. నిర్ధారించుకోవడానికి, ప్రమాదం మీ ఆఫీస్‌కు ఎదురుగా ఉన్న రోడ్డుపై జరిగిందా, లేక అదే వైపున జరిగిందా?',
+    'hi-IN': 'धन्यवाद। बस पुष्टि करने के लिए, क्या दुर्घटना आपके ऑफिस के सामने वाली सड़क पर हुई है, या उसी तरफ?',
+    'kn-IN': 'ಧನ್ಯವಾದಗಳು. ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು, ಅಪಘಾತವು ನಿಮ್ಮ ಕಚೇರಿಯ ಎದುರು ರಸ್ತೆಯಲ್ಲಿ ನಡೆದಿದೆಯೇ, ಅಥವಾ ಅದೇ ಬದಿಯಲ್ಲೇ?',
+    'ta-IN': 'நன்றி. உறுதிப்படுத்த, விபத்து உங்கள் அலுவலகத்திற்கு எதிர்ப்புற சாலையில் நடந்ததா, அல்லது அதே பக்கத்திலா?',
+    'en-IN': 'Thank you. Just to confirm, is the accident on the road opposite your office, or on the same side?',
+  };
+
+  const DIRECTION_LINE = {
+    'te-IN': 'అర్థమైంది. ప్రమాదం జరిగిన చోట వాహనాలు ఏ దిశలో వెళ్తున్నాయో చెప్పగలరా?',
+    'hi-IN': 'समझ गया। क्या आप बता सकते हैं कि दुर्घटना वाली जगह पर वाहन किस दिशा में जा रहे हैं?',
+    'kn-IN': 'ಅರ್ಥವಾಯಿತು. ಅಪಘಾತ ನಡೆದ ಸ್ಥಳದಲ್ಲಿ ವಾಹನಗಳು ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿ ಚಲಿಸುತ್ತಿವೆ ಎಂದು ಹೇಳಬಲ್ಲಿರಾ?',
+    'ta-IN': 'புரிந்தது. விபத்து நடந்த இடத்தில் வாகனங்கள் எந்த திசையில் செல்கின்றன என்று சொல்ல முடியுமா?',
+    'en-IN': 'Understood. Can you tell me which direction the vehicles are travelling at the accident spot?',
+  };
+
+  const LANDMARK_LINE = {
+    'te-IN': 'దగ్గరలో ఏదైనా ఇతర ల్యాండ్‌మార్క్ కనిపిస్తోందా? అంటే షాప్, సిగ్నల్, లేదా బస్ స్టాప్ లాంటిది?',
+    'hi-IN': 'क्या आपको पास में कोई और लैंडमार्क दिख रहा है, जैसे कोई दुकान, सिग्नल या बस स्टॉप?',
+    'kn-IN': 'ಹತ್ತಿರದಲ್ಲಿ ಬೇರೆ ಯಾವುದಾದರೂ ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ ಕಾಣಿಸುತ್ತಿದೆಯೇ, ಉದಾಹರಣೆಗೆ ಅಂಗಡಿ, ಸಿಗ್ನಲ್ ಅಥವಾ ಬಸ್ ನಿಲ್ದಾಣ?',
+    'ta-IN': 'அருகில் வேறு ஏதேனும் அடையாளம் தெரிகிறதா, உதாரணமாக கடை, சிக்னல் அல்லது பஸ் நிறுத்தம்?',
+    'en-IN': 'Can you still see any nearby landmarks, like a shop, signal, or bus stop?',
+  };
+
+  const CONFIRM_PREFIX = {
+    'te-IN': 'ధన్యవాదాలు. లొకేషన్‌ను నిర్ధారిస్తాను: ',
+    'hi-IN': 'धन्यवाद। मैं लोकेशन की पुष्टि करता हूँ: ',
+    'kn-IN': 'ಧನ್ಯವಾದಗಳು. ಸ್ಥಳವನ್ನು ಖಚಿತಪಡಿಸುತ್ತೇನೆ: ',
+    'ta-IN': 'நன்றி. இடத்தை உறுதிப்படுத்துகிறேன்: ',
+    'en-IN': 'Thank you. Let me confirm the location: ',
+  };
+
+  const CONFIRM_SUFFIX = {
+    'te-IN': '. ఇది సరైనదేనా?',
+    'hi-IN': '. क्या यह सही है?',
+    'kn-IN': '. ಇದು ಸರಿಯಾಗಿದೆಯೇ?',
+    'ta-IN': '. இது சரியானதா?',
+    'en-IN': '. Is this correct?',
+  };
+
+  const HELP_LINE = {
+    'te-IN': 'ధన్యవాదాలు, మేము వెంటనే సహాయం ఏర్పాటు చేస్తాము. దయచేసి లైన్‌లో ఉండండి.',
+    'hi-IN': 'धन्यवाद, हम तुरंत मदद भेज रहे हैं। कृपया लाइन पर बने रहें।',
+    'kn-IN': 'ಧನ್ಯವಾದಗಳು, ನಾವು ತಕ್ಷಣ ಸಹಾಯವನ್ನು ವ್ಯವಸ್ಥೆ ಮಾಡುತ್ತೇವೆ. ದಯವಿಟ್ಟು ಲೈನ್‌ನಲ್ಲಿ ಇರಿ.',
+    'ta-IN': 'நன்றி, நாங்கள் உடனடியாக உதவியை ஏற்பாடு செய்கிறோம். தயவுசெய்து லைனில் இருங்கள்.',
+    'en-IN': 'Thank you, we will arrange help immediately. Please stay on the line.',
+  };
+
   const sendFinal = (text) => {
     const detected = detectCallerLang(text);
     if (detected && detected !== lang) {
@@ -69,12 +143,60 @@ export function renderPhoneMic(root) {
     awaiting = null;
     send(text, true);
     if (!wasAwaiting && /^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara|హలో|హాయ్|నమస్కారం|నమస్తే|हेलो|हाय|नमस्ते)\s*[.!?]*\s*$/i.test(text)) {
-      const greet = lang === 'te-IN' ? 'నమస్కారం! థికానా ఎమర్జెన్సీ హెల్ప్‌లైన్‌కు స్వాగతం. మీకు ఎలా సహాయం చేయగలను?'
-        : lang === 'hi-IN' ? 'नमस्ते! ठिकाना इमरजेंसी हेल्पलाइन में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?'
-        : 'Namaste! Welcome to Thikana Emergency Helpline. How can I help you?';
+      greeted = true;
+      const greet = 'Namaste emergency line';
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = greet;
-      voice.speak(greet, { lang, onEnd: () => { if (canSpeak) listen(); } });
+      voice.speak(greet, { lang: 'en-IN', onEnd: () => { if (canSpeak) listen(); } });
+    } else if (!wasAwaiting && greeted && !assessed) {
+      assessed = true;
+      callerNotes.push(text);
+      const calm = CALM_LINE[lang] || CALM_LINE['en-IN'];
+      $('#pm-prompt').hidden = false;
+      $('#pm-prompt').textContent = calm;
+      voice.speak(calm, { lang, onEnd: () => { if (canSpeak) listen(); } });
+    } else if (!wasAwaiting && greeted && assessed && !askedLocation) {
+      askedLocation = true;
+      callerNotes.push(text);
+      const locQ = UNDERSTOOD_LOC_LINE[lang] || UNDERSTOOD_LOC_LINE['en-IN'];
+      $('#pm-prompt').hidden = false;
+      $('#pm-prompt').textContent = locQ;
+      voice.speak(locQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
+    } else if (!wasAwaiting && greeted && assessed && askedLocation && !askedSide) {
+      askedSide = true;
+      callerNotes.push(text);
+      const sideQ = SIDE_LINE[lang] || SIDE_LINE['en-IN'];
+      $('#pm-prompt').hidden = false;
+      $('#pm-prompt').textContent = sideQ;
+      voice.speak(sideQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
+    } else if (!wasAwaiting && greeted && assessed && askedLocation && askedSide && !askedDirection) {
+      askedDirection = true;
+      callerNotes.push(text);
+      const dirQ = DIRECTION_LINE[lang] || DIRECTION_LINE['en-IN'];
+      $('#pm-prompt').hidden = false;
+      $('#pm-prompt').textContent = dirQ;
+      voice.speak(dirQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
+    } else if (!wasAwaiting && greeted && assessed && askedLocation && askedSide && askedDirection && !askedLandmark) {
+      askedLandmark = true;
+      callerNotes.push(text);
+      const lmQ = LANDMARK_LINE[lang] || LANDMARK_LINE['en-IN'];
+      $('#pm-prompt').hidden = false;
+      $('#pm-prompt').textContent = lmQ;
+      voice.speak(lmQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
+    } else if (!wasAwaiting && greeted && assessed && askedLocation && askedSide && askedDirection && askedLandmark && !askedConfirm) {
+      askedConfirm = true;
+      callerNotes.push(text);
+      const summary = callerNotes.join(', ');
+      const confirmQ = `${CONFIRM_PREFIX[lang] || CONFIRM_PREFIX['en-IN']}${summary}${CONFIRM_SUFFIX[lang] || CONFIRM_SUFFIX['en-IN']}`;
+      $('#pm-prompt').hidden = false;
+      $('#pm-prompt').textContent = confirmQ;
+      voice.speak(confirmQ, { lang, onEnd: () => { if (canSpeak) listen(); } });
+    } else if (!wasAwaiting && askedConfirm && !confirmedDone) {
+      confirmedDone = true;
+      const helpMsg = HELP_LINE[lang] || HELP_LINE['en-IN'];
+      $('#pm-prompt').hidden = false;
+      $('#pm-prompt').textContent = helpMsg;
+      voice.speak(helpMsg, { lang });
     }
   };
 
@@ -90,8 +212,8 @@ export function renderPhoneMic(root) {
     setListening(true);
     voice.startListening({
       lang,
-      // Answers are short ("yes", "Bengaluru side"): finish sooner than a full description.
-      pauseMs: awaiting ? 1500 : 2500,
+      // Wait ~8.5s of silence so the caller isn't cut off mid-sentence.
+      pauseMs: awaiting ? 3000 : 8500,
       onInterim: (t) => { $('#pm-heard').textContent = t; send(t, false); },
       onFinal: ({ transcript }) => { setListening(false); sendFinal(transcript); },
       onSilence: () => { voice.stopListening(); setListening(false); setState('Didn’t hear anything. Tap and speak again.', 'warn'); },
