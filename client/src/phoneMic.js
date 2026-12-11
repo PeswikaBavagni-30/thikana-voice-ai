@@ -265,6 +265,65 @@ export function renderPhoneMic(root) {
       say(confirmQ);
   };
 
+  // What the caller has already told us, so that step is not asked again. The read-back at the end
+  // confirms everything, and a "no" there corrects it, so skipping is safe.
+  const knownFacts = async () => {
+    const text = callerNotes.join('. ');
+    let r = null;
+    try {
+      r = await fetch('/api/resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, lang, noLlm: true }) }).then((x) => (x.ok ? x.json() : null));
+    } catch (_e) { /* ask everything */ }
+    const sameSpot = /\b(i am|i'm|we are|we're) (at|on) the (accident|spot)|\b(accident spot|right here)\b|\b(ikkade|ikkada ne|yahin|yahi|illiye|inge)\b/i.test(text);
+    const side = /\b(opposite|other side|same side|this side|across the road|avatali|edurugaa|eduruga|ade vaipu|ee vaipu|saamne|samne|doosri taraf|dusri taraf|isi taraf|usi taraf|ide kade|ade kade)\b|ఎదురు|అదే వైపు|సామ్నే|सामने|दूसरी तरफ|उसी तरफ|ಎದುರು|ಅದೇ ಬದಿ|எதிர்|அதே பக்கம்/i.test(text);
+    const notSide = text.replace(/\b(ade|ee|aa|avatali|same|other|this|opposite) (vaipu|side|taraf|kade)\b/gi, ' ');
+    const direction = /\b(towards?|heading (to|for)|going (to|towards)|bound for)\s+\p{L}/iu.test(notSide)
+      || /\p{L}{3,}\s+(vaipu|vaipuga|ki taraf|ke taraf|ki or|kade|pakkam|pakkama)\b/iu.test(notSide)
+      || /వైపు|की तरफ|की ओर|ಕಡೆ|பக்கம்/u.test(notSide)
+      || Boolean(r?.parsed?.direction && r.parsed.direction !== 'highway' && !/side$/i.test(r.parsed.direction));
+    return {
+      caller: Boolean(r?.callerPlace) || sameSpot,
+      side,
+      direction,
+      landmark: Boolean(r?.route?.placeQuery && r?.candidates?.length),
+    };
+  };
+
+  const ask = (q) => { $('#pm-prompt').hidden = false; $('#pm-prompt').textContent = q; say(q); };
+  async function askNext() {
+    const known = await knownFacts();
+    if (!askedLocation) {
+      askedLocation = true;
+      if (!known.caller) return ask(UNDERSTOOD_LOC_LINE[lang] || UNDERSTOOD_LOC_LINE['en-IN']);
+    }
+    if (!askedSide) {
+      askedSide = true;
+      if (!known.side) return ask(await sideLine());
+    }
+    if (!askedDirection) {
+      askedDirection = true;
+      if (!known.direction) return ask(DIRECTION_LINE[lang] || DIRECTION_LINE['en-IN']);
+    }
+    // Road extras (flyover / toll / junction), at most 2, only those not already said.
+    if (extrasQueue === null) {
+      const all = await (extrasPromise || fetchExtras(callerNotes, lang));
+      const said = callerNotes.join(' ');
+      extrasQueue = all.filter((e) => !alreadySaid(e, said)).slice(0, 2);
+    }
+    currentExtra = extrasQueue.shift() || null;
+    const exQ = currentExtra && extraQuestion(currentExtra, lang);
+    if (exQ) {
+      $('#pm-opts').innerHTML = `<button type="button" class="pm-opt">I don't know</button>`;
+      $('#pm-opts').querySelector('button').addEventListener('click', () => { voice.stopSpeaking(); speaking = false; voice.stopListening?.(); setListening(false); sendFinal("I don't know"); });
+      return ask(exQ);
+    }
+    if (!askedLandmark) {
+      askedLandmark = true;
+      if (Object.values(extraAnswers).some(Boolean)) send(`__EXTRAS__:${JSON.stringify(extraAnswers)}`, true);
+      if (!known.landmark) return ask(LANDMARK_LINE[lang] || LANDMARK_LINE['en-IN']);
+    }
+    return readBack();
+  }
+
   const sendFinal = async (text) => {
     const detected = detectCallerLang(text);
     // Romanized Telugu/Hindi ("Avunu, okaru gayapaddaru") looks like English letters: once the call is in
@@ -316,56 +375,16 @@ export function renderPhoneMic(root) {
     } else if (!wasAwaiting && greeted && !assessed) {
       assessed = true;
       callerNotes.push(text);
+      extrasPromise = fetchExtras(callerNotes.slice(), lang);
       const calm = CALM_LINE[lang] || CALM_LINE['en-IN'];
       $('#pm-prompt').hidden = false;
       $('#pm-prompt').textContent = calm;
       say(calm);
-    } else if (!wasAwaiting && greeted && assessed && !askedLocation) {
-      askedLocation = true;
-      callerNotes.push(text);
-      extrasPromise = fetchExtras(callerNotes.slice(), lang);
-      const locQ = UNDERSTOOD_LOC_LINE[lang] || UNDERSTOOD_LOC_LINE['en-IN'];
-      $('#pm-prompt').hidden = false;
-      $('#pm-prompt').textContent = locQ;
-      say(locQ);
-    } else if (!wasAwaiting && greeted && assessed && askedLocation && !askedSide) {
-      askedSide = true;
-      callerNotes.push(text);
-      const sideQ = await sideLine();
-      $('#pm-prompt').hidden = false;
-      $('#pm-prompt').textContent = sideQ;
-      say(sideQ);
-    } else if (!wasAwaiting && greeted && assessed && askedLocation && askedSide && !askedDirection) {
-      askedDirection = true;
-      callerNotes.push(text);
-      const dirQ = DIRECTION_LINE[lang] || DIRECTION_LINE['en-IN'];
-      $('#pm-prompt').hidden = false;
-      $('#pm-prompt').textContent = dirQ;
-      say(dirQ);
-    } else if (!wasAwaiting && greeted && assessed && askedLocation && askedSide && askedDirection && !askedLandmark) {
+    } else if (!wasAwaiting && greeted && assessed && !askedConfirm) {
+      // Injury answered, or any later answer: ask only what the caller has not said yet.
       callerNotes.push(text);
       if (currentExtra) extraAnswers[currentExtra.type] = readExtraAnswer(currentExtra, text);
-      if (extrasQueue === null) {
-        const all = await (extrasPromise || fetchExtras(callerNotes, lang));
-        const said = callerNotes.join(' ');
-        extrasQueue = all.filter((e) => !alreadySaid(e, said)).slice(0, 2);
-      }
-      currentExtra = extrasQueue.shift() || null;
-      const exQ = currentExtra && extraQuestion(currentExtra, lang);
-      if (exQ) {
-        $('#pm-prompt').hidden = false;
-        $('#pm-prompt').textContent = exQ;
-        $('#pm-opts').innerHTML = `<button type="button" class="pm-opt">I don't know</button>`;
-        $('#pm-opts').querySelector('button').addEventListener('click', () => { voice.stopSpeaking(); speaking = false; voice.stopListening?.(); setListening(false); sendFinal("I don't know"); });
-        say(exQ);
-        return;
-      }
-      askedLandmark = true;
-      if (Object.values(extraAnswers).some(Boolean)) send(`__EXTRAS__:${JSON.stringify(extraAnswers)}`, true);
-      const lmQ = LANDMARK_LINE[lang] || LANDMARK_LINE['en-IN'];
-      $('#pm-prompt').hidden = false;
-      $('#pm-prompt').textContent = lmQ;
-      say(lmQ);
+      await askNext();
     } else if (!wasAwaiting && askedConfirm && !confirmedDone && !fixing && fixes < 2 && NO_RE.test(text)) {
       fixing = true;
       fixes += 1;
@@ -383,9 +402,6 @@ export function renderPhoneMic(root) {
       if (injury) callerNotes.push(injury);
       for (const k of Object.keys(extraAnswers)) delete extraAnswers[k];
       send('__EXTRAS__:{}', true);
-      await readBack();
-    } else if (!wasAwaiting && greeted && assessed && askedLocation && askedSide && askedDirection && askedLandmark && !askedConfirm) {
-      callerNotes.push(text);
       await readBack();
     } else if (!wasAwaiting && askedConfirm && !confirmedDone) {
       confirmedDone = true;
