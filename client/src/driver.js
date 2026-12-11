@@ -103,7 +103,7 @@ function jobCardHtml(job, { shared = false } = {}) {
       <div class="drv-note">This is a landmark reference. Confirm the exact spot with the caller on arrival.</div></section>` : ''}
     <div class="drv-actions">
       ${actions}
-      ${!shared && status === 'accepted' ? '<button id="drv-sim" class="drv-btn nav" type="button">▶ Simulate drive</button>' : ''}
+      ${!shared && ['accepted', 'arrived'].includes(status) ? '<button id="drv-speak-ctl" class="drv-btn nav drv-speak-ctl" type="button">🎙 Speak to control</button>' : ''}
       <div class="drv-row">
         ${hasCoords ? `<a class="drv-btn nav" href="https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lon}" target="_blank" rel="noopener">🧭 Navigate</a>` : ''}
         <button id="drv-speak" class="drv-btn nav">🔊 Read aloud</button>
@@ -150,12 +150,8 @@ function bindJobCard(root, job, onStatus) {
   });
   root.querySelector('#drv-accept')?.addEventListener('click', () => onStatus?.('accepted'));
   root.querySelector('#drv-arrive')?.addEventListener('click', () => onStatus?.('arrived'));
-  root.querySelector('#drv-sim')?.addEventListener('click', async (e) => {
-    e.target.disabled = true;
-    e.target.textContent = '▶ Driving (simulated)…';
-    await fetch(`/api/driver/jobs/${encodeURIComponent(job.id)}/simulate`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ seconds: 45 }),
-    }).catch(() => {});
+  root.querySelector('#drv-speak-ctl')?.addEventListener('click', () => {
+    document.querySelector('#drv-talk-mic')?.click();
   });
   return { setAmbulance };
 }
@@ -260,7 +256,7 @@ export function renderDriverDashboard(root, { user = null } = {}) {
   }
   function startGps() {
     if (gpsWatch != null) return;
-    if (!navigator.geolocation) { setGpsNote('📡 GPS not available on this device. Use Simulate drive for demos.'); return; }
+    if (!navigator.geolocation) { setGpsNote('📡 GPS not available on this device.'); return; }
     gpsWatch = navigator.geolocation.watchPosition(
       (p) => {
         setGpsNote(`📡 Sharing live location (±${Math.round(p.coords.accuracy)} m)`);
@@ -271,7 +267,7 @@ export function renderDriverDashboard(root, { user = null } = {}) {
           body: JSON.stringify({ unitId, lat: p.coords.latitude, lon: p.coords.longitude, speed: p.coords.speed, heading: p.coords.heading, accuracy: p.coords.accuracy }),
         }).catch(() => {});
       },
-      () => setGpsNote('📡 No GPS fix (needs HTTPS + location permission). Use Simulate drive for demos.'),
+      () => setGpsNote('📡 No GPS fix (needs HTTPS + location permission).'),
       { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 }
     );
   }

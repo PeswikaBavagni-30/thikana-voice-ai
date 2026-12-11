@@ -6,7 +6,7 @@ import QRCode from 'qrcode';
 
 export function renderLanding(root) {
   document.body.classList.add('land-body');
-  document.title = 'Thikana · Bas landmark bataiye';
+  document.title = 'Thikana';
   document.documentElement.dataset.theme = localStorage.getItem('thikana.theme') || 'navy';
   const card = (href, icon, title, text, { primary = false, blank = false, extra = '' } = {}) => `
     <a class="land-card${primary ? ' is-primary' : ''}" href="${href}"${blank ? ' target="_blank" rel="noopener"' : ''}>
@@ -19,12 +19,10 @@ export function renderLanding(root) {
         <span class="land-tag">🎙 Voice-first · Built with Wispr Flow</span></header>
       <section class="land-hero">
         <div class="land-kicker">Emergency location intelligence</div>
-        <h1>"Bas landmark bataiye."</h1>
+        <h1>Say the landmark. We find the place.</h1>
         <p>From a landmark to an <b>ambulance in 60 seconds</b>. A voice agent talks to the caller in
           Telugu, Hindi, Kannada, Tamil or English, finds the exact spot on the road, and the dispatcher runs
           everything by voice with Wispr Flow.</p>
-        <div class="land-cta"><a class="land-go" href="/console">▶ Start live demo</a>
-          <span class="land-note">Prototype · not connected to 112</span></div>
       </section>
 
       <ol class="land-steps" aria-label="How it works">
