@@ -201,11 +201,11 @@ export function renderPhoneMic(root) {
   };
 
   const GREET_LINE = {
-    'te-IN': 'నమస్తే, ఇది ఎమర్జెన్సీ లైన్. ఏం జరిగింది, చెప్పండి.',
-    'hi-IN': 'नमस्ते, यह इमरजेंसी लाइन है। बताइए, क्या हुआ है?',
-    'kn-IN': 'ನಮಸ್ಕಾರ, ಇದು ತುರ್ತು ಲೈನ್. ಏನಾಯಿತು, ಹೇಳಿ.',
-    'ta-IN': 'வணக்கம், இது அவசர உதவி லைன். என்ன நடந்தது, சொல்லுங்கள்.',
-    'en-IN': 'Namaste, this is the emergency line. Tell me what happened.',
+    'te-IN': 'నమస్తే, ఇది ఎమర్జెన్సీ లైన్.',
+    'hi-IN': 'नमस्ते, यह इमरजेंसी लाइन है।',
+    'kn-IN': 'ನಮಸ್ಕಾರ, ಇದು ತುರ್ತು ಲೈನ್.',
+    'ta-IN': 'வணக்கம், இது அவசர உதவி லைன்.',
+    'en-IN': 'Namaste, this is the emergency line.',
   };
 
   // ---- Thikana speaks. The mic opens while it speaks, so the caller can cut in (barge-in). ----
