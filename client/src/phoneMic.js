@@ -349,7 +349,7 @@ export function renderPhoneMic(root) {
       return;
     }
     // Did they answer the question? If not (didn't hear / off-topic), ask it once more, simpler.
-    if (lastQ && !confirmedDone && !reasked.has(lastQ) && text !== "I don't know") {
+    if (lastQ && !confirmedDone && !reasked.has(lastQ) && text !== "I don't know" && !Object.values(GREET_LINE).includes(lastQ)) {
       const q = lastQ;
       const c = await fetch('/api/answer-check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, answer: text, lang }) })
         .then((x) => (x.ok ? x.json() : null)).catch(() => null);
@@ -364,7 +364,9 @@ export function renderPhoneMic(root) {
     const isGreeting = /^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara|హలో|హాయ్|నమస్కారం|నమస్తే|हेलो|हाय|नमस्ते)\s*[.!?]*\s*$/i.test(text);
     // A panicking caller may skip "hello" and go straight to the accident: start the script there.
     if (!wasAwaiting && !greeted && !isGreeting) greeted = true;
-    if (!wasAwaiting && /^\s*(hello|hi|hey|namaste|namaskaram|vanakkam|namaskara|హలో|హాయ్|నమస్కారం|నమస్తే|हेलो|हाय|नमस्ते)\s*[.!?]*\s*$/i.test(text)) {
+    // Thikana already greeted when the call opened: a "hello" back is not the emergency, keep listening.
+    if (!wasAwaiting && isGreeting && greeted && !assessed) { listen(); return; }
+    if (!wasAwaiting && isGreeting) {
       greeted = true;
       const greetLang = detectCallerLang(text) || lang;
       if (greetLang !== lang) { lang = greetLang; $('#pm-langsel').value = lang; localStorage.setItem('thikana-mic-lang', lang); }
@@ -477,6 +479,15 @@ export function renderPhoneMic(root) {
     if (speaking) { voice.stopSpeaking(); speaking = false; listen(); return; }
     if (listening) { voice.finishListening(); return; }
     voice.stopSpeaking();
+    // First tap opens the call: Thikana greets first, like a real call-taker, then listens.
+    if (!greeted && !lastQ) {
+      greeted = true;
+      const greet = GREET_LINE[lang] || GREET_LINE['en-IN'];
+      $('#pm-prompt').hidden = false;
+      $('#pm-prompt').textContent = greet;
+      say(greet);
+      return;
+    }
     listen();
   });
 
