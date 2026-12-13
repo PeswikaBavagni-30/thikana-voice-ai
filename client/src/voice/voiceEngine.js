@@ -272,6 +272,7 @@ export function createVoiceEngine() {
       recognition.onend = () => {
         clearSilenceTimer();
         // The browser can end a session on its own (network, ~60 s limit): keep what was heard.
+        if (!parts.length && pending && activeRecognition === recognition) { parts.push(pending); pending = ''; }
         deliver();
         clearPause();
         if (activeRecognition === recognition) {
@@ -280,7 +281,12 @@ export function createVoiceEngine() {
         onEnd?.({ receivedFinal });
       };
 
-      recognition.start();
+      try {
+        recognition.start();
+      } catch (_e) {
+        if (activeRecognition === recognition) activeRecognition = null;
+        onError?.('start-failed');
+      }
     }
 
     launch(lang || 'en-IN');

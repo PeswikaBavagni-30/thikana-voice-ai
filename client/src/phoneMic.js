@@ -214,14 +214,62 @@ export function renderPhoneMic(root) {
   const reasked = new Set();
   let askPending = false; // the dispatcher asked something outside the script
   let resumeQ = null;
-  const words = (t) => String(t || '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2);
-  /** Recognition picked up Thikana's own voice from the speaker. */
-  const isEcho = (t) => {
-    const w = words(t);
-    if (!w.length || !lastQ) return false;
-    const q = new Set(words(lastQ));
-    return w.filter((x) => q.has(x)).length / w.length >= 0.6;
+  const tokens = (t) => String(t || '').toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+  const words = (t) => tokens(t).filter((w) => w.length > 2);
+  /** Longest run of words in `w` that appears, in order, inside the question. */
+  const longestRun = (w, q) => {
+    let best = 0;
+    for (let i = 0; i < w.length; i += 1) {
+      for (let j = 0; j < q.length; j += 1) {
+        let n = 0;
+        while (i + n < w.length && j + n < q.length && w[i + n] === q[j + n]) n += 1;
+        best = Math.max(best, n);
+      }
+    }
+    return best;
   };
+  /**
+   * Recognition picked up Thikana's own voice from the speaker. Only used WHILE Thikana speaks: afterwards
+   * a real answer often repeats the question ("calling from somewhere nearby") and must be kept.
+   */
+  const isEcho = (t) => {
+    const w = tokens(t);
+    if (!w.length || !lastQ) return false;
+    return longestRun(w, tokens(lastQ)) / w.length >= 0.5;
+  };
+  /** The caller cut in: drop the piece of Thikana's question heard before their words. */
+  const stripEcho = (t) => {
+    const raw = String(t).trim().split(/\s+/);
+    const q = tokens(lastQ);
+    for (let n = raw.length - 1; n >= 3; n -= 1) {
+      const head = tokens(raw.slice(0, n).join(' '));
+      if (head.length >= 3 && longestRun(head, q) === head.length) return raw.slice(n).join(' ');
+    }
+    return String(t).trim();
+  };
+  // One mic session and one spoken line at a time. Late events from an older one are ignored.
+  let micId = 0;
+  let sayId = 0;
+  let quietTries = 0;
+  let relistenTimer = null;
+  const MAX_QUIET_TRIES = 6;
+  function stopMic() {
+    micId += 1;
+    clearTimeout(relistenTimer);
+    voice.stopListening();
+    setListening(false);
+  }
+  /** Opens a fresh mic shortly after the old one closed (phones refuse two at once). */
+  function relisten(ms = 250) {
+    clearTimeout(relistenTimer);
+    relistenTimer = setTimeout(() => { if (!listening) listen(); }, ms);
+  }
+  function hush() {
+    sayId += 1;
+    speaking = false;
+    voice.stopSpeaking();
+    root.querySelector('.pm').classList.remove('is-speaking');
+  }
   // Progress dots: how far the 8 steps have got.
   const showSteps = () => {
     const done = [greeted, assessed, askedLocation, askedSide, askedDirection, askedLandmark, askedConfirm, confirmedDone].filter(Boolean).length;
@@ -230,6 +278,10 @@ export function renderPhoneMic(root) {
     $('#pm-step-text').textContent = confirmedDone ? 'Help is on the way' : `Step ${Math.max(1, done)} of 8`;
   };
   function say(q, { listenAfter = true } = {}) {
+    stopMic();
+    hush();
+    const id = sayId;
+    quietTries = 0;
     lastQ = listenAfter ? q : null;
     showSteps();
     $('#pm-quick').hidden = !listenAfter || !greeted || !assessed;
@@ -238,16 +290,19 @@ export function renderPhoneMic(root) {
     $('#pm-prompt').textContent = q;
     send(`__AI__:${q}`, true);
     speaking = true;
-    voice.speak(q, {
-      lang,
-      onEnd: () => {
-        speaking = false;
-        root.querySelector('.pm').classList.remove('is-speaking');
-        if (listenAfter && canSpeak && !listening) listen();
-      },
-    });
+    let watchdog = null;
+    const done = () => {
+      clearTimeout(watchdog);
+      if (id !== sayId) return; // cut in, or a newer line is playing
+      hush();
+      stopMic(); // the mic open during speech holds Thikana's own words: start a clean one
+      if (listenAfter && canSpeak) relisten();
+    };
+    // Some phones never report the end of speech: do not wait for ever.
+    watchdog = setTimeout(done, 4000 + q.length * 110);
+    voice.speak(q, { lang, onEnd: done });
     // Barge-in: listen while speaking, after a short gap so the first words are not taken as echo.
-    if (listenAfter && canSpeak) setTimeout(() => { if (speaking && !listening) listen(); }, 700);
+    if (listenAfter && canSpeak) setTimeout(() => { if (id === sayId && speaking && !listening) listen(); }, 700);
   }
 
   const readBack = async () => {
@@ -313,7 +368,7 @@ export function renderPhoneMic(root) {
     const exQ = currentExtra && extraQuestion(currentExtra, lang);
     if (exQ) {
       $('#pm-opts').innerHTML = `<button type="button" class="pm-opt">I don't know</button>`;
-      $('#pm-opts').querySelector('button').addEventListener('click', () => { voice.stopSpeaking(); speaking = false; voice.stopListening?.(); setListening(false); sendFinal("I don't know"); });
+      $('#pm-opts').querySelector('button').addEventListener('click', () => { hush(); stopMic(); sendFinal("I don't know"); });
       return ask(exQ);
     }
     if (!askedLandmark) {
@@ -422,6 +477,19 @@ export function renderPhoneMic(root) {
 
   function listen() {
     if (!canSpeak || listening) return;
+    clearTimeout(relistenTimer);
+    micId += 1;
+    const id = micId;
+    const stale = () => id !== micId;
+    let cutIn = false;
+    // Nothing usable was heard: keep the mic open while a question waits, then ask for a tap.
+    const tryAgain = (message) => {
+      stopMic();
+      if (speaking) { relisten(); return; }
+      quietTries += 1;
+      if (lastQ && quietTries < MAX_QUIET_TRIES) { relisten(400); return; }
+      setState(message, 'warn');
+    };
     $('#pm-heard').textContent = '';
     setListening(true);
     voice.startListening({
@@ -429,29 +497,39 @@ export function renderPhoneMic(root) {
       // Describing the place takes longer, with pauses: wait 2.5s of quiet. Short answers: 1.5s.
       pauseMs: !assessed || fixing ? 2500 : 1500,
       onInterim: (t) => {
+        if (stale()) return;
         if (speaking) {
-          if (isEcho(t)) return; // our own voice from the speaker
-          if (words(t).length >= 2) { voice.stopSpeaking(); speaking = false; } // caller cut in
+          if (isEcho(t) || words(t).length < 2) return; // our own voice, or a short noise
+          hush(); // caller cut in
+          cutIn = true;
         }
-        $('#pm-heard').textContent = t;
-        send(t, false);
+        const shown = cutIn ? stripEcho(t) : t;
+        $('#pm-heard').textContent = shown;
+        send(shown, false);
       },
       onFinal: ({ transcript }) => {
-        setListening(false);
-        if (isEcho(transcript)) { if (canSpeak) listen(); return; }
-        sendFinal(transcript);
+        if (stale()) return;
+        stopMic();
+        if (speaking) {
+          if (isEcho(transcript)) { relisten(); return; }
+          hush();
+          cutIn = true;
+        }
+        quietTries = 0;
+        sendFinal(cutIn ? stripEcho(transcript) : transcript);
       },
-      onSilence: () => {
-        voice.stopListening();
-        setListening(false);
-        if (speaking) { listen(); return; } // still talking: keep the mic open
-        setState('Didn’t hear anything. Tap and speak again.', 'warn');
-      },
+      onSilence: () => { if (!stale()) tryAgain('Didn’t hear anything. Tap and speak again.'); },
       onError: (e) => {
-        setListening(false);
-        setState(e === 'not-allowed' ? 'Microphone blocked. Allow it in the browser settings, or type below.' : 'Voice stopped. Tap to try again.', 'bad');
+        if (stale()) return;
+        if (e === 'not-allowed' || e === 'service-not-allowed' || e === 'audio-capture') {
+          stopMic();
+          setState('Microphone blocked. Allow it in the browser settings, or type below.', 'bad');
+          return;
+        }
+        tryAgain('Voice stopped. Tap to try again.');
       },
-      onEnd: () => setListening(false),
+      // The browser closed the mic by itself, with nothing heard.
+      onEnd: () => { if (!stale()) tryAgain('Voice stopped. Tap to try again.'); },
     });
   }
 
@@ -467,7 +545,6 @@ export function renderPhoneMic(root) {
       if (m?.kind !== 'ask' || !m.text) return;
       if (!askPending) resumeQ = lastQ; // the script question to come back to
       askPending = true;
-      voice.stopSpeaking();
       say(m.text);
     });
       setState(awaiting ? 'Thikana is asking you…' : 'Thikana', 'ok');
@@ -476,7 +553,8 @@ export function renderPhoneMic(root) {
 
   $('#pm-btn').addEventListener('click', () => {
     // Tapping while Thikana talks = "let me speak": stop it, keep the mic.
-    if (speaking) { voice.stopSpeaking(); speaking = false; listen(); return; }
+    quietTries = 0;
+    if (speaking) { hush(); stopMic(); relisten(150); return; }
     if (listening) { voice.finishListening(); return; }
     voice.stopSpeaking();
     // First tap opens the call: Thikana greets first, like a real call-taker, then listens.
@@ -494,11 +572,8 @@ export function renderPhoneMic(root) {
   $('#pm-quick').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    voice.stopSpeaking();
-    speaking = false;
-    root.querySelector('.pm').classList.remove('is-speaking');
-    voice.stopListening?.();
-    setListening(false);
+    hush();
+    stopMic();
     sendFinal(b.textContent);
   });
 
@@ -507,6 +582,8 @@ export function renderPhoneMic(root) {
     const t = $('#pm-text').value.trim();
     if (!t) return;
     $('#pm-text').value = '';
+    hush();
+    stopMic();
     sendFinal(t);
   });
 }
