@@ -221,7 +221,8 @@ export function createVoiceEngine() {
 
       recognition.onspeechstart = () => {
         armSilenceTimer();
-        clearPause();
+        // May be only noise, with no result to restart the countdown: restart it here, never just cancel it.
+        if (parts.length) armPause();
       };
 
       recognition.onresult = (event) => {
