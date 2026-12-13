@@ -426,8 +426,8 @@ export function renderPhoneMic(root) {
     setListening(true);
     voice.startListening({
       lang,
-      // Describing the place takes longer, with pauses: wait 4s of quiet. Short answers: 2.5s.
-      pauseMs: !assessed || fixing ? 4000 : 2500,
+      // Describing the place takes longer, with pauses: wait 2.5s of quiet. Short answers: 1.5s.
+      pauseMs: !assessed || fixing ? 2500 : 1500,
       onInterim: (t) => {
         if (speaking) {
           if (isEcho(t)) return; // our own voice from the speaker

@@ -170,6 +170,7 @@ export function createVoiceEngine() {
     let delivered = false;
     const parts = []; // final pieces, joined into one sentence
     let altFirst = [];
+    let pending = ''; // heard but not finalised yet: kept if the pause ends first
     let lastConfidence = 1;
     let pauseTimerId = null;
 
@@ -184,6 +185,7 @@ export function createVoiceEngine() {
       if (delivered || !parts.length) return false;
       delivered = true;
       receivedFinal = true;
+      if (pending) { parts.push(pending); altFirst = []; }
       const transcript = parts.join(' ').replace(/\s+/g, ' ').trim();
       const prefix = parts.slice(0, -1).join(' ');
       const alternatives = altFirst.length > 1
@@ -244,6 +246,7 @@ export function createVoiceEngine() {
             interim += alt.transcript;
           }
         }
+        pending = interim.trim();
         const shown = `${parts.join(' ')} ${interim}`.replace(/\s+/g, ' ').trim();
         if (shown) onInterim?.(shown);
         armPause();
